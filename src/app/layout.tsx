@@ -18,6 +18,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://drcrisferrari.com"
+  ),
   title: {
     default: "Culver City Family Dental Center | Dr. Cristiana Ferrari, DDS",
     template: "%s | Culver City Family Dental Center",
@@ -46,21 +49,12 @@ export const metadata: Metadata = {
     title: "Culver City Family Dental Center | Dr. Cristiana Ferrari, DDS",
     description:
       "Exceptional general and cosmetic dentistry in Culver City, CA. Over 20 years of experience.",
-    images: [
-      {
-        url: "/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Culver City Family Dental Center",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Culver City Family Dental Center | Dr. Cristiana Ferrari, DDS",
     description:
       "Exceptional general and cosmetic dentistry in Culver City, CA.",
-    images: ["/images/og-image.jpg"],
   },
   robots: {
     index: true,

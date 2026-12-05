@@ -71,7 +71,7 @@ export default function About() {
                 Learn More
               </Link>
               <Link
-                href="/contact"
+                href="/book"
                 className="inline-flex items-center justify-center rounded-full bg-cyan-500 px-8 py-3.5 text-sm font-semibold text-white hover:bg-cyan-600 transition-colors "
               >
                 Book a Visit

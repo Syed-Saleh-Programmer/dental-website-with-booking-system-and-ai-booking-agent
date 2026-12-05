@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import HeroQuickBookCard from "@/components/booking/HeroQuickBookCard";
 
 export default function Hero() {
   return (
@@ -51,67 +52,26 @@ export default function Hero() {
 
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
               <Link
-                href="/contact"
+                href="/book"
                 className="inline-flex items-center justify-center rounded-full bg-cyan-500 px-8 py-4 text-sm font-semibold text-white hover:bg-cyan-600 transition-colors "
               >
-                Learn More
+                Book Online
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-full border border-white/30 px-8 py-4 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+              >
+                Contact Us
               </Link>
             </div>
             
             {/* Quick Contact Form Overlay Card - Positioned to break out of the section */}
-            <div className="absolute top-[80%] right-0 w-full lg:w-[120%] bg-white rounded-[2rem] p-8 text-blue-950 z-20 hidden lg:block">
-              <h3 className="text-2xl font-bold mb-6">Book an appointment</h3>
-              <form className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-500 mb-1 ml-1 uppercase">Name</label>
-                    <input type="text" placeholder="John Doe" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-500 mb-1 ml-1 uppercase">Phone</label>
-                    <input type="tel" placeholder="+1 (310) 642-5999" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm" />
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-500 mb-1 ml-1 uppercase">Date</label>
-                    <input type="date" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm text-slate-500" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-500 mb-1 ml-1 uppercase">Service</label>
-                    <select className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm text-slate-500">
-                      <option>General Dentistry</option>
-                      <option>Cosmetic Dentistry</option>
-                    </select>
-                  </div>
-                </div>
-                <div className="pt-4 flex justify-between items-center">
-                  <p className="text-xs text-slate-500">Fast and easy booking</p>
-                  <button type="button" className="rounded-full bg-cyan-500 px-10 py-3 text-sm font-semibold text-white hover:bg-cyan-600 transition-colors ">
-                    Book Now
-                  </button>
-                </div>
-              </form>
-            </div>
+            <HeroQuickBookCard variant="desktop" />
           </div>
         </div>
 
         {/* Mobile Form (visible only on small screens) */}
-        <div className="bg-white rounded-[2rem] p-8 text-blue-950 mt-12 relative z-20 lg:hidden">
-          <h3 className="text-2xl font-bold mb-6">Book an appointment</h3>
-          <form className="space-y-4">
-            <input type="text" placeholder="Full Name" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm" />
-            <input type="tel" placeholder="Phone Number" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm" />
-            <input type="date" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm text-slate-500" />
-            <select className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm text-slate-500">
-              <option>General Dentistry</option>
-              <option>Cosmetic Dentistry</option>
-            </select>
-            <button type="button" className="w-full rounded-full bg-cyan-500 px-8 py-3 text-sm font-semibold text-white hover:bg-cyan-600 transition-colors mt-4">
-              Book Now
-            </button>
-          </form>
-        </div>
+        <HeroQuickBookCard variant="mobile" />
       </div>
     </section>
   );

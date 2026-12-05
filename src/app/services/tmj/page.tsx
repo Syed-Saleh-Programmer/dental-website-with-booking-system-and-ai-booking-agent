@@ -181,7 +181,7 @@ export default function TMJPage() {
             Schedule a consultation to learn how we can help relieve your symptoms.
           </p>
           <Link
-            href="/contact"
+            href="/book?service=tmj-botox-consult"
             className="inline-flex items-center justify-center rounded-full bg-cyan-500 px-10 py-4 text-sm font-bold text-white hover:bg-cyan-600 transition-colors relative z-10"
           >
             Schedule Consultation

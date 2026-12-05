@@ -155,7 +155,7 @@ export default function ServicesPage() {
             Contact us to schedule your appointment and experience exceptional dental care in Culver City.
           </p>
           <Link
-            href="/contact"
+            href="/book"
             className="inline-flex items-center justify-center rounded-full bg-cyan-500 px-10 py-4 text-sm font-bold text-white hover:bg-cyan-600 transition-colors relative z-10"
           >
             Book Appointment

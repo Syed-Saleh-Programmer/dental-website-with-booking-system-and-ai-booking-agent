@@ -195,7 +195,7 @@ export default function AboutPage() {
             Schedule a consultation with Dr. Ferrari and discover how we can help you achieve your smile goals.
           </p>
           <Link
-            href="/contact"
+            href="/book"
             className="inline-flex items-center justify-center rounded-full bg-cyan-500 px-10 py-4 text-sm font-semibold text-white hover:bg-cyan-600 transition-colors "
           >
             Schedule Consultation

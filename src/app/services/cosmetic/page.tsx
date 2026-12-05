@@ -114,7 +114,13 @@ export default function CosmeticPage() {
                     ))}
                   </ul>
                   <Link
-                    href="/contact"
+                    href={
+                      service.title.includes("Invisalign")
+                        ? "/book?service=invisalign-consult"
+                        : service.title.includes("Veneers")
+                          ? "/book?service=veneers-consult"
+                          : "/book?service=teeth-whitening"
+                    }
                     className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-8 py-4 text-[14px] font-bold text-white hover:bg-cyan-600 transition-colors "
                   >
                     Book Consultation
@@ -164,7 +170,7 @@ export default function CosmeticPage() {
             Schedule a consultation with Dr. Ferrari to discuss your cosmetic dentistry options.
           </p>
           <Link
-            href="/contact"
+            href="/book?service=invisalign-consult"
             className="inline-flex items-center justify-center rounded-full bg-cyan-500 px-10 py-4 text-sm font-bold text-white hover:bg-cyan-600 transition-colors relative z-10"
           >
             Schedule Consultation
