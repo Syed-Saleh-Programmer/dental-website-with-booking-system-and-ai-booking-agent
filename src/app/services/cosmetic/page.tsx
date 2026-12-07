@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, Check } from "lucide-react";
 import BeforeAfterSlider from "@/components/ui/BeforeAfterSlider";
 
 export const metadata: Metadata = {
   title: "Cosmetic Dentistry",
   description:
-    "Transform your smile with Invisalign clear aligners, porcelain veneers, and professional teeth whitening in Culver City, CA.",
+    "Invisalign clear aligners, porcelain veneers, and professional teeth whitening in Culver City, CA.",
 };
 
 const services = [
@@ -54,60 +55,49 @@ const services = [
 export default function CosmeticPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-blue-950 py-24 lg:py-32">
-        
+      <section className="relative overflow-hidden bg-blue-900 py-12 lg:py-16 border-b border-blue-800/60">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 relative z-10 text-white">
           <div className="max-w-2xl">
-            <h2 className="text-[12px] font-bold text-cyan-400 uppercase tracking-wider mb-4">
+            <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">
               Cosmetic Dentistry
-            </h2>
-            <h1 className="font-sans font-bold text-5xl sm:text-6xl lg:text-[72px] leading-tight mb-6">
-              Create your perfect smile.
             </h1>
-            <p className="text-lg text-blue-100 leading-relaxed max-w-lg font-light">
-              Dr. Ferrari specializes in transforming smiles with advanced cosmetic procedures. From subtle enhancements to complete smile makeovers, we help you achieve the confidence you deserve.
+            <p className="text-base sm:text-lg text-blue-100 leading-relaxed max-w-lg font-light">
+              Invisalign aligners, custom porcelain veneers, and supervised teeth whitening tailored to natural-looking results.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-slate-50">
+      <section className="py-16 lg:py-20 bg-slate-50">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="space-y-32">
+          <div className="space-y-24">
             {services.map((service, index) => (
               <div
                 key={service.title}
-                className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center"
+                className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center"
               >
                 <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                  <div className="inline-flex items-center gap-4 mb-4">
-                    <span className="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center font-bold text-sm">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-[12px] font-bold text-cyan-600 uppercase tracking-wider">
-                      Service
-                    </span>
-                  </div>
-                  <h2 className="font-sans font-bold text-4xl lg:text-[42px] leading-[1.1] text-blue-950 mb-5">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-100 text-cyan-700 font-bold text-sm mb-4">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h2 className="font-sans font-bold text-3xl lg:text-[38px] leading-[1.15] text-blue-950 mb-4">
                     {service.title}
                   </h2>
-                  <p className="text-lg text-slate-500 mb-8 leading-relaxed font-light">
+                  <p className="text-base sm:text-lg text-slate-600 mb-6 leading-relaxed font-light">
                     {service.description}
                   </p>
                   {service.note && (
-                    <p className="text-[14px] font-bold text-cyan-700 bg-cyan-50 p-6 rounded-2xl mb-8 border-2 border-cyan-100">
+                    <p className="text-sm font-medium text-cyan-800 bg-cyan-50 p-4 rounded-xl mb-6 border border-cyan-100">
                       {service.note}
                     </p>
                   )}
-                  <ul className="space-y-4 mb-10">
+                  <ul className="space-y-3 mb-8">
                     {service.features.map((feature) => (
-                      <li key={feature} className="flex items-center gap-4">
-                        <div className="w-6 h-6 rounded-md bg-cyan-100 flex items-center justify-center shrink-0">
-                          <svg className="h-3.5 w-3.5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                          </svg>
+                      <li key={feature} className="flex items-center gap-3">
+                        <div className="w-6 h-6 rounded-md bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0">
+                          <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                         </div>
-                        <span className="text-[16px] text-slate-600 font-medium">
+                        <span className="text-sm sm:text-base text-slate-700 font-medium">
                           {feature}
                         </span>
                       </li>
@@ -121,12 +111,10 @@ export default function CosmeticPage() {
                           ? "/book?service=veneers-consult"
                           : "/book?service=teeth-whitening"
                     }
-                    className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-8 py-4 text-[14px] font-bold text-white hover:bg-cyan-600 transition-colors "
+                    className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-7 py-3.5 text-sm font-bold text-white hover:bg-cyan-600 transition-colors"
                   >
-                    Book Consultation
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
+                    <span>Book Consultation</span>
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
 
@@ -158,22 +146,20 @@ export default function CosmeticPage() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-32 bg-white relative">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12 text-center bg-blue-950 p-16 rounded-[3rem] relative overflow-hidden text-white border-4 border-slate-50">
-          <h2 className="text-[12px] font-bold text-cyan-400 uppercase tracking-wider mb-4 relative z-10">
-            Get Started
+      <section className="py-20 lg:py-24 bg-white relative">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12 text-center bg-blue-950 p-12 sm:p-14 rounded-3xl relative overflow-hidden text-white">
+          <h2 className="font-sans font-bold text-3xl sm:text-4xl leading-[1.1] mb-4 relative z-10">
+            Schedule a Cosmetic Consultation
           </h2>
-          <h3 className="font-sans font-bold text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] mb-6 relative z-10">
-            Ready to transform your smile?
-          </h3>
-          <p className="text-lg text-blue-100 font-light mb-10 max-w-lg mx-auto leading-relaxed relative z-10">
-            Schedule a consultation with Dr. Ferrari to discuss your cosmetic dentistry options.
+          <p className="text-base sm:text-lg text-blue-100 font-light mb-8 max-w-lg mx-auto leading-relaxed relative z-10">
+            Meet with Dr. Ferrari to review your goals and compare treatment options.
           </p>
           <Link
             href="/book?service=invisalign-consult"
-            className="inline-flex items-center justify-center rounded-full bg-cyan-500 px-10 py-4 text-sm font-bold text-white hover:bg-cyan-600 transition-colors relative z-10"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-cyan-500 px-8 py-4 text-sm font-bold text-white hover:bg-cyan-600 transition-colors relative z-10"
           >
-            Schedule Consultation
+            <span>Book Consultation</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

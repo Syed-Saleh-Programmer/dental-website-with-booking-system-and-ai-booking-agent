@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export default function ContactForm() {
   const [step, setStep] = useState(1);
@@ -89,7 +90,7 @@ export default function ContactForm() {
     <div className="space-y-6">
       <div className="rounded-2xl bg-cyan-50 border border-cyan-100 p-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs sm:text-sm font-medium text-blue-950">
-          Ready to pick a specific date and time?
+          Prefer to pick a specific date and time?
         </p>
         <Link
           href={
@@ -124,16 +125,16 @@ export default function ContactForm() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {step === 1 ? (
           <div>
-            <h3 className="text-xl font-bold text-blue-950 mb-6">
-              Step 1: How can we help?
+            <h3 className="text-xl font-bold text-blue-950 mb-5">
+              How can we help?
             </h3>
 
-            <div className="mb-6">
+            <div className="mb-5">
               <label
                 htmlFor="service"
-                className="block text-[14px] font-bold text-blue-950 mb-2"
+                className="block text-sm font-bold text-blue-950 mb-2"
               >
-                Primary Service Interest
+                Service Interest
               </label>
               <select
                 id="service"
@@ -143,7 +144,7 @@ export default function ContactForm() {
                 className="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none transition-colors bg-white font-medium"
               >
                 <option value="">General question / callback</option>
-                <option value="routine-cleaning">Routine Cleaning & Exam</option>
+                <option value="routine-cleaning">Routine Cleaning &amp; Exam</option>
                 <option value="general-checkup">General Dentistry</option>
                 <option value="invisalign-consult">Invisalign</option>
                 <option value="veneers-consult">Porcelain Veneers</option>
@@ -155,9 +156,9 @@ export default function ContactForm() {
             <div className="mb-6">
               <label
                 htmlFor="message"
-                className="block text-[14px] font-bold text-blue-950 mb-2"
+                className="block text-sm font-bold text-blue-950 mb-2"
               >
-                Tell us more (Optional)
+                Message (Optional)
               </label>
               <textarea
                 id="message"
@@ -166,16 +167,16 @@ export default function ContactForm() {
                 onChange={handleChange}
                 rows={4}
                 className="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none transition-colors resize-none bg-white font-medium"
-                placeholder="Tell us about your scheduling question..."
+                placeholder="Share your scheduling question or preferred times..."
               />
             </div>
 
             <button
               type="button"
               onClick={nextStep}
-              className="w-full rounded-full bg-cyan-500 px-6 py-4 text-[15px] font-bold text-white hover:bg-cyan-600 transition-colors"
+              className="w-full rounded-full bg-cyan-500 px-6 py-4 text-[15px] font-bold text-white hover:bg-cyan-600 transition-colors cursor-pointer"
             >
-              Continue to Details
+              Continue
             </button>
           </div>
         ) : (
@@ -184,33 +185,21 @@ export default function ContactForm() {
               <button
                 type="button"
                 onClick={prevStep}
-                className="text-slate-400 hover:text-cyan-500 transition-colors"
+                className="text-slate-500 hover:text-cyan-600 transition-colors cursor-pointer"
                 aria-label="Go back"
               >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M15 19l-7-7 7-7"
-                  />
-                </svg>
+                <ArrowLeft className="w-5 h-5" />
               </button>
               <h3 className="text-xl font-bold text-blue-950">
-                Step 2: Your Details
+                Contact Information
               </h3>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-6 mb-6">
+            <div className="grid sm:grid-cols-2 gap-5 mb-5">
               <div>
                 <label
                   htmlFor="firstName"
-                  className="block text-[14px] font-bold text-blue-950 mb-2"
+                  className="block text-sm font-bold text-blue-950 mb-2"
                 >
                   First Name *
                 </label>
@@ -227,7 +216,7 @@ export default function ContactForm() {
               <div>
                 <label
                   htmlFor="lastName"
-                  className="block text-[14px] font-bold text-blue-950 mb-2"
+                  className="block text-sm font-bold text-blue-950 mb-2"
                 >
                   Last Name *
                 </label>
@@ -243,10 +232,10 @@ export default function ContactForm() {
               </div>
             </div>
 
-            <div className="mb-6">
+            <div className="mb-5">
               <label
                 htmlFor="email"
-                className="block text-[14px] font-bold text-blue-950 mb-2"
+                className="block text-sm font-bold text-blue-950 mb-2"
               >
                 Email Address *
               </label>
@@ -261,10 +250,10 @@ export default function ContactForm() {
               />
             </div>
 
-            <div className="mb-8">
+            <div className="mb-7">
               <label
                 htmlFor="phone"
-                className="block text-[14px] font-bold text-blue-950 mb-2"
+                className="block text-sm font-bold text-blue-950 mb-2"
               >
                 Phone Number *
               </label>
@@ -282,7 +271,7 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-full bg-cyan-500 px-6 py-4 text-[15px] font-bold text-white hover:bg-cyan-600 transition-colors disabled:opacity-60"
+              className="w-full rounded-full bg-cyan-500 px-6 py-4 text-[15px] font-bold text-white hover:bg-cyan-600 transition-colors disabled:opacity-60 cursor-pointer"
             >
               {submitting ? "Sending Request..." : "Request Callback"}
             </button>

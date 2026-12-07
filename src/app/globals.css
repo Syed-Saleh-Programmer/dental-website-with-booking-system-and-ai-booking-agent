@@ -4,44 +4,44 @@
   --font-sans: var(--font-sans-main);
   --font-serif: var(--font-heading);
 
-  /* Cyan (replacing sage) */
-  --color-cyan-50: #ecfeff;
-  --color-cyan-100: #cffafe;
-  --color-cyan-200: #a5f3fc;
-  --color-cyan-300: #67e8f9;
-  --color-cyan-400: #22d3ee;
-  --color-cyan-500: #06b6d4;
-  --color-cyan-600: #0891b2;
-  --color-cyan-700: #0e7490;
-  --color-cyan-800: #155e75;
-  --color-cyan-900: #164e63;
+  /* Brand Cyan (Template Turquoise-Cyan Accent) */
+  --color-cyan-50: #ecfbff;
+  --color-cyan-100: #d1f4fe;
+  --color-cyan-200: #a5e9fc;
+  --color-cyan-300: #66d9f9;
+  --color-cyan-400: #22c7f2;
+  --color-cyan-500: #00b6e3;
+  --color-cyan-600: #0095bd;
+  --color-cyan-700: #047698;
+  --color-cyan-800: #0a5f7a;
+  --color-cyan-900: #0d4e65;
 
-  /* Slate (replacing cream) */
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
-  --color-slate-200: #e2e8f0;
-  --color-slate-300: #cbd5e1;
+  /* Soft Ice & Clinical Slate Surfaces */
+  --color-slate-50: #f4f8fc;
+  --color-slate-100: #eaf1f8;
+  --color-slate-200: #dbe6f2;
+  --color-slate-300: #c1d1e3;
 
-  /* Blue (replacing forest) */
-  --color-blue-50: #eff6ff;
-  --color-blue-100: #dbeafe;
-  --color-blue-200: #bfdbfe;
-  --color-blue-300: #93c5fd;
-  --color-blue-400: #60a5fa;
-  --color-blue-500: #3b82f6;
-  --color-blue-600: #2563eb;
-  --color-blue-700: #1d4ed8;
-  --color-blue-800: #1e40af;
-  --color-blue-900: #1e3a8a;
-  --color-blue-950: #172554;
+  /* Cobalt & Deep Navy Palette (matching template) */
+  --color-blue-50: #eff5ff;
+  --color-blue-100: #dce8fc;
+  --color-blue-200: #bfd5f9;
+  --color-blue-300: #93b8f4;
+  --color-blue-400: #6094ec;
+  --color-blue-500: #2d6ce0;
+  --color-blue-600: #1b53c5;
+  --color-blue-700: #1443a3;
+  --color-blue-800: #103c8a;
+  --color-blue-900: #0a367a;
+  --color-blue-950: #062658;
 
   /* Sky */
-  --color-sky-500: #0ea5e9;
+  --color-sky-500: #00b6e3;
 }
 
 :root {
-  --background: #f8fafc;
-  --foreground: #1e3a8a;
+  --background: #f4f8fc;
+  --foreground: #0a2540;
 }
 
 html {
@@ -58,27 +58,27 @@ body {
 }
 
 *:focus-visible {
-  outline: 2px solid #06b6d4;
+  outline: 2px solid #00b6e3;
   outline-offset: 2px;
 }
 
 ::selection {
-  background-color: #a5f3fc;
-  color: #1e3a8a;
+  background-color: #a5e9fc;
+  color: #062658;
 }
 
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: #f4f8fc;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c1d1e3;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0891b2;
+  background: #0095bd;
 }
 
 /* Scroll Reveal Animations */
@@ -137,21 +137,3 @@ body {
     transition: none;
   }
 }
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(-50% - 1rem));
-  }
-}
-
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-

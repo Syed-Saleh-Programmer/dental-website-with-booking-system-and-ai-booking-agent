@@ -6,8 +6,11 @@ import Gallery from "@/components/sections/Gallery";
 import Insurance from "@/components/sections/Insurance";
 import FAQ from "@/components/sections/FAQ";
 import Contact from "@/components/sections/Contact";
+import { getPublishedClinicContent } from "@/lib/server/content/clinic-content";
 
-export default function Home() {
+export default async function Home() {
+  const clinicContent = await getPublishedClinicContent();
+
   return (
     <>
       <Hero />
@@ -16,8 +19,12 @@ export default function Home() {
       <Services />
       <Gallery />
       <Insurance />
-      <FAQ />
-      <Contact />
+      <FAQ faqs={clinicContent.faqs} />
+      <Contact
+        phone={clinicContent.phone}
+        address={clinicContent.address}
+        publicHours={clinicContent.publicHours}
+      />
     </>
   );
 }

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Our Technology",
+  title: "Diagnostic Technology",
   description:
-    "Advanced dental technology including VELscope Vx oral cancer screening and low-radiation digital radiography in Culver City, CA.",
+    "Dental technology including VELscope Vx oral cancer screening and low-radiation digital radiography in Culver City, CA.",
 };
 
 const technologies = [
@@ -46,55 +47,44 @@ const technologies = [
 export default function TechnologyPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-blue-950 py-24 lg:py-32">
-        
+      <section className="relative overflow-hidden bg-blue-900 py-12 lg:py-16 border-b border-blue-800/60">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 relative z-10 text-white">
           <div className="max-w-2xl">
-            <h2 className="text-[12px] font-bold text-cyan-400 uppercase tracking-wider mb-4">
-              Advanced Technology
-            </h2>
-            <h1 className="font-sans font-bold text-5xl sm:text-6xl lg:text-[72px] leading-tight mb-6">
-              State-of-the-art dental technology.
+            <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">
+              Diagnostic Technology
             </h1>
-            <p className="text-lg text-blue-100 leading-relaxed max-w-lg font-light">
-              We invest in the latest dental technology to provide you with the most accurate diagnoses and effective treatments available.
+            <p className="text-base sm:text-lg text-blue-100 leading-relaxed max-w-lg font-light">
+              Low-radiation digital imaging and VELscope fluorescence screening for clear diagnostics and preventive exams.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-slate-50">
+      <section className="py-16 lg:py-20 bg-slate-50">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="space-y-32">
+          <div className="space-y-24">
             {technologies.map((tech, index) => (
               <div
                 key={tech.title}
-                className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center"
+                className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center"
               >
                 <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                  <div className="inline-flex items-center gap-4 mb-4">
-                    <span className="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center font-bold text-sm">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-[12px] font-bold text-cyan-600 uppercase tracking-wider">
-                      Technology
-                    </span>
-                  </div>
-                  <h2 className="font-sans font-bold text-4xl lg:text-[42px] leading-[1.1] text-blue-950 mb-5">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-100 text-cyan-700 font-bold text-sm mb-4">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h2 className="font-sans font-bold text-3xl lg:text-[38px] leading-[1.15] text-blue-950 mb-4">
                     {tech.title}
                   </h2>
-                  <p className="text-lg text-slate-500 mb-8 leading-relaxed font-light">
+                  <p className="text-base sm:text-lg text-slate-600 mb-6 leading-relaxed font-light">
                     {tech.description}
                   </p>
-                  <ul className="space-y-4">
+                  <ul className="space-y-3">
                     {tech.benefits.map((benefit) => (
-                      <li key={benefit} className="flex items-center gap-4">
-                        <div className="w-6 h-6 rounded-md bg-cyan-100 flex items-center justify-center shrink-0">
-                          <svg className="h-3.5 w-3.5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                          </svg>
+                      <li key={benefit} className="flex items-center gap-3">
+                        <div className="w-6 h-6 rounded-md bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0">
+                          <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                         </div>
-                        <span className="text-[16px] text-slate-600 font-medium">
+                        <span className="text-sm sm:text-base text-slate-700 font-medium">
                           {benefit}
                         </span>
                       </li>
@@ -124,22 +114,20 @@ export default function TechnologyPage() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-32 bg-white relative">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12 text-center bg-blue-950 p-16 rounded-[3rem] relative overflow-hidden text-white border-4 border-slate-50">
-          <h2 className="text-[12px] font-bold text-cyan-400 uppercase tracking-wider mb-4 relative z-10">
-            Get Started
+      <section className="py-20 lg:py-24 bg-white relative">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12 text-center bg-blue-950 p-12 sm:p-14 rounded-3xl relative overflow-hidden text-white">
+          <h2 className="font-sans font-bold text-3xl sm:text-4xl leading-[1.1] mb-4 relative z-10">
+            Book a Comprehensive Exam
           </h2>
-          <h3 className="font-sans font-bold text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] mb-6 relative z-10">
-            Experience the difference.
-          </h3>
-          <p className="text-lg text-blue-100 font-light mb-10 max-w-lg mx-auto leading-relaxed relative z-10">
-            Visit us to see how advanced technology improves your dental care.
+          <p className="text-base sm:text-lg text-blue-100 font-light mb-8 max-w-lg mx-auto leading-relaxed relative z-10">
+            Schedule an exam with digital X-rays and VELscope screening.
           </p>
           <Link
             href="/book?service=general-checkup"
-            className="inline-flex items-center justify-center rounded-full bg-cyan-500 px-10 py-4 text-sm font-bold text-white hover:bg-cyan-600 transition-colors relative z-10"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-cyan-500 px-8 py-4 text-sm font-bold text-white hover:bg-cyan-600 transition-colors relative z-10"
           >
-            Schedule Visit
+            <span>Book Exam</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

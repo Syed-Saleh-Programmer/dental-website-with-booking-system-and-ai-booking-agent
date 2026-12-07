@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
+import { draftMode } from "next/headers";
+import { VisualEditing } from "next-sanity/visual-editing";
 import Layout from "@/components/layout/Layout";
+import { isSanityConfigured } from "@/sanity/env";
+import { SanityLive } from "@/sanity/lib/live";
 import "./globals.css";
 
 const inter = Inter({
@@ -72,7 +76,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const isDraftMode = (await draftMode()).isEnabled;
+
   return (
     <html
       lang="en"
@@ -83,6 +89,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col bg-slate-50">
         <Layout>{children}</Layout>
+        {isSanityConfigured && <SanityLive />}
+        {isSanityConfigured && isDraftMode && <VisualEditing />}
       </body>
     </html>
   );

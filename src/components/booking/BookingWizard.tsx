@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 
 interface ServiceItem {
   id: string;
@@ -47,6 +48,13 @@ interface BookingResult {
 
 const PREFILL_STORAGE_KEY = "ccfdc_booking_prefill";
 
+const INPUT_CLS =
+  "h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-blue-950 placeholder:text-slate-400 transition focus:border-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/15";
+
+function cleanProviderLabel(name: string): string {
+  return name.replace(/\s*\(Synthetic\)/gi, "").trim();
+}
+
 function formatLocalDateTime(iso: string, timeZone: string): string {
   return new Intl.DateTimeFormat("en-US", {
     timeZone,
@@ -61,15 +69,34 @@ function formatLocalDateTime(iso: string, timeZone: string): string {
   }).format(new Date(iso));
 }
 
-function formatDateTab(localDate: string): string {
+function formatDateTabParts(localDate: string): {
+  weekday: string;
+  day: string;
+  month: string;
+  full: string;
+} {
   const [y, m, d] = localDate.split("-").map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  }).format(dt);
+  return {
+    weekday: new Intl.DateTimeFormat("en-US", {
+      weekday: "short",
+      timeZone: "UTC",
+    }).format(dt),
+    day: new Intl.DateTimeFormat("en-US", {
+      day: "numeric",
+      timeZone: "UTC",
+    }).format(dt),
+    month: new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      timeZone: "UTC",
+    }).format(dt),
+    full: new Intl.DateTimeFormat("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    }).format(dt),
+  };
 }
 
 export default function BookingWizard({
@@ -110,46 +137,25 @@ export default function BookingWizard({
   const [idempotencyKey, setIdempotencyKey] = useState<string>("");
   const [bookingResult, setBookingResult] = useState<BookingResult | null>(null);
 
-  // Load non-URL prefill (from homepage hero quick-book) once on mount
-  useEffect(() => {
-    try {
-      const raw = window.sessionStorage.getItem(PREFILL_STORAGE_KEY);
-      if (raw) {
-        window.sessionStorage.removeItem(PREFILL_STORAGE_KEY);
-        const parsed = JSON.parse(raw) as {
-          fullName?: string;
-          phone?: string;
-          serviceKey?: string;
-          preferredDate?: string;
-        };
-        if (parsed.fullName) {
-          const parts = parsed.fullName.trim().split(/\s+/);
-          setPatient((prev) => ({
-            ...prev,
-            firstName: prev.firstName || parts[0] || "",
-            lastName: prev.lastName || parts.slice(1).join(" ") || "",
-            phone: prev.phone || parsed.phone || "",
-          }));
-        } else if (parsed.phone) {
-          setPatient((prev) => ({ ...prev, phone: prev.phone || parsed.phone || "" }));
-        }
-        if (parsed.serviceKey && !initialServiceKey) {
-          setSelectedServiceKey(parsed.serviceKey);
-        }
-        if (parsed.preferredDate) {
-          setSelectedDate(parsed.preferredDate);
-        }
-      }
-    } catch {
-      // Ignore storage access errors
-    }
-  }, [initialServiceKey]);
-
   useEffect(() => {
     let active = true;
     async function loadCatalog() {
-      setLoadingCatalog(true);
-      setCatalogError(null);
+      let prefill: {
+        fullName?: string;
+        phone?: string;
+        serviceKey?: string;
+        preferredDate?: string;
+      } | null = null;
+      try {
+        const raw = window.sessionStorage.getItem(PREFILL_STORAGE_KEY);
+        if (raw) {
+          window.sessionStorage.removeItem(PREFILL_STORAGE_KEY);
+          prefill = JSON.parse(raw);
+        }
+      } catch {
+        // Ignore storage access errors
+      }
+
       try {
         const res = await fetch("/api/booking/services", { cache: "no-store" });
         const json = await res.json();
@@ -157,16 +163,37 @@ export default function BookingWizard({
           throw new Error(json.message || "Unable to load clinic services.");
         }
         if (!active) return;
+
+        if (prefill?.fullName) {
+          const parts = prefill.fullName.trim().split(/\s+/);
+          setPatient((prev) => ({
+            ...prev,
+            firstName: prev.firstName || parts[0] || "",
+            lastName: prev.lastName || parts.slice(1).join(" ") || "",
+            phone: prev.phone || prefill.phone || "",
+          }));
+        } else if (prefill?.phone) {
+          setPatient((prev) => ({
+            ...prev,
+            phone: prev.phone || prefill.phone || "",
+          }));
+        }
+        if (prefill?.preferredDate) {
+          setSelectedDate(prefill.preferredDate);
+        }
+
         setTimezone(json.clinic.timezone);
         setOnlineBookingEnabled(json.clinic.onlineBookingEnabled);
         setServices(json.services);
         setProviders(json.providers);
 
-        if (initialServiceKey) {
+        const targetKey =
+          initialServiceKey || prefill?.serviceKey || "";
+        if (targetKey) {
           const match = (json.services as ServiceItem[]).find(
             (s) =>
-              s.serviceKey === initialServiceKey ||
-              s.sanityServiceSlug === initialServiceKey
+              s.serviceKey === targetKey ||
+              s.sanityServiceSlug === targetKey
           );
           if (match) {
             setSelectedServiceKey(match.serviceKey);
@@ -185,7 +212,7 @@ export default function BookingWizard({
         if (active) setLoadingCatalog(false);
       }
     }
-    loadCatalog();
+    void loadCatalog();
     return () => {
       active = false;
     };
@@ -194,6 +221,11 @@ export default function BookingWizard({
   const selectedService = useMemo(
     () => services.find((s) => s.serviceKey === selectedServiceKey) ?? null,
     [services, selectedServiceKey]
+  );
+
+  const selectedProvider = useMemo(
+    () => providers.find((p) => p.id === selectedProviderId) ?? null,
+    [providers, selectedProviderId]
   );
 
   const loadSlots = useCallback(async () => {
@@ -224,12 +256,6 @@ export default function BookingWizard({
     }
   }, [selectedServiceKey, selectedProviderId]);
 
-  useEffect(() => {
-    if (step === 2 && selectedServiceKey) {
-      loadSlots();
-    }
-  }, [step, selectedServiceKey, selectedProviderId, loadSlots]);
-
   const availableDates = useMemo(
     () => Array.from(new Set(slots.map((s) => s.localDate))),
     [slots]
@@ -244,6 +270,7 @@ export default function BookingWizard({
     if (!selectedServiceKey) return;
     setSubmitError(null);
     setStep(2);
+    void loadSlots();
   };
 
   const handleGoToStep3 = () => {
@@ -325,29 +352,48 @@ export default function BookingWizard({
 
   if (loadingCatalog) {
     return (
-      <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-100 text-center">
-        <p className="text-slate-500 font-medium">Loading available dental services...</p>
+      <div className="grid lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-6">
+          <div className="grid grid-cols-3 gap-3">
+            <div className="h-11 rounded-2xl bg-slate-200/70 animate-pulse" />
+            <div className="h-11 rounded-2xl bg-slate-100 animate-pulse" />
+            <div className="h-11 rounded-2xl bg-slate-100 animate-pulse" />
+          </div>
+          <div className="space-y-2">
+            <div className="h-7 w-56 rounded-lg bg-slate-200/70 animate-pulse" />
+            <div className="h-4 w-80 max-w-full rounded-lg bg-slate-100 animate-pulse" />
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="h-28 rounded-2xl border border-slate-100 bg-slate-50 animate-pulse"
+              />
+            ))}
+          </div>
+        </div>
+        <div className="lg:col-span-4 h-72 rounded-3xl bg-white border border-slate-200/80 p-6 animate-pulse" />
       </div>
     );
   }
 
   if (catalogError) {
     return (
-      <div className="bg-white rounded-3xl p-8 sm:p-12 border border-red-100">
+      <div className="bg-white rounded-3xl p-8 sm:p-12 border border-red-200 shadow-xs max-w-2xl mx-auto">
         <h2 className="text-xl font-bold text-blue-950 mb-2">
           Online scheduling is temporarily unavailable
         </h2>
-        <p className="text-slate-600 mb-6">{catalogError}</p>
-        <div className="flex flex-wrap gap-4">
+        <p className="text-slate-600 mb-6 text-sm sm:text-base">{catalogError}</p>
+        <div className="flex flex-wrap gap-3">
           <a
             href="tel:+13106425999"
-            className="inline-flex items-center justify-center rounded-full bg-cyan-500 px-6 py-3 text-sm font-bold text-white hover:bg-cyan-600 transition-colors"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-cyan-500 px-6 text-sm font-bold text-white hover:bg-cyan-600 transition-colors"
           >
             Call (310) 642-5999
           </a>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-full border-2 border-slate-200 px-6 py-3 text-sm font-bold text-blue-950 hover:border-cyan-500 transition-colors"
+            className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 px-6 text-sm font-bold text-blue-950 hover:border-cyan-500 transition-colors"
           >
             Request a Callback
           </Link>
@@ -358,23 +404,23 @@ export default function BookingWizard({
 
   if (!onlineBookingEnabled) {
     return (
-      <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-100">
+      <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xs max-w-2xl mx-auto">
         <h2 className="text-2xl font-bold text-blue-950 mb-3">
           Online booking is currently paused
         </h2>
-        <p className="text-slate-600 mb-6">
-          Our team is happy to schedule your visit by phone or callback request.
+        <p className="text-slate-600 mb-6 text-sm sm:text-base">
+          Please call us at (310) 642-5999 or request a callback.
         </p>
-        <div className="flex flex-wrap gap-4">
+        <div className="flex flex-wrap gap-3">
           <a
             href="tel:+13106425999"
-            className="inline-flex items-center justify-center rounded-full bg-cyan-500 px-6 py-3 text-sm font-bold text-white hover:bg-cyan-600 transition-colors"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-cyan-500 px-6 text-sm font-bold text-white hover:bg-cyan-600 transition-colors"
           >
             Call (310) 642-5999
           </a>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-full border-2 border-slate-200 px-6 py-3 text-sm font-bold text-blue-950 hover:border-cyan-500 transition-colors"
+            className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 px-6 text-sm font-bold text-blue-950 hover:border-cyan-500 transition-colors"
           >
             Request a Callback
           </Link>
@@ -384,392 +430,479 @@ export default function BookingWizard({
   }
 
   return (
-    <div className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-100">
-      {/* Progress Indicator */}
-      {step < 4 && (
-        <nav aria-label="Booking progress" className="mb-8">
-          <ol className="grid grid-cols-3 gap-3 text-xs sm:text-sm font-bold">
-            {[
-              { num: 1, label: "1. Service" },
-              { num: 2, label: "2. Date & Time" },
-              { num: 3, label: "3. Your Details" },
-            ].map((item) => {
-              const active = step === item.num;
-              const done = step > item.num;
-              return (
-                <li
-                  key={item.num}
-                  className={`rounded-2xl px-4 py-3 text-center transition-colors ${
-                    active
-                      ? "bg-blue-950 text-white"
-                      : done
-                        ? "bg-cyan-50 text-cyan-700"
-                        : "bg-slate-50 text-slate-400"
-                  }`}
-                >
-                  {item.label}
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-      )}
-
-      {submitError && (
-        <div
-          role="alert"
-          className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-900"
-        >
-          {submitError}
-        </div>
-      )}
-
-      {/* Step 1: Service & Provider */}
-      {step === 1 && (
-        <div className="space-y-8">
-          <div>
-            <h2 className="font-sans font-bold text-2xl sm:text-3xl text-blue-950 mb-2">
-              Choose your visit type
-            </h2>
-            <p className="text-slate-500 text-sm sm:text-base">
-              Routine checkups confirm immediately. Specialized cosmetic or TMJ
-              consultations reserve your time while our team reviews.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-4">
-            {services.map((service) => {
-              const selected = service.serviceKey === selectedServiceKey;
-              const isAuto = service.bookingMode === "auto_confirm";
-              return (
-                <button
-                  key={service.id}
-                  type="button"
-                  onClick={() => setSelectedServiceKey(service.serviceKey)}
-                  aria-pressed={selected}
-                  className={`text-left rounded-2xl p-5 border-2 transition-all ${
-                    selected
-                      ? "border-cyan-500 bg-cyan-50/40"
-                      : "border-slate-100 bg-slate-50/60 hover:border-slate-200"
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <span className="font-bold text-blue-950 text-base">
-                      {service.name}
-                    </span>
-                    <span
-                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
-                        isAuto
-                          ? "bg-emerald-100 text-emerald-800"
-                          : "bg-blue-100 text-blue-900"
+    <div className="grid lg:grid-cols-12 gap-8 items-start">
+      <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/80 shadow-xs">
+        {step < 4 && (
+          <nav aria-label="Booking progress" className="mb-8">
+            <ol className="grid grid-cols-3 gap-2.5 sm:gap-3">
+              {[
+                { num: 1 as const, label: "Service" },
+                { num: 2 as const, label: "Date & Time" },
+                { num: 3 as const, label: "Your Details" },
+              ].map((item) => {
+                const active = step === item.num;
+                const done = step > item.num;
+                const clickable = done && step < 4;
+                return (
+                  <li key={item.num}>
+                    <button
+                      type="button"
+                      disabled={!clickable}
+                      onClick={() => clickable && setStep(item.num)}
+                      className={`w-full flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-left transition-all border ${
+                        active
+                          ? "bg-blue-950 border-blue-950 text-white shadow-xs"
+                          : done
+                            ? "bg-cyan-50 border-cyan-200 text-blue-950 hover:bg-cyan-100/70 cursor-pointer"
+                            : "bg-slate-50 border-slate-200/70 text-slate-400 cursor-default"
                       }`}
                     >
-                      {isAuto ? "Instant Confirm" : "Staff Review"}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-500 font-medium">
-                    {service.durationMinutes} min ·{" "}
-                    {isAuto
-                      ? "Confirmed right away"
-                      : "Holds slot for clinic approval"}
+                      <span
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                          active
+                            ? "bg-cyan-500 text-white"
+                            : done
+                              ? "bg-cyan-600 text-white"
+                              : "bg-slate-200 text-slate-600"
+                        }`}
+                      >
+                        {done ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : item.num}
+                      </span>
+                      <span className="text-xs sm:text-sm font-bold truncate">
+                        {item.label}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+        )}
+
+        {submitError && (
+          <div
+            role="alert"
+            className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-900"
+          >
+            {submitError}
+          </div>
+        )}
+
+        {/* Step 1: Service & Provider */}
+        {step === 1 && (
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-sans font-bold text-2xl text-blue-950">
+                Choose a service
+              </h2>
+              <p className="text-slate-600 text-sm mt-1">
+                Routine checkups confirm immediately; consultations hold your time
+                for review.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              {services.map((service) => {
+                const selected = service.serviceKey === selectedServiceKey;
+                const isAuto = service.bookingMode === "auto_confirm";
+                return (
+                  <button
+                    key={service.id}
+                    type="button"
+                    onClick={() => setSelectedServiceKey(service.serviceKey)}
+                    aria-pressed={selected}
+                    className={`flex flex-col justify-between h-full text-left rounded-2xl p-5 border-2 transition-all cursor-pointer ${
+                      selected
+                        ? "border-cyan-600 bg-cyan-50/40 ring-2 ring-cyan-500/15"
+                        : "border-slate-200/80 bg-white hover:border-cyan-300 hover:bg-slate-50/60"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span
+                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+                            isAuto
+                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                              : "bg-blue-50 text-blue-900 border border-blue-200"
+                          }`}
+                        >
+                          {isAuto ? "Instant Confirm" : "Staff Review"}
+                        </span>
+
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 tabular-nums">
+                          {service.durationMinutes} min
+                        </span>
+                      </div>
+
+                      <h3 className="font-bold text-blue-950 text-base leading-snug">
+                        {service.name}
+                      </h3>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="pt-2 border-t border-slate-100">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <label className="text-sm font-bold text-blue-950">
+                  Provider Preference
+                </label>
+                <span className="text-xs font-medium text-slate-500">Optional</span>
+              </div>
+
+              <div className="grid sm:grid-cols-3 gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProviderId("")}
+                  aria-pressed={selectedProviderId === ""}
+                  className={`rounded-xl border-2 p-3.5 text-left transition-all cursor-pointer ${
+                    selectedProviderId === ""
+                      ? "border-cyan-600 bg-cyan-50/40"
+                      : "border-slate-200/80 bg-white hover:border-cyan-300"
+                  }`}
+                >
+                  <p className="text-sm font-bold text-blue-950">First Available</p>
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    Earliest open clinician
                   </p>
                 </button>
-              );
-            })}
-          </div>
 
-          <div>
-            <label
-              htmlFor="provider-preference"
-              className="block text-sm font-bold text-blue-950 mb-2"
-            >
-              Provider preference (optional)
-            </label>
-            <select
-              id="provider-preference"
-              value={selectedProviderId}
-              onChange={(e) => setSelectedProviderId(e.target.value)}
-              className="w-full sm:w-80 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-blue-950 focus:border-cyan-500 focus:outline-none"
-            >
-              <option value="">First available provider</option>
-              {providers.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.displayName}
-                  {p.credentials ? `, ${p.credentials}` : ""}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-100">
-            <Link
-              href="/booking/manage"
-              className="text-sm font-bold text-cyan-600 hover:text-cyan-700 underline underline-offset-4"
-            >
-              Already booked? Manage or reschedule
-            </Link>
-            <button
-              type="button"
-              onClick={handleGoToStep2}
-              disabled={!selectedServiceKey}
-              className="rounded-full bg-cyan-500 px-8 py-4 text-sm font-bold text-white hover:bg-cyan-600 transition-colors disabled:opacity-50"
-            >
-              See Available Times
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Step 2: Date & Time */}
-      {step === 2 && selectedService && (
-        <div className="space-y-8">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h2 className="font-sans font-bold text-2xl sm:text-3xl text-blue-950 mb-1">
-                Select a time ({timezone === "America/Los_Angeles" ? "Pacific Time" : timezone})
-              </h2>
-              <p className="text-sm text-slate-500">
-                {selectedService.name} ({selectedService.durationMinutes} min) ·{" "}
-                {selectedService.bookingMode === "auto_confirm"
-                  ? "Confirms automatically"
-                  : "Reserves your time pending front-desk approval"}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setStep(1)}
-              className="text-sm font-bold text-slate-500 hover:text-blue-950 underline underline-offset-4"
-            >
-              Change service
-            </button>
-          </div>
-
-          {slotsLoading ? (
-            <div className="py-12 text-center text-slate-500 font-medium">
-              Checking live clinic schedule...
-            </div>
-          ) : slotsError ? (
-            <div className="rounded-2xl border border-red-100 bg-red-50 p-6">
-              <p className="text-sm font-medium text-red-800 mb-4">{slotsError}</p>
-              <button
-                type="button"
-                onClick={loadSlots}
-                className="rounded-full bg-blue-950 px-5 py-2.5 text-xs font-bold text-white"
-              >
-                Retry
-              </button>
-            </div>
-          ) : availableDates.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <h3 className="font-bold text-blue-950 mb-2">
-                No online slots in the next 2 weeks
-              </h3>
-              <p className="text-sm text-slate-600 mb-4">
-                Please call us at (310) 642-5999 or request a callback so our
-                front desk can find an opening.
-              </p>
-              <Link
-                href="/contact"
-                className="inline-flex rounded-full bg-cyan-500 px-6 py-3 text-sm font-bold text-white hover:bg-cyan-600 transition-colors"
-              >
-                Request a Callback
-              </Link>
-            </div>
-          ) : (
-            <>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
-                  Available Dates
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {availableDates.map((d) => (
+                {providers.map((p) => {
+                  const isPicked = selectedProviderId === p.id;
+                  const cleanName = cleanProviderLabel(p.displayName);
+                  return (
                     <button
-                      key={d}
+                      key={p.id}
                       type="button"
-                      onClick={() => {
-                        setSelectedDate(d);
-                        setSelectedSlot(null);
-                      }}
-                      className={`rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${
-                        selectedDate === d
-                          ? "bg-blue-950 text-white"
-                          : "bg-slate-50 text-blue-950 hover:bg-cyan-50"
+                      onClick={() => setSelectedProviderId(p.id)}
+                      aria-pressed={isPicked}
+                      className={`rounded-xl border-2 p-3.5 text-left transition-all cursor-pointer ${
+                        isPicked
+                          ? "border-cyan-600 bg-cyan-50/40"
+                          : "border-slate-200/80 bg-white hover:border-cyan-300"
                       }`}
                     >
-                      {formatDateTab(d)}
+                      <p className="text-sm font-bold text-blue-950 truncate">
+                        {cleanName}
+                        {p.credentials ? `, ${p.credentials}` : ""}
+                      </p>
+                      <p className="text-xs text-slate-600 mt-0.5 truncate">
+                        {p.specialty || "General Care"}
+                      </p>
                     </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-slate-100">
+              <Link
+                href="/booking/manage"
+                className="text-sm font-semibold text-cyan-700 hover:text-cyan-800 underline underline-offset-4"
+              >
+                Already booked? Manage visit
+              </Link>
+              <button
+                type="button"
+                onClick={handleGoToStep2}
+                disabled={!selectedServiceKey}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-cyan-500 px-8 text-sm font-bold text-white shadow-xs hover:bg-cyan-600 transition-colors disabled:opacity-50 cursor-pointer"
+              >
+                <span>See Available Times</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Step 2: Date & Time */}
+        {step === 2 && selectedService && (
+          <div className="space-y-7">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h2 className="font-sans font-bold text-2xl text-blue-950">
+                  Select a date and time
+                </h2>
+                <p className="text-sm text-slate-600 mt-1">
+                  {timezone === "America/Los_Angeles" ? "Pacific Time (PT)" : timezone}{" "}
+                  &middot; {selectedService.durationMinutes} min
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStep(1)}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 hover:text-cyan-800 cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Change service</span>
+              </button>
+            </div>
+
+            {slotsLoading ? (
+              <div className="space-y-5 py-2">
+                <div className="flex gap-2.5 overflow-hidden">
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="h-16 w-20 shrink-0 rounded-2xl bg-slate-100 animate-pulse"
+                    />
+                  ))}
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {Array.from({ length: 8 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="h-11 rounded-xl bg-slate-100 animate-pulse"
+                    />
                   ))}
                 </div>
               </div>
-
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
-                  Available Times on {selectedDate ? formatDateTab(selectedDate) : ""}
+            ) : slotsError ? (
+              <div className="rounded-2xl border border-red-200 bg-red-50 p-6">
+                <p className="text-sm font-semibold text-red-800 mb-4">{slotsError}</p>
+                <button
+                  type="button"
+                  onClick={loadSlots}
+                  className="h-10 rounded-full bg-blue-950 px-5 text-xs font-bold text-white cursor-pointer"
+                >
+                  Retry
+                </button>
+              </div>
+            ) : availableDates.length === 0 ? (
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-4">
+                <h3 className="font-bold text-blue-950 text-base">
+                  No online openings in the next 14 days
+                </h3>
+                <p className="text-sm text-slate-600">
+                  Please call us at (310) 642-5999 or request a callback.
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  {slotsForDate.map((slot) => {
-                    const isPicked = selectedSlot?.startsAt === slot.startsAt;
-                    return (
-                      <button
-                        key={slot.startsAt}
-                        type="button"
-                        onClick={() => setSelectedSlot(slot)}
-                        className={`rounded-xl border-2 px-3 py-3 text-sm font-bold transition-all ${
-                          isPicked
-                            ? "border-cyan-500 bg-cyan-500 text-white"
-                            : "border-slate-100 bg-white text-blue-950 hover:border-cyan-400"
-                        }`}
-                      >
-                        {slot.localTimeLabel}
-                      </button>
-                    );
-                  })}
-                </div>
+                <Link
+                  href="/contact"
+                  className="inline-flex h-11 items-center rounded-full bg-cyan-500 px-6 text-sm font-bold text-white hover:bg-cyan-600 transition-colors"
+                >
+                  Request a Callback
+                </Link>
               </div>
-
-              {selectedSlot?.bookingMode === "staff_review" &&
-                selectedSlot.estimatedHoldExpiresAt && (
-                  <div className="rounded-2xl bg-blue-50 border border-blue-100 p-4 text-sm text-blue-950">
-                    <strong>Temporary Hold Policy:</strong> Submitting this
-                    request reserves your time until{" "}
-                    <strong>
-                      {formatLocalDateTime(
-                        selectedSlot.estimatedHoldExpiresAt,
-                        timezone
-                      )}
-                    </strong>{" "}
-                    while our front desk reviews and confirms.
+            ) : (
+              <>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                    Date
+                  </p>
+                  <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5">
+                    {availableDates.map((d) => {
+                      const parts = formatDateTabParts(d);
+                      const active = selectedDate === d;
+                      return (
+                        <button
+                          key={d}
+                          type="button"
+                          onClick={() => {
+                            setSelectedDate(d);
+                            setSelectedSlot(null);
+                          }}
+                          className={`rounded-2xl border p-2.5 text-center transition-all cursor-pointer ${
+                            active
+                              ? "bg-blue-950 border-blue-950 text-white shadow-xs"
+                              : "bg-slate-50/70 border-slate-200/80 text-blue-950 hover:border-cyan-400 hover:bg-cyan-50/50"
+                          }`}
+                        >
+                          <span
+                            className={`block text-[11px] font-bold uppercase ${
+                              active ? "text-cyan-300" : "text-slate-500"
+                            }`}
+                          >
+                            {parts.weekday}
+                          </span>
+                          <span className="block text-lg font-bold leading-tight mt-0.5 tabular-nums">
+                            {parts.day}
+                          </span>
+                          <span
+                            className={`block text-[11px] font-semibold ${
+                              active ? "text-blue-200" : "text-slate-600"
+                            }`}
+                          >
+                            {parts.month}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
-                )}
+                </div>
 
-              <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => setStep(1)}
-                  className="rounded-full border-2 border-slate-200 px-6 py-3 text-sm font-bold text-blue-950 hover:border-slate-300"
-                >
-                  Back
-                </button>
-                <button
-                  type="button"
-                  onClick={handleGoToStep3}
-                  disabled={!selectedSlot}
-                  className="rounded-full bg-cyan-500 px-8 py-3.5 text-sm font-bold text-white hover:bg-cyan-600 transition-colors disabled:opacity-50"
-                >
-                  Continue to Details
-                </button>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                    Available Times &middot;{" "}
+                    {selectedDate ? formatDateTabParts(selectedDate).full : ""}
+                  </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                    {slotsForDate.map((slot) => {
+                      const isPicked = selectedSlot?.startsAt === slot.startsAt;
+                      return (
+                        <button
+                          key={slot.startsAt}
+                          type="button"
+                          onClick={() => setSelectedSlot(slot)}
+                          className={`h-11 rounded-xl border-2 px-3 text-sm font-bold transition-all tabular-nums cursor-pointer ${
+                            isPicked
+                              ? "border-cyan-600 bg-cyan-500 text-white shadow-xs"
+                              : "border-slate-200 bg-white text-blue-950 hover:border-cyan-400 hover:bg-cyan-50/30"
+                          }`}
+                        >
+                          {slot.localTimeLabel}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {selectedSlot?.bookingMode === "staff_review" &&
+                  selectedSlot.estimatedHoldExpiresAt && (
+                    <div className="rounded-2xl bg-blue-50 border border-blue-200/80 p-4 text-sm text-blue-950">
+                      Submitting places a hold until{" "}
+                      <strong>
+                        {formatLocalDateTime(
+                          selectedSlot.estimatedHoldExpiresAt,
+                          timezone
+                        )}
+                      </strong>{" "}
+                      while our team reviews.
+                    </div>
+                  )}
+
+                <div className="flex items-center justify-between pt-5 border-t border-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => setStep(1)}
+                    className="inline-flex h-11 items-center gap-1.5 rounded-full border border-slate-300 bg-white px-6 text-sm font-bold text-blue-950 hover:bg-slate-50 cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    <span>Back</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleGoToStep3}
+                    disabled={!selectedSlot}
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-cyan-500 px-8 text-sm font-bold text-white shadow-xs hover:bg-cyan-600 transition-colors disabled:opacity-50 cursor-pointer"
+                  >
+                    <span>Continue</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* Step 3: Patient Details */}
+        {step === 3 && selectedService && selectedSlot && (
+          <form onSubmit={handleSubmitBooking} className="space-y-6">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h2 className="font-sans font-bold text-2xl text-blue-950">
+                  Patient details
+                </h2>
+                <p className="text-sm text-slate-600 mt-1">
+                  Enter your contact details for confirmation updates.
+                </p>
               </div>
-            </>
-          )}
-        </div>
-      )}
-
-      {/* Step 3: Patient Details & Review */}
-      {step === 3 && selectedService && selectedSlot && (
-        <form onSubmit={handleSubmitBooking} className="space-y-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h2 className="font-sans font-bold text-2xl sm:text-3xl text-blue-950 mb-1">
-                Your contact details
-              </h2>
-              <p className="text-sm text-slate-500">
-                {selectedService.name} ·{" "}
-                {formatLocalDateTime(selectedSlot.startsAt, timezone)}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setStep(2)}
-              className="text-sm font-bold text-slate-500 hover:text-blue-950 underline underline-offset-4"
-            >
-              Change time
-            </button>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label
-                htmlFor="booking-first-name"
-                className="block text-sm font-bold text-blue-950 mb-2"
+              <button
+                type="button"
+                onClick={() => setStep(2)}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 hover:text-cyan-800 cursor-pointer"
               >
-                First Name *
-              </label>
-              <input
-                id="booking-first-name"
-                type="text"
-                required
-                value={patient.firstName}
-                onChange={(e) =>
-                  setPatient({ ...patient, firstName: e.target.value })
-                }
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-blue-950 font-medium focus:border-cyan-500 focus:outline-none"
-              />
+                <ArrowLeft className="w-4 h-4" />
+                <span>Change time</span>
+              </button>
             </div>
-            <div>
-              <label
-                htmlFor="booking-last-name"
-                className="block text-sm font-bold text-blue-950 mb-2"
-              >
-                Last Name *
-              </label>
-              <input
-                id="booking-last-name"
-                type="text"
-                required
-                value={patient.lastName}
-                onChange={(e) =>
-                  setPatient({ ...patient, lastName: e.target.value })
-                }
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-blue-950 font-medium focus:border-cyan-500 focus:outline-none"
-              />
-            </div>
-          </div>
 
-          <div className="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label
-                htmlFor="booking-email"
-                className="block text-sm font-bold text-blue-950 mb-2"
-              >
-                Email Address *
-              </label>
-              <input
-                id="booking-email"
-                type="email"
-                required
-                value={patient.email}
-                onChange={(e) =>
-                  setPatient({ ...patient, email: e.target.value })
-                }
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-blue-950 font-medium focus:border-cyan-500 focus:outline-none"
-              />
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="booking-first-name"
+                  className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5"
+                >
+                  First Name *
+                </label>
+                <input
+                  id="booking-first-name"
+                  type="text"
+                  required
+                  placeholder="Jane"
+                  value={patient.firstName}
+                  onChange={(e) =>
+                    setPatient({ ...patient, firstName: e.target.value })
+                  }
+                  className={INPUT_CLS}
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="booking-last-name"
+                  className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5"
+                >
+                  Last Name *
+                </label>
+                <input
+                  id="booking-last-name"
+                  type="text"
+                  required
+                  placeholder="Doe"
+                  value={patient.lastName}
+                  onChange={(e) =>
+                    setPatient({ ...patient, lastName: e.target.value })
+                  }
+                  className={INPUT_CLS}
+                />
+              </div>
             </div>
-            <div>
-              <label
-                htmlFor="booking-phone"
-                className="block text-sm font-bold text-blue-950 mb-2"
-              >
-                Phone Number *
-              </label>
-              <input
-                id="booking-phone"
-                type="tel"
-                required
-                value={patient.phone}
-                onChange={(e) =>
-                  setPatient({ ...patient, phone: e.target.value })
-                }
-                placeholder="(310) 555-0100"
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-blue-950 font-medium focus:border-cyan-500 focus:outline-none"
-              />
-            </div>
-          </div>
 
-          <div className="grid sm:grid-cols-2 gap-5">
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="booking-email"
+                  className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5"
+                >
+                  Email Address *
+                </label>
+                <input
+                  id="booking-email"
+                  type="email"
+                  required
+                  placeholder="jane@example.com"
+                  value={patient.email}
+                  onChange={(e) =>
+                    setPatient({ ...patient, email: e.target.value })
+                  }
+                  className={INPUT_CLS}
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="booking-phone"
+                  className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5"
+                >
+                  Phone Number *
+                </label>
+                <input
+                  id="booking-phone"
+                  type="tel"
+                  required
+                  value={patient.phone}
+                  onChange={(e) =>
+                    setPatient({ ...patient, phone: e.target.value })
+                  }
+                  placeholder="(310) 555-0100"
+                  className={INPUT_CLS}
+                />
+              </div>
+            </div>
+
             <div>
               <label
                 htmlFor="booking-language"
-                className="block text-sm font-bold text-blue-950 mb-2"
+                className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5"
               >
                 Preferred Language
               </label>
@@ -782,143 +915,203 @@ export default function BookingWizard({
                     preferredLanguage: e.target.value as "en" | "es" | "pt",
                   })
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-blue-950 font-medium focus:border-cyan-500 focus:outline-none"
+                className={`${INPUT_CLS} sm:max-w-xs`}
               >
                 <option value="en">English</option>
                 <option value="es">Español (Spanish)</option>
                 <option value="pt">Português (Portuguese)</option>
               </select>
             </div>
-          </div>
 
-          <div>
-            <label
-              htmlFor="booking-notes"
-              className="block text-sm font-bold text-blue-950 mb-2"
-            >
-              Visit notes (optional)
-            </label>
-            <textarea
-              id="booking-notes"
-              rows={3}
-              value={patient.patientNotes}
-              onChange={(e) =>
-                setPatient({ ...patient, patientNotes: e.target.value })
-              }
-              placeholder="Share scheduling preferences or questions for the front desk (avoid entering sensitive medical history)."
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-blue-950 font-medium focus:border-cyan-500 focus:outline-none resize-none"
-            />
-          </div>
-
-          <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-            <button
-              type="button"
-              onClick={() => setStep(2)}
-              disabled={submitting}
-              className="rounded-full border-2 border-slate-200 px-6 py-3 text-sm font-bold text-blue-950 hover:border-slate-300"
-            >
-              Back
-            </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="rounded-full bg-cyan-500 px-8 py-4 text-sm font-bold text-white hover:bg-cyan-600 transition-colors disabled:opacity-60"
-            >
-              {submitting
-                ? "Submitting..."
-                : selectedService.bookingMode === "auto_confirm"
-                  ? "Confirm Appointment"
-                  : "Request Appointment Hold"}
-            </button>
-          </div>
-        </form>
-      )}
-
-      {/* Step 4: Confirmation / Request Received */}
-      {step === 4 && bookingResult && (
-        <div className="text-center py-4 space-y-6">
-          <div className="w-16 h-16 mx-auto rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center">
-            <svg
-              className="w-8 h-8"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2.5}
-                d="M5 13l4 4L19 7"
+            <div>
+              <label
+                htmlFor="booking-notes"
+                className="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5"
+              >
+                Notes (optional)
+              </label>
+              <textarea
+                id="booking-notes"
+                rows={3}
+                value={patient.patientNotes}
+                onChange={(e) =>
+                  setPatient({ ...patient, patientNotes: e.target.value })
+                }
+                placeholder="Scheduling preferences or questions for the front desk..."
+                className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-sm font-medium text-blue-950 placeholder:text-slate-400 focus:border-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/15 resize-none"
               />
-            </svg>
-          </div>
+            </div>
 
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-cyan-600 mb-2">
-              {bookingResult.status === "confirmed"
-                ? "Appointment Confirmed"
-                : "Request Received"}
-            </p>
-            <h2 className="font-sans font-bold text-3xl text-blue-950 mb-3">
-              {bookingResult.status === "confirmed"
-                ? "We look forward to seeing you."
-                : "Your preferred slot is on hold."}
-            </h2>
-            <p className="text-slate-600 max-w-md mx-auto text-sm sm:text-base">
-              {bookingResult.status === "confirmed"
-                ? "Your appointment has been saved to our clinic calendar."
-                : "Our front desk reviews specialized requests within 1 business day and before your hold deadline."}
-            </p>
-          </div>
+            <div className="flex items-center justify-between pt-5 border-t border-slate-100">
+              <button
+                type="button"
+                onClick={() => setStep(2)}
+                disabled={submitting}
+                className="inline-flex h-11 items-center gap-1.5 rounded-full border border-slate-300 bg-white px-6 text-sm font-bold text-blue-950 hover:bg-slate-50 cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back</span>
+              </button>
+              <button
+                type="submit"
+                disabled={submitting}
+                className="h-11 rounded-full bg-cyan-500 px-8 text-sm font-bold text-white shadow-xs hover:bg-cyan-600 transition-colors disabled:opacity-60 cursor-pointer"
+              >
+                {submitting
+                  ? "Submitting..."
+                  : selectedService.bookingMode === "auto_confirm"
+                    ? "Confirm Appointment"
+                    : "Request Appointment Hold"}
+              </button>
+            </div>
+          </form>
+        )}
 
-          <div className="max-w-md mx-auto rounded-2xl bg-slate-50 border border-slate-200 p-6 text-left space-y-3 text-sm">
-            <div className="flex justify-between gap-4">
-              <span className="text-slate-500 font-medium">Reference</span>
-              <span className="font-bold text-blue-950">
-                {bookingResult.referenceCode}
-              </span>
+        {/* Step 4: Confirmation Receipt */}
+        {step === 4 && bookingResult && (
+          <div className="py-4 space-y-6">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 shrink-0 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <Check className="w-7 h-7 stroke-[2.5]" />
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-cyan-700">
+                  {bookingResult.status === "confirmed"
+                    ? "Appointment Confirmed"
+                    : "Hold Requested"}
+                </p>
+                <h2 className="font-sans font-bold text-2xl sm:text-3xl text-blue-950 mt-0.5">
+                  {bookingResult.status === "confirmed"
+                    ? "Your visit is booked."
+                    : "Your preferred slot is held."}
+                </h2>
+              </div>
             </div>
-            <div className="flex justify-between gap-4">
-              <span className="text-slate-500 font-medium">Service</span>
-              <span className="font-bold text-blue-950 text-right">
-                {bookingResult.serviceName}
-              </span>
-            </div>
-            <div className="flex justify-between gap-4">
-              <span className="text-slate-500 font-medium">Date & Time</span>
-              <span className="font-bold text-blue-950 text-right">
-                {formatLocalDateTime(bookingResult.startsAt, bookingResult.timezone)}
-              </span>
-            </div>
-            {bookingResult.holdExpiresAt && (
-              <div className="flex justify-between gap-4 pt-2 border-t border-slate-200">
-                <span className="text-slate-500 font-medium">Hold Deadline</span>
-                <span className="font-bold text-amber-700 text-right">
-                  {formatLocalDateTime(
-                    bookingResult.holdExpiresAt,
-                    bookingResult.timezone
-                  )}
+
+            <p className="text-slate-600 text-sm sm:text-base">
+              {bookingResult.status === "confirmed"
+                ? "Your appointment is on our schedule. Save your reference code to reschedule or cancel anytime."
+                : "Our team reviews requests within 1 business day and before the hold expires."}
+            </p>
+
+            <div className="rounded-2xl bg-slate-50 border border-slate-200 p-6 space-y-3.5 text-sm">
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-slate-600 font-medium">Reference Code</span>
+                <span className="rounded-lg bg-white border border-slate-200 px-3 py-1 font-mono font-bold text-blue-950">
+                  {bookingResult.referenceCode}
                 </span>
               </div>
-            )}
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-slate-600 font-medium">Service</span>
+                <span className="font-bold text-blue-950 text-right">
+                  {bookingResult.serviceName}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-slate-600 font-medium">Date &amp; Time</span>
+                <span className="font-bold text-blue-950 text-right">
+                  {formatLocalDateTime(bookingResult.startsAt, bookingResult.timezone)}
+                </span>
+              </div>
+              {bookingResult.holdExpiresAt && (
+                <div className="flex items-center justify-between gap-4 pt-3 border-t border-slate-200">
+                  <span className="text-slate-600 font-medium">Hold Deadline</span>
+                  <span className="font-bold text-amber-800 text-right">
+                    {formatLocalDateTime(
+                      bookingResult.holdExpiresAt,
+                      bookingResult.timezone
+                    )}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/booking/manage"
+                className="inline-flex h-11 items-center rounded-full bg-blue-950 px-7 text-sm font-bold text-white hover:bg-blue-900 transition-colors"
+              >
+                Manage or Reschedule Visit
+              </Link>
+              <Link
+                href="/"
+                className="inline-flex h-11 items-center rounded-full border border-slate-300 bg-white px-7 text-sm font-bold text-blue-950 hover:bg-slate-50 transition-colors"
+              >
+                Return Home
+              </Link>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Visit Summary Rail */}
+      <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-5">
+          <div className="border-b border-slate-100 pb-4">
+            <h3 className="text-lg font-bold text-blue-950">
+              Appointment Summary
+            </h3>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-4 pt-2">
-            <Link
-              href="/booking/manage"
-              className="rounded-full bg-blue-950 px-7 py-3.5 text-sm font-bold text-white hover:bg-blue-900 transition-colors"
-            >
-              Manage or Reschedule Visit
-            </Link>
-            <Link
-              href="/"
-              className="rounded-full border-2 border-slate-200 px-7 py-3.5 text-sm font-bold text-blue-950 hover:border-cyan-500 transition-colors"
-            >
-              Return Home
-            </Link>
+          <dl className="space-y-4 text-sm">
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Service
+              </dt>
+              <dd className="font-bold text-blue-950 mt-1">
+                {selectedService ? selectedService.name : "Not selected yet"}
+              </dd>
+              {selectedService && (
+                <dd className="text-xs text-slate-600 mt-0.5">
+                  {selectedService.durationMinutes} min
+                </dd>
+              )}
+            </div>
+
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Clinician
+              </dt>
+              <dd className="font-semibold text-blue-950 mt-1">
+                {selectedProvider
+                  ? `${cleanProviderLabel(selectedProvider.displayName)}${
+                      selectedProvider.credentials
+                        ? `, ${selectedProvider.credentials}`
+                        : ""
+                    }`
+                  : "First available provider"}
+              </dd>
+            </div>
+
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Date &amp; Time
+              </dt>
+              <dd className="font-semibold text-blue-950 mt-1">
+                {selectedSlot
+                  ? formatLocalDateTime(selectedSlot.startsAt, timezone)
+                  : selectedDate
+                    ? `${formatDateTabParts(selectedDate).full} (pick time)`
+                    : "Choose in Step 2"}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="rounded-2xl bg-slate-50 border border-slate-200/70 p-4 space-y-1.5 text-xs text-slate-600">
+            <p className="font-bold text-blue-950">Culver City Family Dental</p>
+            <p>5859 Uplander Way, Culver City, CA 90230</p>
+            <p>
+              Phone:{" "}
+              <a
+                href="tel:+13106425999"
+                className="font-bold text-cyan-700 hover:underline"
+              >
+                (310) 642-5999
+              </a>
+            </p>
           </div>
         </div>
-      )}
+      </aside>
     </div>
   );
 }

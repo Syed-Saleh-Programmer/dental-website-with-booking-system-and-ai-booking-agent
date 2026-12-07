@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 
 const SERVICE_OPTIONS = [
   { key: "routine-cleaning", label: "Routine Cleaning & Exam" },
-  { key: "general-checkup", label: "General Dentistry & X-Rays" },
+  { key: "general-checkup", label: "Comprehensive Exam & X-Rays" },
   { key: "emergency-eval", label: "Same-Day Emergency" },
   { key: "invisalign-consult", label: "Invisalign Consultation" },
   { key: "veneers-consult", label: "Porcelain Veneers" },
@@ -13,11 +14,18 @@ const SERVICE_OPTIONS = [
   { key: "tmj-botox-consult", label: "TMJ / BOTOX Consultation" },
 ];
 
+const INPUT_CLS =
+  "h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-sm font-medium text-blue-950 placeholder:text-slate-400 transition focus:bg-white focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/15";
+
+const LABEL_CLS =
+  "block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5";
+
 export default function HeroQuickBookCard({
-  variant,
+  variant: _variant,
 }: {
-  variant: "desktop" | "mobile";
+  variant?: "desktop" | "mobile";
 }) {
+  void _variant;
   const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -42,68 +50,22 @@ export default function HeroQuickBookCard({
     router.push(`/book?service=${encodeURIComponent(serviceKey)}`);
   };
 
-  if (variant === "mobile") {
-    return (
-      <div className="bg-white rounded-[2rem] p-8 text-blue-950 mt-12 relative z-20 lg:hidden">
-        <h3 className="text-2xl font-bold mb-6">Book an appointment</h3>
-        <form onSubmit={handleContinue} className="space-y-4">
-          <input
-            type="text"
-            aria-label="Full Name"
-            placeholder="Full Name"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm"
-          />
-          <input
-            type="tel"
-            aria-label="Phone Number"
-            placeholder="Phone Number"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm"
-          />
-          <input
-            type="date"
-            aria-label="Preferred Date"
-            value={preferredDate}
-            onChange={(e) => setPreferredDate(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm text-slate-600"
-          />
-          <select
-            aria-label="Service"
-            value={serviceKey}
-            onChange={(e) => setServiceKey(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm text-slate-700"
-          >
-            {SERVICE_OPTIONS.map((opt) => (
-              <option key={opt.key} value={opt.key}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-          <button
-            type="submit"
-            className="w-full rounded-full bg-cyan-500 px-8 py-3 text-sm font-semibold text-white hover:bg-cyan-600 transition-colors mt-4"
-          >
-            See Available Times
-          </button>
-        </form>
-      </div>
-    );
-  }
-
   return (
-    <div className="absolute top-[80%] right-0 w-full lg:w-[120%] bg-white rounded-[2rem] p-8 text-blue-950 z-20 hidden lg:block">
-      <h3 className="text-2xl font-bold mb-6">Book an appointment</h3>
+    <div className="h-full bg-white rounded-2xl p-7 sm:p-8 text-blue-950 border border-slate-200/80 shadow-xl shadow-blue-950/8 flex flex-col justify-between">
+      <div className="mb-5">
+        <h2 className="text-2xl font-bold text-blue-950">
+          Book an appointment
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Check available times in Pacific Time.
+        </p>
+      </div>
+
       <form onSubmit={handleContinue} className="space-y-4">
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label
-              htmlFor="hero-name"
-              className="block text-xs font-semibold text-slate-500 mb-1 ml-1 uppercase"
-            >
-              Name
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="flex flex-col">
+            <label htmlFor="hero-name" className={LABEL_CLS}>
+              Full Name
             </label>
             <input
               id="hero-name"
@@ -111,15 +73,13 @@ export default function HeroQuickBookCard({
               placeholder="Jane Doe"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm"
+              className={INPUT_CLS}
             />
           </div>
-          <div>
-            <label
-              htmlFor="hero-phone"
-              className="block text-xs font-semibold text-slate-500 mb-1 ml-1 uppercase"
-            >
-              Phone
+
+          <div className="flex flex-col">
+            <label htmlFor="hero-phone" className={LABEL_CLS}>
+              Phone Number
             </label>
             <input
               id="hero-phone"
@@ -127,38 +87,34 @@ export default function HeroQuickBookCard({
               placeholder="(310) 642-5999"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm"
+              className={INPUT_CLS}
             />
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label
-              htmlFor="hero-date"
-              className="block text-xs font-semibold text-slate-500 mb-1 ml-1 uppercase"
-            >
-              Date
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="flex flex-col">
+            <label htmlFor="hero-date" className={LABEL_CLS}>
+              Preferred Date
             </label>
             <input
               id="hero-date"
               type="date"
               value={preferredDate}
               onChange={(e) => setPreferredDate(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm text-slate-600"
+              className={INPUT_CLS}
             />
           </div>
-          <div>
-            <label
-              htmlFor="hero-service"
-              className="block text-xs font-semibold text-slate-500 mb-1 ml-1 uppercase"
-            >
-              Service
+
+          <div className="flex flex-col">
+            <label htmlFor="hero-service" className={LABEL_CLS}>
+              Visit Type
             </label>
             <select
               id="hero-service"
               value={serviceKey}
               onChange={(e) => setServiceKey(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-cyan-500 bg-transparent text-sm text-slate-700"
+              className={`${INPUT_CLS} cursor-pointer`}
             >
               {SERVICE_OPTIONS.map((opt) => (
                 <option key={opt.key} value={opt.key}>
@@ -168,13 +124,17 @@ export default function HeroQuickBookCard({
             </select>
           </div>
         </div>
-        <div className="pt-4 flex justify-between items-center">
-          <p className="text-xs text-slate-500">Live availability in Pacific Time</p>
+
+        <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-xs font-medium text-slate-500">
+            Routine visits confirm immediately
+          </p>
           <button
             type="submit"
-            className="rounded-full bg-cyan-500 px-10 py-3 text-sm font-semibold text-white hover:bg-cyan-600 transition-colors"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-cyan-500 px-8 text-sm font-bold text-white shadow-xs hover:bg-cyan-600 transition-colors cursor-pointer"
           >
-            Book Now
+            <span>See Available Times</span>
+            <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </form>

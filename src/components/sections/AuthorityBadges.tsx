@@ -3,36 +3,54 @@ import Image from "next/image";
 
 export default function AuthorityBadges() {
   return (
-    <section className="py-12 bg-slate-50 border-y border-cyan-100">
+    <section className="py-10 bg-slate-50 border-b border-slate-200/70">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <ScrollReveal>
-          <div className="flex flex-wrap items-center justify-center gap-10 md:gap-16 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-            {/* Doctor of Dental Surgery (DDS) */}
-            <div className="flex items-center gap-3">
-              <div className="relative w-12 h-12">
-                <Image src="/images/emblem.jpg" alt="Doctor of Dental Surgery" fill className="object-contain" />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-center">
+            <div className="flex items-center justify-center gap-3 rounded-2xl bg-white border border-slate-200/70 px-5 py-4 h-20 shadow-2xs">
+              <div className="relative w-10 h-10 shrink-0">
+                <Image
+                  src="/images/emblem.jpg"
+                  alt="Doctor of Dental Surgery"
+                  fill
+                  className="object-contain"
+                />
               </div>
-              <span className="font-sans text-[18px] text-cyan-500 font-bold">Doctor of Dental Surgery</span>
+              <span className="font-sans text-sm sm:text-base text-blue-950 font-bold leading-tight">
+                Doctor of Dental Surgery
+              </span>
             </div>
 
-            {/* American Dental Association (ADA) */}
-            <div className="flex items-center gap-3">
-              <div className="relative w-24 h-12">
-                <Image src="/images/ada-logo.svg" alt="American Dental Association" fill className="object-contain" />
-              </div>
-            </div>
-            
-            {/* California Dental Association (CDA) */}
-            <div className="flex items-center gap-3">
-              <div className="relative w-24 h-12">
-                <Image src="/images/CDA-logo.webp" alt="California Dental Association" fill className="object-contain" />
+            <div className="flex items-center justify-center rounded-2xl bg-white border border-slate-200/70 px-5 py-4 h-20 shadow-2xs">
+              <div className="relative w-28 h-12">
+                <Image
+                  src="/images/ada-logo.svg"
+                  alt="American Dental Association"
+                  fill
+                  className="object-contain"
+                />
               </div>
             </div>
 
-            {/* Los Angeles Dental Society (LADS) */}
-            <div className="flex items-center gap-3">
-              <div className="relative w-32 h-16">
-                <Image src="/images/lads_logo.png" alt="Los Angeles Dental Society" fill className="object-contain" />
+            <div className="flex items-center justify-center rounded-2xl bg-white border border-slate-200/70 px-5 py-4 h-20 shadow-2xs">
+              <div className="relative w-28 h-12">
+                <Image
+                  src="/images/CDA-logo.webp"
+                  alt="California Dental Association"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center rounded-2xl bg-white border border-slate-200/70 px-5 py-4 h-20 shadow-2xs">
+              <div className="relative w-32 h-12">
+                <Image
+                  src="/images/lads_logo.png"
+                  alt="Los Angeles Dental Society"
+                  fill
+                  className="object-contain"
+                />
               </div>
             </div>
           </div>
@@ -41,4 +59,3 @@ export default function AuthorityBadges() {
     </section>
   );
 }
-
