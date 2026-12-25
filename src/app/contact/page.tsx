@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "@/components/ui/ContactForm";
+import {
+  ParallaxSection,
+  ParallaxWatermark,
+  RevealUp,
+} from "@/components/motion/MotionParallax";
 import { getPublishedClinicContent } from "@/lib/server/content/clinic-content";
 
 export const metadata: Metadata = {
@@ -16,25 +21,30 @@ export default async function ContactPage() {
   return (
     <>
       {/* Header Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#051A44] via-[#092968] to-[#051A44] py-12 lg:py-16 border-b border-white/15">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#051A44] via-[#092968] to-[#051A44] py-14 lg:py-20 border-b border-white/15">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="max-w-2xl relative z-10 text-white">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
+          <RevealUp className="max-w-2xl relative z-10 text-white">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#38BDF8] mb-2">
               Culver City, CA
             </p>
-            <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl lg:text-6xl leading-[0.96] mb-4">
+            <h1 className="font-display font-extrabold uppercase text-5xl sm:text-6xl leading-[0.94] mb-4">
               Contact Our Office
             </h1>
             <p className="text-base sm:text-lg text-blue-100 leading-relaxed max-w-lg">
               Reach out for routine exams, cosmetic consultations, or urgent dental care.
             </p>
-          </div>
+          </RevealUp>
         </div>
       </section>
 
       {/* Main Content Section */}
-      <section className="py-14 lg:py-20 bg-[#F4F7FB]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <ParallaxSection zIndex={20} className="py-14 lg:py-20 bg-[#F4F7FB] relative overflow-hidden">
+        <ParallaxWatermark
+          text="CULVER CITY · CONTACT"
+          className="text-[#041434]/[0.03]"
+          direction="left"
+        />
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             {/* Form Column */}
             <div className="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200">
@@ -119,15 +129,15 @@ export default async function ContactPage() {
             </div>
           </div>
         </div>
-      </section>
+      </ParallaxSection>
 
       {/* Map Section */}
-      <section className="py-20 bg-slate-50 border-t border-slate-200">
+      <section className="py-16 lg:py-20 bg-white border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="font-sans font-bold text-3xl sm:text-4xl text-blue-950">Directions &amp; Map</h2>
+            <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-[#041434]">Directions &amp; Map</h2>
           </div>
-          <div className="bg-white rounded-[2rem] overflow-hidden border-8 border-white ">
+          <div className="bg-white rounded-2xl overflow-hidden border border-slate-200">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3310.1234567890123!2d-118.3986!3d34.0224!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2b9c5e1b0b0b0%3A0x0!2zNTg1NSBVcGxhbmRlciBXYXksIEN1bHZlciBDaXR5LCBDQSA5MDIzMA!5e0!3m2!1sen!2sus!4v1234567890"
               width="100%"

@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import {
+  ParallaxSection,
+  ParallaxWatermark,
+  RevealUp,
+} from "@/components/motion/MotionParallax";
 
 export const metadata: Metadata = {
   title: "Dental Services",
@@ -46,24 +51,29 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#051A44] via-[#092968] to-[#051A44] py-12 lg:py-16 border-b border-white/15">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#051A44] via-[#092968] to-[#051A44] py-16 lg:py-22 border-b border-white/15">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="max-w-2xl relative z-10 text-white">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
+          <RevealUp className="max-w-2xl relative z-10 text-white">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#38BDF8] mb-2">
               Comprehensive Care
             </p>
-            <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl lg:text-6xl leading-[0.96] mb-4">
+            <h1 className="font-display font-extrabold uppercase text-5xl sm:text-6xl leading-[0.94] mb-4">
               Dental Services
             </h1>
             <p className="text-base sm:text-lg text-blue-100 leading-relaxed max-w-lg">
               Preventive checkups, restorative care, Invisalign, and therapeutic TMJ treatments in Culver City.
             </p>
-          </div>
+          </RevealUp>
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 bg-[#F4F7FB]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <ParallaxSection zIndex={20} className="py-16 lg:py-20 bg-[#F4F7FB] relative overflow-hidden">
+        <ParallaxWatermark
+          text="SERVICES · TREATMENTS"
+          className="text-[#041434]/[0.03]"
+          direction="right"
+        />
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 relative z-10">
           <div className="grid md:grid-cols-2 gap-6">
             {services.map((service) => (
               <div key={service.title} className="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 flex flex-col h-full group hover:border-[#0055D4] transition-colors">
@@ -100,7 +110,7 @@ export default function ServicesPage() {
                   
                   <Link
                     href={service.href}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-cyan-600 hover:text-cyan-700 transition-colors"
+                    className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0055D4] hover:text-[#041434] transition-colors"
                   >
                     <span>View {service.title}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -110,19 +120,19 @@ export default function ServicesPage() {
             ))}
           </div>
         </div>
-      </section>
+      </ParallaxSection>
 
       <section className="py-20 lg:py-24 bg-white relative">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12 text-center bg-blue-950 p-12 sm:p-14 rounded-3xl relative overflow-hidden text-white">
-          <h2 className="font-sans font-bold text-3xl sm:text-4xl leading-[1.1] mb-4 relative z-10">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12 text-center bg-gradient-to-r from-[#051A44] to-[#092968] p-12 sm:p-14 rounded-3xl relative overflow-hidden text-white">
+          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl leading-[0.98] mb-4 relative z-10">
             Schedule an Appointment
           </h2>
-          <p className="text-base sm:text-lg text-blue-100 font-light mb-8 max-w-lg mx-auto leading-relaxed relative z-10">
+          <p className="text-base sm:text-lg text-blue-100 mb-8 max-w-lg mx-auto leading-relaxed relative z-10">
             Book your visit online with live operatory availability or call our office for assistance.
           </p>
           <Link
             href="/book"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-cyan-500 px-8 py-4 text-sm font-bold text-white hover:bg-cyan-600 transition-colors relative z-10"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-8 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors relative z-10"
           >
             <span>Book Appointment</span>
             <ArrowRight className="w-4 h-4" />

@@ -432,11 +432,11 @@ export default function BookingWizard({
   }
 
   return (
-    <div className="grid lg:grid-cols-12 gap-8 items-start">
-      <div className="lg:col-span-8 bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-slate-200">
+    <div className="grid lg:grid-cols-12 gap-6 items-start">
+      <div className="lg:col-span-9 bg-white rounded-2xl p-5 sm:p-6 lg:p-7 border border-slate-200">
         {step < 4 && (
-          <nav aria-label="Booking progress" className="mb-8">
-            <ol className="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <nav aria-label="Booking progress" className="mb-5">
+            <ol className="grid grid-cols-3 gap-2.5">
               {[
                 { num: 1 as const, label: "Service" },
                 { num: 2 as const, label: "Date & Time" },
@@ -451,7 +451,7 @@ export default function BookingWizard({
                       type="button"
                       disabled={!clickable}
                       onClick={() => clickable && setStep(item.num)}
-                      className={`w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left transition-all border ${
+                      className={`w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-left transition-all border ${
                         active
                           ? "bg-[#051A44] border-[#051A44] text-white"
                           : done
@@ -460,7 +460,7 @@ export default function BookingWizard({
                       }`}
                     >
                       <span
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
+                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${
                           active
                             ? "bg-[#38BDF8] text-[#041434]"
                             : done
@@ -468,7 +468,7 @@ export default function BookingWizard({
                               : "bg-slate-200 text-slate-600"
                         }`}
                       >
-                        {done ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : item.num}
+                        {done ? <Check className="w-3 h-3 stroke-[3]" /> : item.num}
                       </span>
                       <span className="text-xs sm:text-sm font-bold truncate">
                         {item.label}
@@ -484,7 +484,7 @@ export default function BookingWizard({
         {submitError && (
           <div
             role="alert"
-            className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-900"
+            className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm font-medium text-amber-900"
           >
             {submitError}
           </div>
@@ -492,18 +492,17 @@ export default function BookingWizard({
 
         {/* Step 1: Service & Provider */}
         {step === 1 && (
-          <div className="space-y-8">
-            <div>
-              <h2 className="font-display font-bold uppercase text-3xl text-[#041434]">
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#041434]">
                 Choose a service
               </h2>
-              <p className="text-slate-600 text-sm mt-1">
-                Routine checkups confirm immediately; consultations hold your time
-                for review.
+              <p className="text-slate-600 text-xs sm:text-sm">
+                Routine checkups confirm immediately; consultations hold for review.
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3">
               {services.map((service) => {
                 const selected = service.serviceKey === selectedServiceKey;
                 const isAuto = service.bookingMode === "auto_confirm";
@@ -513,30 +512,30 @@ export default function BookingWizard({
                     type="button"
                     onClick={() => setSelectedServiceKey(service.serviceKey)}
                     aria-pressed={selected}
-                    className={`flex flex-col justify-between h-full text-left rounded-xl p-5 border-2 transition-all cursor-pointer ${
+                    className={`flex flex-col justify-between h-full text-left rounded-xl p-3.5 border-2 transition-all cursor-pointer ${
                       selected
                         ? "border-[#0055D4] bg-[#EFF6FF]"
                         : "border-slate-200 bg-white hover:border-[#0055D4]/50 hover:bg-slate-50"
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-3">
+                      <div className="flex items-center justify-between gap-2 mb-2">
                         <span
-                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+                          className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                             isAuto
                               ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
                               : "bg-blue-50 text-blue-900 border border-blue-200"
                           }`}
                         >
-                          {isAuto ? "Instant Confirm" : "Staff Review"}
+                          {isAuto ? "Instant" : "Review"}
                         </span>
 
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 tabular-nums">
-                          {service.durationMinutes} min
+                        <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 tabular-nums">
+                          {service.durationMinutes}m
                         </span>
                       </div>
 
-                      <h3 className="font-bold text-blue-950 text-base leading-snug">
+                      <h3 className="font-bold text-[#041434] text-sm leading-snug">
                         {service.name}
                       </h3>
                     </div>
@@ -545,27 +544,26 @@ export default function BookingWizard({
               })}
             </div>
 
-            <div className="pt-2 border-t border-slate-100">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <label className="text-sm font-bold text-blue-950">
-                  Provider Preference
+            <div className="pt-3 border-t border-slate-100">
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#041434]">
+                  Provider Preference (Optional)
                 </label>
-                <span className="text-xs font-medium text-slate-500">Optional</span>
               </div>
 
-              <div className="grid sm:grid-cols-3 gap-3">
+              <div className="grid sm:grid-cols-3 gap-2.5">
                 <button
                   type="button"
                   onClick={() => setSelectedProviderId("")}
                   aria-pressed={selectedProviderId === ""}
-                  className={`rounded-xl border-2 p-3.5 text-left transition-all cursor-pointer ${
+                  className={`rounded-xl border-2 px-3.5 py-2.5 text-left transition-all cursor-pointer ${
                     selectedProviderId === ""
-                      ? "border-cyan-600 bg-cyan-50/40"
-                      : "border-slate-200/80 bg-white hover:border-cyan-300"
+                      ? "border-[#0055D4] bg-[#EFF6FF]"
+                      : "border-slate-200 bg-white hover:border-[#0055D4]/50"
                   }`}
                 >
-                  <p className="text-sm font-bold text-blue-950">First Available</p>
-                  <p className="text-xs text-slate-600 mt-0.5">
+                  <p className="text-xs font-bold text-[#041434]">First Available</p>
+                  <p className="text-[11px] text-slate-600">
                     Earliest open clinician
                   </p>
                 </button>
@@ -579,17 +577,17 @@ export default function BookingWizard({
                       type="button"
                       onClick={() => setSelectedProviderId(p.id)}
                       aria-pressed={isPicked}
-                      className={`rounded-xl border-2 p-3.5 text-left transition-all cursor-pointer ${
+                      className={`rounded-xl border-2 px-3.5 py-2.5 text-left transition-all cursor-pointer ${
                         isPicked
-                          ? "border-cyan-600 bg-cyan-50/40"
-                          : "border-slate-200/80 bg-white hover:border-cyan-300"
+                          ? "border-[#0055D4] bg-[#EFF6FF]"
+                          : "border-slate-200 bg-white hover:border-[#0055D4]/50"
                       }`}
                     >
-                      <p className="text-sm font-bold text-blue-950 truncate">
+                      <p className="text-xs font-bold text-[#041434] truncate">
                         {cleanName}
                         {p.credentials ? `, ${p.credentials}` : ""}
                       </p>
-                      <p className="text-xs text-slate-600 mt-0.5 truncate">
+                      <p className="text-[11px] text-slate-600 truncate">
                         {p.specialty || "General Care"}
                       </p>
                     </button>
@@ -598,10 +596,10 @@ export default function BookingWizard({
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-slate-100">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-100">
               <Link
                 href="/booking/manage"
-                className="text-sm font-semibold text-cyan-700 hover:text-cyan-800 underline underline-offset-4"
+                className="text-xs sm:text-sm font-semibold text-[#0055D4] hover:text-[#041434] underline underline-offset-4"
               >
                 Already booked? Manage visit
               </Link>
@@ -609,7 +607,7 @@ export default function BookingWizard({
                 type="button"
                 onClick={handleGoToStep2}
                 disabled={!selectedServiceKey}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-8 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors disabled:opacity-50 cursor-pointer"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-7 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <span>See Available Times</span>
                 <ArrowRight className="w-4 h-4" />
@@ -618,15 +616,15 @@ export default function BookingWizard({
           </div>
         )}
 
-        {/* Step 2: Date & Time */}
+        {/* Step 2: Date & Time (Side-by-Side to Fit Viewport) */}
         {step === 2 && selectedService && (
-          <div className="space-y-7">
-            <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h2 className="font-display font-bold uppercase text-3xl text-[#041434]">
+                <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl text-[#041434]">
                   Select a date and time
                 </h2>
-                <p className="text-sm text-slate-600 mt-1">
+                <p className="text-xs sm:text-sm text-slate-600">
                   {timezone === "America/Los_Angeles" ? "Pacific Time (PT)" : timezone}{" "}
                   &middot; {selectedService.durationMinutes} min
                 </p>
@@ -634,7 +632,7 @@ export default function BookingWizard({
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 hover:text-cyan-800 cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0055D4] hover:text-[#041434] cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Change service</span>
@@ -642,20 +640,20 @@ export default function BookingWizard({
             </div>
 
             {slotsLoading ? (
-              <div className="space-y-5 py-2">
-                <div className="flex gap-2.5 overflow-hidden">
+              <div className="grid lg:grid-cols-12 gap-5 py-2">
+                <div className="lg:col-span-5 grid grid-cols-3 gap-2">
                   {Array.from({ length: 6 }).map((_, i) => (
                     <div
                       key={i}
-                      className="h-16 w-20 shrink-0 rounded-2xl bg-slate-100 animate-pulse"
+                      className="h-16 rounded-xl bg-slate-100 animate-pulse"
                     />
                   ))}
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  {Array.from({ length: 8 }).map((_, i) => (
+                <div className="lg:col-span-7 grid grid-cols-3 gap-2.5">
+                  {Array.from({ length: 9 }).map((_, i) => (
                     <div
                       key={i}
-                      className="h-11 rounded-xl bg-slate-100 animate-pulse"
+                      className="h-10 rounded-xl bg-slate-100 animate-pulse"
                     />
                   ))}
                 </div>
@@ -666,14 +664,14 @@ export default function BookingWizard({
                 <button
                   type="button"
                   onClick={loadSlots}
-                  className="h-10 rounded-full bg-blue-950 px-5 text-xs font-bold text-white cursor-pointer"
+                  className="h-10 rounded-full bg-[#051A44] px-5 text-xs font-bold text-white cursor-pointer"
                 >
                   Retry
                 </button>
               </div>
             ) : availableDates.length === 0 ? (
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-4">
-                <h3 className="font-bold text-blue-950 text-base">
+                <h3 className="font-bold text-[#041434] text-base">
                   No online openings in the next 14 days
                 </h3>
                 <p className="text-sm text-slate-600">
@@ -681,87 +679,89 @@ export default function BookingWizard({
                 </p>
                 <Link
                   href="/contact"
-                  className="inline-flex h-11 items-center rounded-full bg-cyan-500 px-6 text-sm font-bold text-white hover:bg-cyan-600 transition-colors"
+                  className="inline-flex h-10 items-center rounded-full bg-[#38BDF8] px-6 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors"
                 >
                   Request a Callback
                 </Link>
               </div>
             ) : (
               <>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-                    Date
-                  </p>
-                  <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5">
-                    {availableDates.map((d) => {
-                      const parts = formatDateTabParts(d);
-                      const active = selectedDate === d;
-                      return (
-                        <button
-                          key={d}
-                          type="button"
-                          onClick={() => {
-                            setSelectedDate(d);
-                            setSelectedSlot(null);
-                          }}
-                          className={`rounded-xl border p-2.5 text-center transition-all cursor-pointer ${
-                            active
-                              ? "bg-[#051A44] border-[#051A44] text-white"
-                              : "bg-white border-slate-200 text-[#041434] hover:border-[#0055D4]"
-                          }`}
-                        >
-                          <span
-                            className={`block text-[11px] font-bold uppercase ${
-                              active ? "text-[#38BDF8]" : "text-slate-500"
+                <div className="grid lg:grid-cols-12 gap-5 items-start">
+                  <div className="lg:col-span-5">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                      1. Pick Date
+                    </p>
+                    <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-1">
+                      {availableDates.map((d) => {
+                        const parts = formatDateTabParts(d);
+                        const active = selectedDate === d;
+                        return (
+                          <button
+                            key={d}
+                            type="button"
+                            onClick={() => {
+                              setSelectedDate(d);
+                              setSelectedSlot(null);
+                            }}
+                            className={`rounded-xl border p-2 text-center transition-all cursor-pointer ${
+                              active
+                                ? "bg-[#051A44] border-[#051A44] text-white"
+                                : "bg-white border-slate-200 text-[#041434] hover:border-[#0055D4]"
                             }`}
                           >
-                            {parts.weekday}
-                          </span>
-                          <span className="block text-lg font-bold leading-tight mt-0.5 tabular-nums">
-                            {parts.day}
-                          </span>
-                          <span
-                            className={`block text-[11px] font-semibold ${
-                              active ? "text-blue-200" : "text-slate-600"
-                            }`}
-                          >
-                            {parts.month}
-                          </span>
-                        </button>
-                      );
-                    })}
+                            <span
+                              className={`block text-[10px] font-bold uppercase ${
+                                active ? "text-[#38BDF8]" : "text-slate-500"
+                              }`}
+                            >
+                              {parts.weekday}
+                            </span>
+                            <span className="block text-base font-bold leading-tight tabular-nums">
+                              {parts.day}
+                            </span>
+                            <span
+                              className={`block text-[10px] font-semibold ${
+                                active ? "text-blue-200" : "text-slate-600"
+                              }`}
+                            >
+                              {parts.month}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
 
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-                    Available Times &middot;{" "}
-                    {selectedDate ? formatDateTabParts(selectedDate).full : ""}
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                    {slotsForDate.map((slot) => {
-                      const isPicked = selectedSlot?.startsAt === slot.startsAt;
-                      return (
-                        <button
-                          key={slot.startsAt}
-                          type="button"
-                          onClick={() => setSelectedSlot(slot)}
-                          className={`h-11 rounded-xl border-2 px-3 text-sm font-bold transition-all tabular-nums cursor-pointer ${
-                            isPicked
-                              ? "border-[#38BDF8] bg-[#38BDF8] text-[#041434]"
-                              : "border-slate-200 bg-white text-[#041434] hover:border-[#0055D4] hover:bg-[#EFF6FF]"
-                          }`}
-                        >
-                          {slot.localTimeLabel}
-                        </button>
-                      );
-                    })}
+                  <div className="lg:col-span-7">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                      2. Available Times &middot;{" "}
+                      {selectedDate ? formatDateTabParts(selectedDate).full : ""}
+                    </p>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-1">
+                      {slotsForDate.map((slot) => {
+                        const isPicked = selectedSlot?.startsAt === slot.startsAt;
+                        return (
+                          <button
+                            key={slot.startsAt}
+                            type="button"
+                            onClick={() => setSelectedSlot(slot)}
+                            className={`h-10 rounded-xl border-2 px-2.5 text-xs sm:text-sm font-bold transition-all tabular-nums cursor-pointer ${
+                              isPicked
+                                ? "border-[#38BDF8] bg-[#38BDF8] text-[#041434]"
+                                : "border-slate-200 bg-white text-[#041434] hover:border-[#0055D4] hover:bg-[#EFF6FF]"
+                            }`}
+                          >
+                            {slot.localTimeLabel}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
 
                 {selectedSlot?.bookingMode === "staff_review" &&
                   selectedSlot.estimatedHoldExpiresAt && (
-                    <div className="rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] p-4 text-sm text-[#041434]">
+                    <div className="rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] px-4 py-3 text-xs sm:text-sm text-[#041434]">
                       Submitting places a hold until{" "}
                       <strong>
                         {formatLocalDateTime(
@@ -773,11 +773,11 @@ export default function BookingWizard({
                     </div>
                   )}
 
-                <div className="flex items-center justify-between pt-5 border-t border-slate-100">
+                <div className="flex items-center justify-between pt-4 border-t border-slate-100">
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    className="inline-flex h-11 items-center gap-1.5 rounded-full border-2 border-[#041434] bg-white px-6 text-sm font-bold text-[#041434] hover:bg-[#041434] hover:text-white transition-colors cursor-pointer"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full border-2 border-[#041434] bg-white px-5 text-xs sm:text-sm font-bold text-[#041434] hover:bg-[#041434] hover:text-white transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     <span>Back</span>
@@ -786,7 +786,7 @@ export default function BookingWizard({
                     type="button"
                     onClick={handleGoToStep3}
                     disabled={!selectedSlot}
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#38BDF8] px-8 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors disabled:opacity-50 cursor-pointer"
+                    className="inline-flex h-10 items-center gap-2 rounded-full bg-[#38BDF8] px-7 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     <span>Continue</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1065,8 +1065,8 @@ export default function BookingWizard({
       </div>
 
       {/* Visit Summary Rail */}
-      <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
+      <aside className="lg:col-span-3 lg:sticky lg:top-24 space-y-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
           <div className="border-b border-slate-100 pb-4">
             <h3 className="font-display font-bold uppercase text-xl text-[#041434]">
               Appointment Summary

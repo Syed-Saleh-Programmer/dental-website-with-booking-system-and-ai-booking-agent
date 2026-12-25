@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { ParallaxSection, RevealUp } from "@/components/motion/MotionParallax";
 
 export const metadata: Metadata = {
   title: "General Dentistry",
@@ -80,46 +81,49 @@ const services = [
 export default function GeneralPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-blue-900 py-12 lg:py-16 border-b border-blue-800/60">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#051A44] via-[#092968] to-[#051A44] py-14 lg:py-20 border-b border-white/15">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 relative z-10 text-white">
-          <div className="max-w-2xl">
-            <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">
+          <RevealUp className="max-w-2xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#38BDF8] mb-2">
+              Preventive &amp; Restorative
+            </p>
+            <h1 className="font-display font-extrabold uppercase text-5xl sm:text-6xl leading-[0.94] mb-4">
               General Dentistry
             </h1>
-            <p className="text-base sm:text-lg text-blue-100 leading-relaxed max-w-lg font-light">
+            <p className="text-base sm:text-lg text-blue-100 leading-relaxed max-w-lg">
               Preventive checkups, digital diagnostics, cleanings, and restorative fillings focused on long-term oral health.
             </p>
-          </div>
+          </RevealUp>
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 bg-slate-50">
+      <ParallaxSection zIndex={20} className="py-16 lg:py-20 bg-[#F4F7FB]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 gap-6">
             {services.map((service, index) => (
-              <div key={service.title} className="bg-white p-10 lg:p-12 rounded-3xl border border-slate-100 flex flex-col h-full group hover:border-cyan-500 transition-colors">
-                <div className="flex justify-between items-start mb-6">
-                  <div className="w-12 h-12 bg-cyan-50 rounded-xl flex items-center justify-center font-bold text-base text-cyan-600 group-hover:bg-cyan-500 group-hover:text-white transition-colors">
+              <div key={service.title} className="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 flex flex-col h-full hover:border-[#0055D4] transition-colors">
+                <div className="flex justify-between items-center pb-4 mb-5 border-b border-slate-200">
+                  <span className="font-display font-extrabold text-2xl text-[#0055D4]">
                     {String(index + 1).padStart(2, "0")}
-                  </div>
+                  </span>
                 </div>
                 
-                <h2 className="font-sans font-bold text-2xl lg:text-3xl text-blue-950 mb-3">
+                <h2 className="font-display font-bold uppercase text-2xl lg:text-3xl text-[#041434] mb-3">
                   {service.title}
                 </h2>
                 
-                <p className="text-slate-600 leading-relaxed font-light mb-8 flex-grow">
+                <p className="text-[#334155] leading-relaxed mb-6 flex-grow">
                   {service.description}
                 </p>
                 
-                <div className="border-t border-slate-100 pt-6">
-                  <ul className="grid grid-cols-1 gap-3">
+                <div className="border-t border-slate-100 pt-5">
+                  <ul className="grid grid-cols-1 gap-2.5">
                     {service.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-3">
-                        <div className="w-6 h-6 rounded-md bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0">
-                          <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                        </div>
-                        <span className="text-sm font-medium text-slate-700">
+                        <span className="w-5 h-5 rounded-full bg-[#38BDF8] text-[#041434] flex items-center justify-center shrink-0">
+                          <Check className="h-3 w-3 stroke-[3]" />
+                        </span>
+                        <span className="text-sm font-medium text-[#041434]">
                           {feature}
                         </span>
                       </li>
@@ -130,19 +134,19 @@ export default function GeneralPage() {
             ))}
           </div>
         </div>
-      </section>
+      </ParallaxSection>
 
       <section className="py-20 lg:py-24 bg-white relative">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12 text-center bg-blue-950 p-12 sm:p-14 rounded-3xl relative overflow-hidden text-white">
-          <h2 className="font-sans font-bold text-3xl sm:text-4xl leading-[1.1] mb-4 relative z-10">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12 text-center bg-gradient-to-r from-[#051A44] to-[#092968] p-12 sm:p-14 rounded-3xl relative overflow-hidden text-white">
+          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl leading-[0.98] mb-4 relative z-10">
             Schedule a Checkup &amp; Cleaning
           </h2>
-          <p className="text-base sm:text-lg text-blue-100 font-light mb-8 max-w-lg mx-auto leading-relaxed relative z-10">
+          <p className="text-base sm:text-lg text-blue-100 mb-8 max-w-lg mx-auto leading-relaxed relative z-10">
             Book your next routine exam or dental hygiene appointment online.
           </p>
           <Link
             href="/book?service=routine-cleaning"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-cyan-500 px-8 py-4 text-sm font-bold text-white hover:bg-cyan-600 transition-colors relative z-10"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-8 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors relative z-10"
           >
             <span>Book Cleaning</span>
             <ArrowRight className="w-4 h-4" />

@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import {
+  ParallaxDepthLayer,
+  ParallaxSection,
+  ParallaxWatermark,
+  RevealUp,
+} from "@/components/motion/MotionParallax";
 
 export const metadata: Metadata = {
   title: "About Dr. Ferrari",
@@ -40,28 +46,33 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#051A44] via-[#092968] to-[#051A44] py-12 lg:py-16 border-b border-white/15">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#051A44] via-[#092968] to-[#051A44] py-16 lg:py-24 border-b border-white/15">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="max-w-3xl relative z-10 text-white">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
-              Our Practice
+          <RevealUp className="max-w-3xl relative z-10 text-white">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#38BDF8] mb-3">
+              Our Practice · Est. 2001
             </p>
-            <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl lg:text-6xl leading-[0.96] mb-4">
+            <h1 className="font-display font-extrabold uppercase text-5xl sm:text-6xl lg:text-[72px] leading-[0.94] mb-5">
               About Dr. Cristiana Ferrari
             </h1>
             <p className="text-base sm:text-lg text-blue-100 leading-relaxed max-w-2xl">
               Over 20 years of clinical experience in preventive, restorative, and cosmetic dentistry in Culver City.
             </p>
-          </div>
+          </RevealUp>
         </div>
       </section>
 
       {/* Portrait & Bio Section */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <ParallaxSection zIndex={20} className="py-16 lg:py-24 bg-white relative overflow-hidden">
+        <ParallaxWatermark
+          text="EXPERIENCE · CARE"
+          className="text-[#041434]/[0.03]"
+          direction="left"
+        />
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="relative mx-auto lg:mx-0 w-full max-w-md">
-              <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+            <ParallaxDepthLayer offsetY={-20} className="relative mx-auto lg:mx-0 w-full max-w-md">
+              <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden border-2 border-slate-200 bg-white">
                 <Image
                   src="/images/dr-ferrari-portrait.jpg"
                   alt="Dr. Cristiana Ferrari"
@@ -71,19 +82,19 @@ export default function AboutPage() {
                   loading="eager"
                   priority
                 />
-                <div className="absolute bottom-5 left-5 bg-blue-950/95 backdrop-blur-xs px-5 py-4 rounded-2xl text-white border border-white/15 shadow-lg">
-                  <h4 className="text-2xl font-bold text-cyan-400 leading-none mb-1">DDS</h4>
-                  <p className="text-xs text-blue-100">Doctor of Dental Surgery</p>
+                <div className="absolute bottom-5 left-5 bg-[#38BDF8] px-5 py-3.5 rounded-2xl text-[#041434]">
+                  <h4 className="font-display text-2xl font-extrabold leading-none mb-0.5">DDS</h4>
+                  <p className="text-xs font-bold text-[#051A44]">Doctor of Dental Surgery</p>
                 </div>
               </div>
-            </div>
+            </ParallaxDepthLayer>
 
-            <div className="flex flex-col">
-              <h2 className="font-sans font-bold text-3xl sm:text-4xl lg:text-[46px] leading-[1.1] text-blue-950 mb-6">
+            <RevealUp className="flex flex-col">
+              <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl leading-[0.96] text-[#041434] mb-6">
                 Dr. Cristiana Ferrari, DDS
               </h2>
               
-              <div className="space-y-5 text-base sm:text-lg text-slate-600 font-light leading-relaxed mb-10">
+              <div className="space-y-5 text-base sm:text-lg text-[#334155] leading-relaxed mb-10">
                 <p>
                   Born in Brazil to a family of dental professionals, Dr. Cristiana Ferrari brings international training and over two decades of U.S. clinical experience to her Culver City practice.
                 </p>
@@ -93,26 +104,26 @@ export default function AboutPage() {
               </div>
 
               {/* Languages Inline Block */}
-              <div className="pt-8 border-t border-slate-100">
-                 <h4 className="text-[12px] font-bold text-blue-950 uppercase tracking-wider mb-5">
+              <div className="pt-8 border-t border-slate-200">
+                 <h4 className="text-xs font-bold text-[#0055D4] uppercase tracking-wider mb-5">
                     Languages Spoken
                  </h4>
-                 <div className="flex flex-wrap items-center gap-6 lg:gap-10">
+                 <div className="flex flex-wrap items-center gap-4">
                     {["English", "Spanish", "Portuguese"].map(lang => (
-                       <div key={lang} className="flex items-center gap-3 bg-slate-50 px-4 py-2 rounded-lg border border-slate-100">
-                          <span className="w-2 h-2 rounded-full bg-cyan-500" />
-                          <span className="text-[14px] text-blue-950 font-bold">
+                       <div key={lang} className="flex items-center gap-3 bg-[#EFF6FF] px-4 py-2.5 rounded-xl border border-[#BFDBFE]">
+                          <span className="w-2 h-2 rounded-full bg-[#0055D4]" />
+                          <span className="text-sm text-[#041434] font-bold">
                              {lang}
                           </span>
                        </div>
                     ))}
                  </div>
               </div>
-            </div>
+            </RevealUp>
 
           </div>
         </div>
-      </section>
+      </ParallaxSection>
 
       {/* Professional Affiliations Logo Band */}
       <section className="py-16 bg-slate-50 border-y border-slate-200">
