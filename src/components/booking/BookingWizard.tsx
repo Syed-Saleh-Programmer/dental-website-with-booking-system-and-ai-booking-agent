@@ -51,7 +51,7 @@ interface BookingResult {
 const PREFILL_STORAGE_KEY = "ccfdc_booking_prefill";
 
 const INPUT_CLS =
-  "h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-blue-950 placeholder:text-slate-400 transition focus:border-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/15";
+  "h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-medium text-[#041434] placeholder:text-slate-400 transition focus:border-[#0055D4] focus:outline-none focus:ring-2 focus:ring-[#0055D4]/15";
 
 function cleanProviderLabel(name: string): string {
   return name.replace(/\s*\(Synthetic\)/gi, "").trim();
@@ -381,21 +381,21 @@ export default function BookingWizard({
 
   if (catalogError) {
     return (
-      <div className="bg-white rounded-3xl p-8 sm:p-12 border border-red-200 shadow-xs max-w-2xl mx-auto">
-        <h2 className="text-xl font-bold text-blue-950 mb-2">
+      <div className="bg-white rounded-2xl p-8 sm:p-12 border border-red-200 max-w-2xl mx-auto">
+        <h2 className="font-display font-bold uppercase text-2xl text-[#041434] mb-2">
           Online scheduling is temporarily unavailable
         </h2>
-        <p className="text-slate-600 mb-6 text-sm sm:text-base">{catalogError}</p>
+        <p className="text-[#334155] mb-6 text-sm sm:text-base">{catalogError}</p>
         <div className="flex flex-wrap gap-3">
           <a
             href="tel:+13106425999"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-cyan-500 px-6 text-sm font-bold text-white hover:bg-cyan-600 transition-colors"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-[#38BDF8] px-6 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors"
           >
             Call (310) 642-5999
           </a>
           <Link
             href="/contact"
-            className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 px-6 text-sm font-bold text-blue-950 hover:border-cyan-500 transition-colors"
+            className="inline-flex h-11 items-center justify-center rounded-full border-2 border-[#041434] px-6 text-sm font-bold text-[#041434] hover:bg-[#041434] hover:text-white transition-colors"
           >
             Request a Callback
           </Link>
@@ -406,23 +406,23 @@ export default function BookingWizard({
 
   if (!onlineBookingEnabled) {
     return (
-      <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xs max-w-2xl mx-auto">
-        <h2 className="text-2xl font-bold text-blue-950 mb-3">
+      <div className="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 max-w-2xl mx-auto">
+        <h2 className="font-display font-bold uppercase text-2xl text-[#041434] mb-3">
           Online booking is currently paused
         </h2>
-        <p className="text-slate-600 mb-6 text-sm sm:text-base">
+        <p className="text-[#334155] mb-6 text-sm sm:text-base">
           Please call us at (310) 642-5999 or request a callback.
         </p>
         <div className="flex flex-wrap gap-3">
           <a
             href="tel:+13106425999"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-cyan-500 px-6 text-sm font-bold text-white hover:bg-cyan-600 transition-colors"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-[#38BDF8] px-6 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors"
           >
             Call (310) 642-5999
           </a>
           <Link
             href="/contact"
-            className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 px-6 text-sm font-bold text-blue-950 hover:border-cyan-500 transition-colors"
+            className="inline-flex h-11 items-center justify-center rounded-full border-2 border-[#041434] px-6 text-sm font-bold text-[#041434] hover:bg-[#041434] hover:text-white transition-colors"
           >
             Request a Callback
           </Link>
@@ -433,7 +433,7 @@ export default function BookingWizard({
 
   return (
     <div className="grid lg:grid-cols-12 gap-8 items-start">
-      <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/80 shadow-xs">
+      <div className="lg:col-span-8 bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-slate-200">
         {step < 4 && (
           <nav aria-label="Booking progress" className="mb-8">
             <ol className="grid grid-cols-3 gap-2.5 sm:gap-3">
@@ -451,20 +451,20 @@ export default function BookingWizard({
                       type="button"
                       disabled={!clickable}
                       onClick={() => clickable && setStep(item.num)}
-                      className={`w-full flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-left transition-all border ${
+                      className={`w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left transition-all border ${
                         active
-                          ? "bg-blue-950 border-blue-950 text-white shadow-xs"
+                          ? "bg-[#051A44] border-[#051A44] text-white"
                           : done
-                            ? "bg-cyan-50 border-cyan-200 text-blue-950 hover:bg-cyan-100/70 cursor-pointer"
-                            : "bg-slate-50 border-slate-200/70 text-slate-400 cursor-default"
+                            ? "bg-[#EFF6FF] border-[#BFDBFE] text-[#041434] hover:bg-[#DBEAFE] cursor-pointer"
+                            : "bg-slate-50 border-slate-200 text-slate-400 cursor-default"
                       }`}
                     >
                       <span
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
                           active
-                            ? "bg-cyan-500 text-white"
+                            ? "bg-[#38BDF8] text-[#041434]"
                             : done
-                              ? "bg-cyan-600 text-white"
+                              ? "bg-[#0055D4] text-white"
                               : "bg-slate-200 text-slate-600"
                         }`}
                       >
@@ -494,7 +494,7 @@ export default function BookingWizard({
         {step === 1 && (
           <div className="space-y-8">
             <div>
-              <h2 className="font-sans font-bold text-2xl text-blue-950">
+              <h2 className="font-display font-bold uppercase text-3xl text-[#041434]">
                 Choose a service
               </h2>
               <p className="text-slate-600 text-sm mt-1">
@@ -513,10 +513,10 @@ export default function BookingWizard({
                     type="button"
                     onClick={() => setSelectedServiceKey(service.serviceKey)}
                     aria-pressed={selected}
-                    className={`flex flex-col justify-between h-full text-left rounded-2xl p-5 border-2 transition-all cursor-pointer ${
+                    className={`flex flex-col justify-between h-full text-left rounded-xl p-5 border-2 transition-all cursor-pointer ${
                       selected
-                        ? "border-cyan-600 bg-cyan-50/40 ring-2 ring-cyan-500/15"
-                        : "border-slate-200/80 bg-white hover:border-cyan-300 hover:bg-slate-50/60"
+                        ? "border-[#0055D4] bg-[#EFF6FF]"
+                        : "border-slate-200 bg-white hover:border-[#0055D4]/50 hover:bg-slate-50"
                     }`}
                   >
                     <div>
@@ -609,7 +609,7 @@ export default function BookingWizard({
                 type="button"
                 onClick={handleGoToStep2}
                 disabled={!selectedServiceKey}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-cyan-500 px-8 text-sm font-bold text-white shadow-xs hover:bg-cyan-600 transition-colors disabled:opacity-50 cursor-pointer"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-8 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <span>See Available Times</span>
                 <ArrowRight className="w-4 h-4" />
@@ -623,7 +623,7 @@ export default function BookingWizard({
           <div className="space-y-7">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h2 className="font-sans font-bold text-2xl text-blue-950">
+                <h2 className="font-display font-bold uppercase text-3xl text-[#041434]">
                   Select a date and time
                 </h2>
                 <p className="text-sm text-slate-600 mt-1">
@@ -704,15 +704,15 @@ export default function BookingWizard({
                             setSelectedDate(d);
                             setSelectedSlot(null);
                           }}
-                          className={`rounded-2xl border p-2.5 text-center transition-all cursor-pointer ${
+                          className={`rounded-xl border p-2.5 text-center transition-all cursor-pointer ${
                             active
-                              ? "bg-blue-950 border-blue-950 text-white shadow-xs"
-                              : "bg-slate-50/70 border-slate-200/80 text-blue-950 hover:border-cyan-400 hover:bg-cyan-50/50"
+                              ? "bg-[#051A44] border-[#051A44] text-white"
+                              : "bg-white border-slate-200 text-[#041434] hover:border-[#0055D4]"
                           }`}
                         >
                           <span
                             className={`block text-[11px] font-bold uppercase ${
-                              active ? "text-cyan-300" : "text-slate-500"
+                              active ? "text-[#38BDF8]" : "text-slate-500"
                             }`}
                           >
                             {parts.weekday}
@@ -748,8 +748,8 @@ export default function BookingWizard({
                           onClick={() => setSelectedSlot(slot)}
                           className={`h-11 rounded-xl border-2 px-3 text-sm font-bold transition-all tabular-nums cursor-pointer ${
                             isPicked
-                              ? "border-cyan-600 bg-cyan-500 text-white shadow-xs"
-                              : "border-slate-200 bg-white text-blue-950 hover:border-cyan-400 hover:bg-cyan-50/30"
+                              ? "border-[#38BDF8] bg-[#38BDF8] text-[#041434]"
+                              : "border-slate-200 bg-white text-[#041434] hover:border-[#0055D4] hover:bg-[#EFF6FF]"
                           }`}
                         >
                           {slot.localTimeLabel}
@@ -761,7 +761,7 @@ export default function BookingWizard({
 
                 {selectedSlot?.bookingMode === "staff_review" &&
                   selectedSlot.estimatedHoldExpiresAt && (
-                    <div className="rounded-2xl bg-blue-50 border border-blue-200/80 p-4 text-sm text-blue-950">
+                    <div className="rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] p-4 text-sm text-[#041434]">
                       Submitting places a hold until{" "}
                       <strong>
                         {formatLocalDateTime(
@@ -777,7 +777,7 @@ export default function BookingWizard({
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    className="inline-flex h-11 items-center gap-1.5 rounded-full border border-slate-300 bg-white px-6 text-sm font-bold text-blue-950 hover:bg-slate-50 cursor-pointer"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-full border-2 border-[#041434] bg-white px-6 text-sm font-bold text-[#041434] hover:bg-[#041434] hover:text-white transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     <span>Back</span>
@@ -786,7 +786,7 @@ export default function BookingWizard({
                     type="button"
                     onClick={handleGoToStep3}
                     disabled={!selectedSlot}
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-cyan-500 px-8 text-sm font-bold text-white shadow-xs hover:bg-cyan-600 transition-colors disabled:opacity-50 cursor-pointer"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#38BDF8] px-8 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     <span>Continue</span>
                     <ArrowRight className="w-4 h-4" />
@@ -802,7 +802,7 @@ export default function BookingWizard({
           <form onSubmit={handleSubmitBooking} className="space-y-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h2 className="font-sans font-bold text-2xl text-blue-950">
+                <h2 className="font-display font-bold uppercase text-3xl text-[#041434]">
                   Patient details
                 </h2>
                 <p className="text-sm text-slate-600 mt-1">
@@ -957,7 +957,7 @@ export default function BookingWizard({
               <button
                 type="submit"
                 disabled={submitting}
-                className="h-11 rounded-full bg-cyan-500 px-8 text-sm font-bold text-white shadow-xs hover:bg-cyan-600 transition-colors disabled:opacity-60 cursor-pointer"
+                className="h-11 rounded-full bg-[#38BDF8] px-8 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors disabled:opacity-60 cursor-pointer"
               >
                 {submitting
                   ? "Submitting..."
@@ -1031,14 +1031,14 @@ export default function BookingWizard({
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/booking/manage"
-                className="inline-flex h-11 items-center rounded-full bg-blue-950 px-7 text-sm font-bold text-white hover:bg-blue-900 transition-colors"
+                className="inline-flex h-11 items-center rounded-full bg-[#38BDF8] px-7 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors"
               >
                 Manage or Reschedule Visit
               </Link>
               {bookingResult.icsDownloadUrl && (
                 <a
                   href={bookingResult.icsDownloadUrl}
-                  className="inline-flex h-11 items-center rounded-full border border-cyan-600 bg-cyan-50 px-6 text-sm font-bold text-cyan-800 hover:bg-cyan-100 transition-colors"
+                  className="inline-flex h-11 items-center rounded-full border-2 border-[#041434] bg-white px-6 text-sm font-bold text-[#041434] hover:bg-[#041434] hover:text-white transition-colors"
                 >
                   Download .ics Invite
                 </a>
@@ -1066,9 +1066,9 @@ export default function BookingWizard({
 
       {/* Visit Summary Rail */}
       <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
           <div className="border-b border-slate-100 pb-4">
-            <h3 className="text-lg font-bold text-blue-950">
+            <h3 className="font-display font-bold uppercase text-xl text-[#041434]">
               Appointment Summary
             </h3>
           </div>

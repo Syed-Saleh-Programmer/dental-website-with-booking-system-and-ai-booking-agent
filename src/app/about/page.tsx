@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Heart, MessageSquare, Sparkles, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Dr. Ferrari",
@@ -11,28 +11,28 @@ export const metadata: Metadata = {
 
 const values = [
   {
+    num: "01",
     title: "Compassionate Care",
     description:
       "We provide a calm, unhurried environment designed to make patients with dental anxiety feel comfortable.",
-    icon: <Heart className="h-6 w-6 text-cyan-400 group-hover:text-white transition-colors" />,
   },
   {
+    num: "02",
     title: "Diagnostic Precision",
     description:
       "We use low-radiation digital radiography and VELscope oral cancer screening for accurate early detection.",
-    icon: <Sparkles className="h-6 w-6 text-cyan-400 group-hover:text-white transition-colors" />,
   },
   {
+    num: "03",
     title: "Multilingual Care",
     description:
       "Fluent communication in English, Spanish, and Portuguese ensures every treatment plan is clear.",
-    icon: <MessageSquare className="h-6 w-6 text-cyan-400 group-hover:text-white transition-colors" />,
   },
   {
+    num: "04",
     title: "Patient-Centered",
     description:
       "We take time to listen to your concerns, explain treatment options clearly, and tailor care to your goals.",
-    icon: <Star className="h-6 w-6 text-cyan-400 group-hover:text-white transition-colors" />,
   },
 ];
 
@@ -40,13 +40,16 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-blue-900 py-12 lg:py-16 border-b border-blue-800/60">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#051A44] via-[#092968] to-[#051A44] py-12 lg:py-16 border-b border-white/15">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="max-w-3xl relative z-10 text-white">
-            <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
+              Our Practice
+            </p>
+            <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl lg:text-6xl leading-[0.96] mb-4">
               About Dr. Cristiana Ferrari
             </h1>
-            <p className="text-base sm:text-lg text-blue-100 leading-relaxed max-w-2xl font-light">
+            <p className="text-base sm:text-lg text-blue-100 leading-relaxed max-w-2xl">
               Over 20 years of clinical experience in preventive, restorative, and cosmetic dentistry in Culver City.
             </p>
           </div>
@@ -138,24 +141,27 @@ export default function AboutPage() {
       </section>
 
       {/* Values Section */}
-      <section className="py-20 lg:py-24 bg-blue-900 text-white relative overflow-hidden">
+      <section className="py-20 lg:py-24 bg-[#051A44] text-white relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 relative z-10">
           <div className="text-center mb-14">
-            <h2 className="font-sans font-bold text-3xl sm:text-4xl lg:text-[44px] leading-[1.1]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
+              Our Standards
+            </p>
+            <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl leading-[0.96]">
               How We Care for Patients
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             {values.map((value) => (
-              <div key={value.title} className="bg-blue-950/50 p-8 rounded-3xl border border-blue-800 hover:border-cyan-500 transition-colors group">
-                <div className="w-12 h-12 bg-blue-900 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-cyan-500 transition-colors">
-                  {value.icon}
-                </div>
-                <h3 className="font-bold text-xl text-white mb-3">
+              <div key={value.title} className="bg-white p-7 rounded-2xl border border-white text-[#041434]">
+                <span className="font-display font-extrabold text-2xl text-[#0055D4] block pb-4 mb-4 border-b border-slate-200">
+                  {value.num}
+                </span>
+                <h3 className="font-display font-bold uppercase text-2xl text-[#041434] mb-2.5">
                   {value.title}
                 </h3>
-                <p className="text-sm text-blue-100/80 font-light leading-relaxed">
+                <p className="text-sm text-[#334155] leading-relaxed">
                   {value.description}
                 </p>
               </div>
@@ -165,17 +171,17 @@ export default function AboutPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 lg:py-24 bg-white relative">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12 text-center bg-slate-50 p-12 sm:p-14 rounded-3xl border border-slate-200/80">
-          <h2 className="font-sans font-bold text-3xl sm:text-4xl leading-[1.1] text-blue-950 mb-4">
+      <section className="py-20 lg:py-24 bg-[#F4F7FB] relative">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12 text-center bg-white p-12 sm:p-14 rounded-2xl border border-slate-200">
+          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl leading-[0.98] text-[#041434] mb-4">
             Schedule an appointment with Dr. Ferrari
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 font-light mb-8 max-w-lg mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-[#334155] mb-8 max-w-lg mx-auto leading-relaxed">
             Book an exam, cosmetic consultation, or second opinion online or call our front desk directly.
           </p>
           <Link
             href="/book"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-cyan-500 px-8 py-4 text-sm font-semibold text-white hover:bg-cyan-600 transition-colors"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-8 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors"
           >
             <span>Book Appointment</span>
             <ArrowRight className="w-4 h-4" />

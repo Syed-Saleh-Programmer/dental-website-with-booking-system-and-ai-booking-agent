@@ -29,7 +29,7 @@ interface SlotItem {
 }
 
 const INPUT_CLS =
-  "h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-blue-950 placeholder:text-slate-400 transition focus:border-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/15";
+  "h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-medium text-[#041434] placeholder:text-slate-400 transition focus:border-[#0055D4] focus:outline-none focus:ring-2 focus:ring-[#0055D4]/15";
 
 const STATUS_BADGE_MAP: Record<string, string> = {
   confirmed: "bg-emerald-50 text-emerald-800 border-emerald-200",
@@ -282,10 +282,10 @@ export default function ManageBookingClient() {
         {!appointment && (
           <form
             onSubmit={handleLookupSubmit}
-            className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/80 shadow-xs space-y-6"
+            className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-slate-200 space-y-6"
           >
             <div>
-              <h2 className="font-sans font-bold text-2xl text-blue-950">
+              <h2 className="font-display font-bold uppercase text-3xl text-[#041434]">
                 Find your appointment
               </h2>
               <p className="text-sm text-slate-600 mt-1 leading-relaxed">
@@ -350,7 +350,7 @@ export default function ManageBookingClient() {
               <button
                 type="submit"
                 disabled={loading}
-                className="h-11 rounded-full bg-cyan-500 px-8 text-sm font-bold text-white shadow-xs hover:bg-cyan-600 transition-colors disabled:opacity-60 cursor-pointer"
+                className="h-11 rounded-full bg-[#38BDF8] px-8 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors disabled:opacity-60 cursor-pointer"
               >
                 {loading ? "Looking up..." : "View Appointment"}
               </button>
@@ -465,8 +465,8 @@ export default function ManageBookingClient() {
                           }}
                           className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                             selectedDay === day
-                              ? "bg-blue-950 text-white"
-                              : "bg-white border border-slate-200 text-blue-950 hover:border-cyan-400"
+                              ? "bg-[#051A44] text-white"
+                              : "bg-white border border-slate-200 text-[#041434] hover:border-[#0055D4]"
                           }`}
                         >
                           {formatShortDate(day)}
@@ -482,8 +482,8 @@ export default function ManageBookingClient() {
                           onClick={() => setPickedStart(s.startsAt)}
                           className={`h-10 rounded-xl border px-3 text-xs font-bold transition-colors tabular-nums cursor-pointer ${
                             pickedStart === s.startsAt
-                              ? "border-cyan-600 bg-cyan-500 text-white"
-                              : "border-slate-200 bg-white text-blue-950 hover:border-cyan-400"
+                              ? "border-[#38BDF8] bg-[#38BDF8] text-[#041434]"
+                              : "border-slate-200 bg-white text-[#041434] hover:border-[#0055D4]"
                           }`}
                         >
                           {s.localTimeLabel}
@@ -496,7 +496,7 @@ export default function ManageBookingClient() {
                         type="button"
                         disabled={!pickedStart || actionBusy}
                         onClick={handleRescheduleConfirm}
-                        className="h-10 rounded-full bg-cyan-500 px-6 text-sm font-bold text-white hover:bg-cyan-600 disabled:opacity-50 cursor-pointer"
+                        className="h-10 rounded-full bg-[#38BDF8] px-6 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] disabled:opacity-50 cursor-pointer"
                       >
                         {actionBusy ? "Saving..." : "Confirm New Time"}
                       </button>
@@ -563,7 +563,7 @@ export default function ManageBookingClient() {
                     type="button"
                     disabled={actionBusy}
                     onClick={openReschedule}
-                    className="h-11 rounded-full bg-blue-950 px-6 text-sm font-bold text-white hover:bg-blue-900 transition-colors cursor-pointer"
+                    className="h-11 rounded-full bg-[#38BDF8] px-6 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors cursor-pointer"
                   >
                     Reschedule
                   </button>
@@ -615,8 +615,8 @@ export default function ManageBookingClient() {
             </li>
           </ul>
 
-          <div className="rounded-2xl bg-blue-950 p-5 text-white space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+          <div className="rounded-2xl bg-[#051A44] p-5 text-white space-y-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#38BDF8]">
               Front Desk Assistance
             </p>
             <p className="text-sm text-blue-100 leading-relaxed">
@@ -625,7 +625,7 @@ export default function ManageBookingClient() {
             </p>
             <a
               href="tel:+13106425999"
-              className="inline-flex h-10 items-center justify-center rounded-full bg-cyan-500 px-5 text-sm font-bold text-white hover:bg-cyan-600 transition-colors"
+              className="inline-flex h-10 items-center justify-center rounded-full bg-[#38BDF8] px-5 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors"
             >
               Call (310) 642-5999
             </a>

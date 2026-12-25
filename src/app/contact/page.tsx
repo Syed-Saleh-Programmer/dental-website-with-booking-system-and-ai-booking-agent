@@ -16,13 +16,16 @@ export default async function ContactPage() {
   return (
     <>
       {/* Header Section */}
-      <section className="relative overflow-hidden bg-blue-900 py-12 lg:py-16 border-b border-blue-800/60">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#051A44] via-[#092968] to-[#051A44] py-12 lg:py-16 border-b border-white/15">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl relative z-10 text-white">
-            <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">
-              Contact Our Culver City Office
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
+              Culver City, CA
+            </p>
+            <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl lg:text-6xl leading-[0.96] mb-4">
+              Contact Our Office
             </h1>
-            <p className="text-base sm:text-lg text-blue-100 leading-relaxed max-w-lg font-light">
+            <p className="text-base sm:text-lg text-blue-100 leading-relaxed max-w-lg">
               Reach out for routine exams, cosmetic consultations, or urgent dental care.
             </p>
           </div>
@@ -30,60 +33,54 @@ export default async function ContactPage() {
       </section>
 
       {/* Main Content Section */}
-      <section className="py-14 lg:py-20 bg-white">
+      <section className="py-14 lg:py-20 bg-[#F4F7FB]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             {/* Form Column */}
-            <div className="bg-slate-50 p-8 sm:p-10 rounded-3xl border border-slate-200/80 shadow-2xs">
-              <h2 className="font-sans font-bold text-2xl sm:text-3xl text-blue-950 mb-6">
+            <div className="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200">
+              <h2 className="font-display font-bold uppercase text-3xl text-[#041434] mb-6">
                 Request a Callback
               </h2>
               <ContactForm />
             </div>
 
             {/* Info Column */}
-            <div className="space-y-10 pt-2">
+            <div className="space-y-8 pt-2">
               <div>
-                <h2 className="font-sans font-bold text-2xl sm:text-3xl text-blue-950 mb-3">
+                <h2 className="font-display font-bold uppercase text-3xl text-[#041434] mb-3">
                   Clinic Information
                 </h2>
-                <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-light">
+                <p className="text-[#334155] text-base sm:text-lg leading-relaxed">
                   Prefer to call? Our front desk can answer questions or schedule your visit directly.
                 </p>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-8">
-                <div className="flex flex-col gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-cyan-50 flex items-center justify-center border border-cyan-100 text-cyan-600">
-                    <Phone className="h-5 w-5" />
-                  </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="rounded-xl bg-white border border-slate-200 p-5 flex items-start gap-3">
+                  <Phone className="h-4 w-4 text-[#0055D4] shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-bold text-blue-950 mb-1">Phone</h4>
-                    <a href={telHref} className="text-slate-600 hover:text-cyan-600 transition-colors">
+                    <h4 className="font-bold text-[#041434] text-sm mb-0.5">Phone</h4>
+                    <a href={telHref} className="text-[#334155] text-sm hover:text-[#0055D4] transition-colors">
                       {clinic.phone}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-cyan-50 flex items-center justify-center border border-cyan-100 text-cyan-600">
-                    <Mail className="h-5 w-5" />
-                  </div>
+                <div className="rounded-xl bg-white border border-slate-200 p-5 flex items-start gap-3">
+                  <Mail className="h-4 w-4 text-[#0055D4] shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-bold text-blue-950 mb-1">Email</h4>
-                    <a href={`mailto:${clinic.email}`} className="text-slate-600 hover:text-cyan-600 transition-colors">
+                    <h4 className="font-bold text-[#041434] text-sm mb-0.5">Email</h4>
+                    <a href={`mailto:${clinic.email}`} className="text-[#334155] text-sm hover:text-[#0055D4] transition-colors">
                       {clinic.email}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-cyan-50 flex items-center justify-center border border-cyan-100 text-cyan-600">
-                    <MapPin className="h-5 w-5" />
-                  </div>
+                <div className="rounded-xl bg-white border border-slate-200 p-5 flex items-start gap-3">
+                  <MapPin className="h-4 w-4 text-[#0055D4] shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-bold text-blue-950 mb-1">Address</h4>
-                    <p className="text-slate-600">
+                    <h4 className="font-bold text-[#041434] text-sm mb-0.5">Address</h4>
+                    <p className="text-[#334155] text-sm">
                       {addressLines.map((line, i) => (
                         <span key={line}>
                           {line}
@@ -94,13 +91,11 @@ export default async function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-cyan-50 flex items-center justify-center border border-cyan-100 text-cyan-600">
-                    <Clock className="h-5 w-5" />
-                  </div>
+                <div className="rounded-xl bg-white border border-slate-200 p-5 flex items-start gap-3">
+                  <Clock className="h-4 w-4 text-[#0055D4] shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-bold text-blue-950 mb-1">Office Hours</h4>
-                    <div className="text-slate-600 space-y-1 text-sm">
+                    <h4 className="font-bold text-[#041434] text-sm mb-0.5">Office Hours</h4>
+                    <div className="text-[#334155] space-y-0.5 text-xs">
                       {clinic.publicHours.map((item) => (
                         <p key={item._key ?? item.label}>
                           {item.label}: {item.hours}
@@ -111,12 +106,12 @@ export default async function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-blue-950 rounded-2xl p-8 text-white relative overflow-hidden">
-                <h4 className="font-bold text-xl mb-2 relative z-10">Dental Emergency?</h4>
-                <p className="text-blue-100 text-sm mb-6 relative z-10 leading-relaxed">
+              <div className="bg-[#051A44] rounded-2xl p-8 text-white">
+                <h4 className="font-display font-bold uppercase text-2xl mb-2">Dental Emergency?</h4>
+                <p className="text-blue-100 text-sm mb-6 leading-relaxed">
                   Call our office right away for same-day urgent care evaluation.
                 </p>
-                <a href={telHref} className="inline-flex items-center gap-2 bg-cyan-500 text-white font-bold py-3 px-6 rounded-full text-sm hover:bg-cyan-600 transition-colors relative z-10">
+                <a href={telHref} className="inline-flex h-11 items-center gap-2 bg-[#38BDF8] text-[#041434] font-extrabold px-6 rounded-full text-sm hover:bg-[#7DD3FC] transition-colors">
                   <Phone className="w-4 h-4" />
                   <span>Call {clinic.phone}</span>
                 </a>

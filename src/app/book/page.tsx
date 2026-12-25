@@ -26,14 +26,17 @@ export default async function BookPage({
 
   return (
     <>
-      <section className="relative overflow-hidden bg-blue-900 py-10 sm:py-12 border-b border-blue-800/60">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#051A44] via-[#092968] to-[#051A44] py-12 sm:py-14 border-b border-white/15">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl text-white">
-              <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-[44px] tracking-tight leading-[1.1]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
+                Online Scheduling · Pacific Time
+              </p>
+              <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl tracking-tight leading-[0.96]">
                 Book your appointment
               </h1>
-              <p className="mt-2.5 text-sm sm:text-base text-blue-100/90 leading-relaxed max-w-xl">
+              <p className="mt-3 text-sm sm:text-base text-blue-100 leading-relaxed max-w-xl">
                 Routine checkups confirm immediately. Specialized consultations
                 hold your preferred opening for clinic review.
               </p>
@@ -42,7 +45,7 @@ export default async function BookPage({
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 href="/booking/manage"
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-[#38BDF8] px-6 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors"
               >
                 <span>Manage Existing Visit</span>
                 <ArrowRight className="w-4 h-4" />
@@ -52,7 +55,7 @@ export default async function BookPage({
         </div>
       </section>
 
-      <section className="py-10 lg:py-14 bg-slate-50 min-h-[60vh]">
+      <section className="py-10 lg:py-14 bg-[#F4F7FB] min-h-[60vh]">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
           <BookingWizard initialServiceKey={serviceParam} />
         </div>

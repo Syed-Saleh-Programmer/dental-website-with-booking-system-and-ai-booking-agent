@@ -44,34 +44,29 @@ export default function Footer({
         ];
 
   return (
-    <footer className="bg-blue-950 text-white">
+    <footer className="bg-[#051A44] text-white border-t border-white/15">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           <div className="lg:col-span-4">
-            <Link href="/" className="flex items-center gap-3 mb-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500 text-white">
-                <span className="text-sm font-bold">CF</span>
-              </div>
-              <div>
-                <p className="text-[15px] font-bold leading-tight">
-                  Culver City Family Dental
-                </p>
-                <p className="text-[12px] text-cyan-300">
-                  Dr. Cristiana Ferrari, DDS
-                </p>
-              </div>
+            <Link href="/" className="flex flex-col mb-5">
+              <span className="font-display font-extrabold uppercase text-2xl tracking-tight text-white leading-none">
+                Ferrari Dental
+              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#38BDF8] mt-1">
+                Dr. Cristiana Ferrari, DDS · Culver City
+              </span>
             </Link>
-            <p className="text-sm text-blue-100/90 leading-relaxed max-w-sm mb-4">
+            <p className="text-sm text-blue-100 leading-relaxed max-w-sm mb-4">
               Over 20 years of family, preventive, and cosmetic dentistry in
               Culver City.
             </p>
-            <p className="text-xs font-semibold text-cyan-300">
+            <p className="text-xs font-bold text-[#38BDF8]">
               English / Español / Português
             </p>
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#38BDF8] mb-5">
               Treatments
             </h3>
             <ul className="space-y-3">
@@ -89,7 +84,7 @@ export default function Footer({
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#38BDF8] mb-5">
               Clinic
             </h3>
             <ul className="space-y-3">
@@ -108,7 +103,7 @@ export default function Footer({
 
           <div className="lg:col-span-3 space-y-5">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#38BDF8] mb-4">
                 Contact
               </h3>
               <div className="space-y-2 text-sm text-blue-100/90">
@@ -150,7 +145,7 @@ export default function Footer({
               </Link>
               <Link
                 href="/book"
-                className="inline-flex h-10 items-center justify-center rounded-full bg-cyan-500 px-5 text-xs font-bold text-white hover:bg-cyan-600 transition-colors"
+                className="inline-flex h-10 items-center justify-center rounded-full bg-[#38BDF8] px-5 text-xs font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors"
               >
                 Book Appointment
               </Link>

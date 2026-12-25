@@ -88,8 +88,8 @@ export default function ContactForm() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl bg-cyan-50 border border-cyan-100 p-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs sm:text-sm font-medium text-blue-950">
+      <div className="rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] p-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs sm:text-sm font-semibold text-[#041434]">
           Prefer to pick a specific date and time?
         </p>
         <Link
@@ -98,7 +98,7 @@ export default function ContactForm() {
               ? `/book?service=${encodeURIComponent(formData.service)}`
               : "/book"
           }
-          className="rounded-full bg-blue-950 px-5 py-2 text-xs font-bold text-white hover:bg-blue-900 transition-colors"
+          className="rounded-full bg-[#38BDF8] px-5 py-2 text-xs font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors"
         >
           Book Live Slot
         </Link>
@@ -125,14 +125,14 @@ export default function ContactForm() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {step === 1 ? (
           <div>
-            <h3 className="text-xl font-bold text-blue-950 mb-5">
+            <h3 className="font-display font-bold uppercase text-2xl text-[#041434] mb-5">
               How can we help?
             </h3>
 
             <div className="mb-5">
               <label
                 htmlFor="service"
-                className="block text-sm font-bold text-blue-950 mb-2"
+                className="block text-xs font-bold uppercase tracking-wider text-[#041434] mb-2"
               >
                 Service Interest
               </label>
@@ -141,7 +141,7 @@ export default function ContactForm() {
                 name="service"
                 value={formData.service}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none transition-colors bg-white font-medium"
+                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-[#041434] focus:border-[#0055D4] focus:ring-2 focus:ring-[#0055D4]/15 focus:outline-none transition-colors bg-white font-medium text-sm"
               >
                 <option value="">General question / callback</option>
                 <option value="routine-cleaning">Routine Cleaning &amp; Exam</option>
@@ -156,7 +156,7 @@ export default function ContactForm() {
             <div className="mb-6">
               <label
                 htmlFor="message"
-                className="block text-sm font-bold text-blue-950 mb-2"
+                className="block text-xs font-bold uppercase tracking-wider text-[#041434] mb-2"
               >
                 Message (Optional)
               </label>
@@ -166,7 +166,7 @@ export default function ContactForm() {
                 value={formData.message}
                 onChange={handleChange}
                 rows={4}
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none transition-colors resize-none bg-white font-medium"
+                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-[#041434] focus:border-[#0055D4] focus:ring-2 focus:ring-[#0055D4]/15 focus:outline-none transition-colors resize-none bg-white font-medium text-sm"
                 placeholder="Share your scheduling question or preferred times..."
               />
             </div>
@@ -174,7 +174,7 @@ export default function ContactForm() {
             <button
               type="button"
               onClick={nextStep}
-              className="w-full rounded-full bg-cyan-500 px-6 py-4 text-[15px] font-bold text-white hover:bg-cyan-600 transition-colors cursor-pointer"
+              className="w-full rounded-full bg-[#38BDF8] px-6 py-3.5 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors cursor-pointer"
             >
               Continue
             </button>
@@ -185,12 +185,12 @@ export default function ContactForm() {
               <button
                 type="button"
                 onClick={prevStep}
-                className="text-slate-500 hover:text-cyan-600 transition-colors cursor-pointer"
+                className="text-slate-600 hover:text-[#0055D4] transition-colors cursor-pointer"
                 aria-label="Go back"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
-              <h3 className="text-xl font-bold text-blue-950">
+              <h3 className="font-display font-bold uppercase text-2xl text-[#041434]">
                 Contact Information
               </h3>
             </div>
@@ -199,7 +199,7 @@ export default function ContactForm() {
               <div>
                 <label
                   htmlFor="firstName"
-                  className="block text-sm font-bold text-blue-950 mb-2"
+                  className="block text-xs font-bold uppercase tracking-wider text-[#041434] mb-2"
                 >
                   First Name *
                 </label>
@@ -210,13 +210,13 @@ export default function ContactForm() {
                   required
                   value={formData.firstName}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none transition-colors bg-white font-medium"
+                  className="w-full rounded-xl border border-slate-300 px-4 py-3 text-[#041434] focus:border-[#0055D4] focus:ring-2 focus:ring-[#0055D4]/15 focus:outline-none transition-colors bg-white font-medium text-sm"
                 />
               </div>
               <div>
                 <label
                   htmlFor="lastName"
-                  className="block text-sm font-bold text-blue-950 mb-2"
+                  className="block text-xs font-bold uppercase tracking-wider text-[#041434] mb-2"
                 >
                   Last Name *
                 </label>
@@ -227,7 +227,7 @@ export default function ContactForm() {
                   required
                   value={formData.lastName}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none transition-colors bg-white font-medium"
+                  className="w-full rounded-xl border border-slate-300 px-4 py-3 text-[#041434] focus:border-[#0055D4] focus:ring-2 focus:ring-[#0055D4]/15 focus:outline-none transition-colors bg-white font-medium text-sm"
                 />
               </div>
             </div>
@@ -235,7 +235,7 @@ export default function ContactForm() {
             <div className="mb-5">
               <label
                 htmlFor="email"
-                className="block text-sm font-bold text-blue-950 mb-2"
+                className="block text-xs font-bold uppercase tracking-wider text-[#041434] mb-2"
               >
                 Email Address *
               </label>
@@ -246,14 +246,14 @@ export default function ContactForm() {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none transition-colors bg-white font-medium"
+                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-[#041434] focus:border-[#0055D4] focus:ring-2 focus:ring-[#0055D4]/15 focus:outline-none transition-colors bg-white font-medium text-sm"
               />
             </div>
 
             <div className="mb-7">
               <label
                 htmlFor="phone"
-                className="block text-sm font-bold text-blue-950 mb-2"
+                className="block text-xs font-bold uppercase tracking-wider text-[#041434] mb-2"
               >
                 Phone Number *
               </label>
@@ -264,14 +264,14 @@ export default function ContactForm() {
                 required
                 value={formData.phone}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none transition-colors bg-white font-medium"
+                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-[#041434] focus:border-[#0055D4] focus:ring-2 focus:ring-[#0055D4]/15 focus:outline-none transition-colors bg-white font-medium text-sm"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-full bg-cyan-500 px-6 py-4 text-[15px] font-bold text-white hover:bg-cyan-600 transition-colors disabled:opacity-60 cursor-pointer"
+              className="w-full rounded-full bg-[#38BDF8] px-6 py-3.5 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors disabled:opacity-60 cursor-pointer"
             >
               {submitting ? "Sending Request..." : "Request Callback"}
             </button>
