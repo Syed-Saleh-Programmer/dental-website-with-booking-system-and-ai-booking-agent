@@ -7,6 +7,7 @@ import {
   verifyAndLoadManagedAppointment,
 } from "@/lib/server/booking/management";
 import { BookingService } from "@/lib/server/booking/service";
+import { dispatchBookingSideEffects } from "@/lib/server/booking/side-effects";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store, private" };
 
@@ -73,6 +74,16 @@ export async function POST(request: NextRequest) {
         { status, headers: NO_STORE_HEADERS }
       );
     }
+
+    await dispatchBookingSideEffects(db, {
+      clinicId: ctx.clinicId,
+      appointmentId: res.data.appointmentId,
+      referenceCode: res.data.referenceCode,
+      startsAt: res.data.startsAt,
+      alertTitle: "Patient Rescheduled Appointment",
+      alertSummary: `Appointment ${res.data.referenceCode} rescheduled online.`,
+      dedupeKey: `reschedule:${res.data.appointmentId}:v${res.data.version}`,
+    });
 
     return NextResponse.json(
       { ok: true, appointment: res.data },

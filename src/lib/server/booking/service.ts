@@ -137,7 +137,7 @@ export class BookingService {
       return { ok: false, code: "SERVICE_NOT_FOUND", message: "Service not found." };
     }
 
-    const [providersRes, psRes, chairsRes, rulesRes, exceptionsRes, reservationsRes] =
+    const [providersRes, psRes, chairsRes, rulesRes, exceptionsRes, reservationsRes, busyBlocksRes] =
       await Promise.all([
         this.db
           .from("providers")
@@ -172,6 +172,10 @@ export class BookingService {
           .select("resource_kind, resource_id, occupied_range, appointment_id")
           .eq("clinic_id", params.clinicId)
           .is("released_at", null),
+        this.db
+          .from("calendar_busy_blocks")
+          .select("id, provider_id, starts_at, ends_at, summary_label")
+          .eq("clinic_id", params.clinicId),
       ]);
 
     for (const res of [providersRes, psRes, chairsRes, rulesRes, exceptionsRes, reservationsRes]) {
@@ -256,17 +260,30 @@ export class BookingService {
       isActive: r.is_active,
     }));
 
-    const exceptions: AvailabilityException[] = (exceptionsRes.data ?? []).map((e) => ({
-      id: e.id,
-      clinicId: e.clinic_id,
-      locationId: e.location_id,
-      providerId: e.provider_id,
-      resourceId: e.resource_id,
-      kind: e.kind,
-      startsAt: e.starts_at,
-      endsAt: e.ends_at,
-      reason: e.reason,
-    }));
+    const exceptions: AvailabilityException[] = [
+      ...(exceptionsRes.data ?? []).map((e) => ({
+        id: e.id,
+        clinicId: e.clinic_id,
+        locationId: e.location_id,
+        providerId: e.provider_id,
+        resourceId: e.resource_id,
+        kind: e.kind,
+        startsAt: e.starts_at,
+        endsAt: e.ends_at,
+        reason: e.reason,
+      })),
+      ...(busyBlocksRes.data ?? []).map((b) => ({
+        id: b.id,
+        clinicId: params.clinicId,
+        locationId: params.locationId,
+        providerId: b.provider_id,
+        resourceId: null,
+        kind: "block" as const,
+        startsAt: b.starts_at,
+        endsAt: b.ends_at,
+        reason: b.summary_label || "External Calendar Busy",
+      })),
+    ];
 
     const reservations: ActiveReservation[] = (reservationsRes.data ?? []).map((rr) => {
       const { startsAt, endsAt } = parsePgRange(rr.occupied_range as string);

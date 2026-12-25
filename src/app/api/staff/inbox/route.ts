@@ -16,6 +16,12 @@ const InboxUpdateSchema = z.discriminatedUnion("kind", [
     status: z.enum(["active", "offered", "booked", "expired", "cancelled"]),
     notes: z.string().max(1000).optional(),
   }),
+  z.object({
+    kind: z.literal("conversation"),
+    id: z.string().uuid(),
+    action: z.enum(["take_over", "resume_ai", "close", "reply"]),
+    message: z.string().trim().max(1000).optional(),
+  }),
 ]);
 
 export async function PATCH(request: NextRequest) {
@@ -57,6 +63,51 @@ export async function PATCH(request: NextRequest) {
         .eq("id", parsed.data.id);
 
       if (error) throw error;
+      return staffJson({ ok: true });
+    }
+
+    if (parsed.data.kind === "conversation") {
+      if (parsed.data.action === "take_over") {
+        const { error } = await auth.staffDb
+          .from("conversations")
+          .update({
+            operating_mode: "human_takeover",
+            taken_over_by_user_id: auth.ctx.userId,
+            taken_over_at: new Date().toISOString(),
+          })
+          .eq("clinic_id", auth.ctx.clinicId)
+          .eq("id", parsed.data.id);
+        if (error) throw error;
+      } else if (parsed.data.action === "resume_ai") {
+        const { error } = await auth.staffDb
+          .from("conversations")
+          .update({
+            operating_mode: "after_hours_ai",
+            taken_over_by_user_id: null,
+            taken_over_at: null,
+          })
+          .eq("clinic_id", auth.ctx.clinicId)
+          .eq("id", parsed.data.id);
+        if (error) throw error;
+      } else if (parsed.data.action === "close") {
+        const { error } = await auth.staffDb
+          .from("conversations")
+          .update({ status: "closed" })
+          .eq("clinic_id", auth.ctx.clinicId)
+          .eq("id", parsed.data.id);
+        if (error) throw error;
+      } else if (parsed.data.action === "reply" && parsed.data.message) {
+        const { error } = await auth.staffDb
+          .from("conversation_messages")
+          .insert({
+            clinic_id: auth.ctx.clinicId,
+            conversation_id: parsed.data.id,
+            sender_role: "staff",
+            sender_user_id: auth.ctx.userId,
+            content: parsed.data.message,
+          });
+        if (error) throw error;
+      }
       return staffJson({ ok: true });
     }
 

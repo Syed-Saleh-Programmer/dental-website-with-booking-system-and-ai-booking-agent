@@ -63,7 +63,9 @@ export default function AboutPage() {
                   src="/images/dr-ferrari-portrait.jpg"
                   alt="Dr. Cristiana Ferrari"
                   fill
+                  sizes="(max-width: 1024px) 90vw, 448px"
                   className="object-cover object-top"
+                  loading="eager"
                   priority
                 />
                 <div className="absolute bottom-5 left-5 bg-blue-950/95 backdrop-blur-xs px-5 py-4 rounded-2xl text-white border border-white/15 shadow-lg">
@@ -118,17 +120,17 @@ export default function AboutPage() {
            <div className="flex flex-wrap justify-center items-center gap-6 lg:gap-10">
               <div className="rounded-2xl bg-white border border-slate-200/80 px-6 py-4 shadow-2xs flex items-center justify-center w-44 h-22">
                 <div className="relative w-32 h-14">
-                  <Image src="/images/ada-logo.svg" fill alt="American Dental Association" className="object-contain" />
+                  <Image src="/images/ada-logo.svg" fill sizes="128px" alt="American Dental Association" className="object-contain" />
                 </div>
               </div>
               <div className="rounded-2xl bg-white border border-slate-200/80 px-6 py-4 shadow-2xs flex items-center justify-center w-44 h-22">
                 <div className="relative w-32 h-14">
-                  <Image src="/images/CDA-logo.webp" fill alt="California Dental Association" className="object-contain" />
+                  <Image src="/images/CDA-logo.webp" fill sizes="128px" alt="California Dental Association" className="object-contain" />
                 </div>
               </div>
               <div className="rounded-2xl bg-white border border-slate-200/80 px-6 py-4 shadow-2xs flex items-center justify-center w-44 h-22">
                 <div className="relative w-32 h-14">
-                  <Image src="/images/lads_logo.png" fill alt="Los Angeles Dental Society" className="object-contain" />
+                  <Image src="/images/lads_logo.png" fill sizes="128px" alt="Los Angeles Dental Society" className="object-contain" />
                 </div>
               </div>
            </div>

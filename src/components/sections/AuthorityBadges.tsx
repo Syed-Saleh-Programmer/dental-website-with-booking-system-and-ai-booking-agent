@@ -13,6 +13,7 @@ export default function AuthorityBadges() {
                   src="/images/emblem.jpg"
                   alt="Doctor of Dental Surgery"
                   fill
+                  sizes="40px"
                   className="object-contain"
                 />
               </div>
@@ -27,6 +28,7 @@ export default function AuthorityBadges() {
                   src="/images/ada-logo.svg"
                   alt="American Dental Association"
                   fill
+                  sizes="112px"
                   className="object-contain"
                 />
               </div>
@@ -38,6 +40,7 @@ export default function AuthorityBadges() {
                   src="/images/CDA-logo.webp"
                   alt="California Dental Association"
                   fill
+                  sizes="112px"
                   className="object-contain"
                 />
               </div>
@@ -49,6 +52,7 @@ export default function AuthorityBadges() {
                   src="/images/lads_logo.png"
                   alt="Los Angeles Dental Society"
                   fill
+                  sizes="128px"
                   className="object-contain"
                 />
               </div>

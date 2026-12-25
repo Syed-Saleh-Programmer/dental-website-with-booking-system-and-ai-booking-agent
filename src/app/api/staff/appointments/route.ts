@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { BookingService } from "@/lib/server/booking/service";
-import { drainNotificationJobs, isResendConfigured } from "@/lib/server/email/outbox";
+import { dispatchBookingSideEffects } from "@/lib/server/booking/side-effects";
 import { requireStaffApiContext, staffJson } from "@/lib/server/staff/auth";
 import { searchStaffAppointments } from "@/lib/server/staff/portal-data";
 import { createServiceRoleClient } from "@/lib/server/supabase/server";
@@ -94,11 +94,14 @@ export async function POST(request: NextRequest) {
       return staffJson(result, status);
     }
 
-    if (isResendConfigured()) {
-      void drainNotificationJobs(db, { clinicId: auth.ctx.clinicId }).catch((e) =>
-        console.error("[staff create booking] outbox drain error:", e)
-      );
-    }
+    await dispatchBookingSideEffects(db, {
+      clinicId: auth.ctx.clinicId,
+      appointmentId: result.data.appointmentId,
+      referenceCode: result.data.referenceCode,
+      startsAt: result.data.startsAt,
+      timezone: result.data.timezone,
+      dedupeKey: `staff-create:${result.data.appointmentId}`,
+    });
 
     return staffJson({ ok: true, booking: result.data }, 201);
   } catch (err) {

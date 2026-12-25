@@ -1,4 +1,5 @@
 import "server-only";
+import { CLINIC_CONFIG } from "@/config/clinic";
 import { isSanityConfigured } from "@/sanity/env";
 import { sanityFetch } from "@/sanity/lib/live";
 import { FAQS_QUERY, PRACTICE_SETTINGS_QUERY } from "@/sanity/lib/queries";
@@ -14,31 +15,27 @@ export interface ClinicPublicContent {
 }
 
 const DEFAULT_PUBLIC_CONTENT: ClinicPublicContent = {
-  practiceName: "Culver City Family Dental Center",
-  phone: "(310) 642-5999",
-  email: "info@drcrisferrari.com",
-  address: "5859 Uplander Way, Culver City, CA 90230",
+  practiceName: CLINIC_CONFIG.name,
+  phone: CLINIC_CONFIG.phone,
+  email: CLINIC_CONFIG.email,
+  address: CLINIC_CONFIG.address,
   languages: ["English", "Spanish", "Portuguese"],
-  publicHours: [
-    { label: "Mon – Fri", hours: "8:00 AM – 5:00 PM" },
-    { label: "Saturday", hours: "By Appointment" },
-    { label: "Sunday", hours: "Closed" },
-  ],
+  publicHours: CLINIC_CONFIG.publicHoursSummary,
   faqs: [
     {
       question: "Do you accept new patients?",
       answer:
-        "Yes. We welcome new patients of all ages and are happy to help you schedule a first visit, review your dental history, and create a personalized treatment plan.",
+        "Yes. Dr. Ferrari and our Culver City team welcome new patients of all ages with calm, unhurried care in English, Spanish, and Portuguese.",
     },
     {
-      question: "Do you accept insurance?",
+      question: "Do you accept insurance and financing?",
       answer:
-        "Yes, we work with most major PPO dental insurance plans and will help maximize your benefits before any treatment.",
+        "Yes. We work with major PPO dental insurance plans and offer flexible monthly financing through CareCredit and Cherry with clear upfront estimates.",
     },
     {
       question: "Do you treat dental emergencies?",
       answer:
-        "Yes. Call us immediately at (310) 642-5999 or book an emergency evaluation online for same-day urgent care.",
+        "Yes. Call us immediately at (310) 642-5999 or book an emergency evaluation online for same-day urgent care during clinic hours.",
     },
   ],
 };

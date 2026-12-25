@@ -10,6 +10,12 @@ const SettingsPatchSchema = z.discriminatedUnion("action", [
     aiSupportEnabled: z.boolean().optional(),
     reviewHoldHours: z.number().int().min(1).max(168).optional(),
     reviewCutoffMinutes: z.number().int().min(15).max(2880).optional(),
+    calendarProvider: z.enum(["google", "none"]).optional(),
+    emailProvider: z.enum(["gmail", "resend"]).optional(),
+    frontDeskAlertEmail: z.string().trim().email().or(z.literal("")).optional(),
+    frontDeskAlertPhone: z.string().trim().max(30).optional(),
+    smsAlertsEnabled: z.boolean().optional(),
+    smsRemindersEnabled: z.boolean().optional(),
   }),
   z.object({
     action: z.literal("service"),
@@ -64,6 +70,24 @@ export async function PATCH(request: NextRequest) {
       }
       if (input.reviewCutoffMinutes !== undefined) {
         updates.review_cutoff_minutes = input.reviewCutoffMinutes;
+      }
+      if (input.calendarProvider !== undefined) {
+        updates.calendar_provider = input.calendarProvider;
+      }
+      if (input.emailProvider !== undefined) {
+        updates.email_provider = input.emailProvider;
+      }
+      if (input.frontDeskAlertEmail !== undefined) {
+        updates.front_desk_alert_email = input.frontDeskAlertEmail || null;
+      }
+      if (input.frontDeskAlertPhone !== undefined) {
+        updates.front_desk_alert_phone = input.frontDeskAlertPhone || null;
+      }
+      if (input.smsAlertsEnabled !== undefined) {
+        updates.sms_alerts_enabled = input.smsAlertsEnabled;
+      }
+      if (input.smsRemindersEnabled !== undefined) {
+        updates.sms_reminders_enabled = input.smsRemindersEnabled;
       }
 
       const { error } = await auth.staffDb

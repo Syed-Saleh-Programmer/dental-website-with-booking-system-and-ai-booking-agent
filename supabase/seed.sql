@@ -109,10 +109,13 @@ insert into public.services (
   ('00000000-0000-4000-8000-000000000302', '00000000-0000-4000-8000-000000000001', 'general-checkup', 'Comprehensive Exam & Digital X-Rays', 'general', 'auto_confirm', 45, 15, 120, 'general', 2),
   ('00000000-0000-4000-8000-000000000303', '00000000-0000-4000-8000-000000000001', 'emergency-eval', 'Same-Day Emergency Evaluation', 'emergency', 'auto_confirm', 30, 10, 30, 'general', 3),
   ('00000000-0000-4000-8000-000000000304', '00000000-0000-4000-8000-000000000001', 'invisalign-consult', 'Invisalign Clear Aligner Consultation', 'cosmetic', 'staff_review', 45, 15, 1440, 'cosmetic', 4),
-  ('00000000-0000-4000-8000-000000000305', '00000000-0000-4000-8000-000000000001', 'veneers-consult', 'Porcelain Veneers Consultation', 'cosmetic', 'staff_review', 60, 15, 1440, 'cosmetic', 5),
-  ('00000000-0000-4000-8000-000000000306', '00000000-0000-4000-8000-000000000001', 'teeth-whitening', 'Professional In-Office Whitening', 'cosmetic', 'staff_review', 75, 15, 1440, 'cosmetic', 6),
+  ('00000000-0000-4000-8000-000000000305', '00000000-0000-4000-8000-000000000001', 'veneers-consult', 'Porcelain Veneers & Lumineers Consultation', 'cosmetic', 'staff_review', 60, 15, 1440, 'cosmetic', 5),
+  ('00000000-0000-4000-8000-000000000306', '00000000-0000-4000-8000-000000000001', 'teeth-whitening', 'ZOOM In-Office Whitening', 'cosmetic', 'staff_review', 75, 15, 1440, 'cosmetic', 6),
   ('00000000-0000-4000-8000-000000000307', '00000000-0000-4000-8000-000000000001', 'tmj-botox-consult', 'TMJ / Therapeutic BOTOX Consultation', 'tmj', 'staff_review', 45, 15, 1440, 'tmj', 7),
-  ('00000000-0000-4000-8000-000000000308', '00000000-0000-4000-8000-000000000001', 'periodontal-consult', 'Periodontal Care Consultation', 'general', 'staff_review', 60, 15, 1440, 'general', 8)
+  ('00000000-0000-4000-8000-000000000308', '00000000-0000-4000-8000-000000000001', 'periodontal-consult', 'Periodontal Care Consultation', 'general', 'staff_review', 60, 15, 1440, 'general', 8),
+  ('00000000-0000-4000-8000-000000000309', '00000000-0000-4000-8000-000000000001', 'cosmetic-consult', '20-Min Cosmetic Smile Consultation', 'cosmetic', 'staff_review', 20, 10, 1440, 'cosmetic', 9),
+  ('00000000-0000-4000-8000-000000000310', '00000000-0000-4000-8000-000000000001', 'dental-implants-consult', 'Dental Implants Consultation', 'general', 'staff_review', 60, 15, 1440, 'general', 10),
+  ('00000000-0000-4000-8000-000000000311', '00000000-0000-4000-8000-000000000001', 'crowns-bridges-consult', 'Crowns & Bridges Consultation', 'general', 'staff_review', 45, 15, 1440, 'general', 11)
 on conflict (clinic_id, service_key) do nothing;
 
 -- Provider Service Eligibility
@@ -129,7 +132,7 @@ values
   ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000102', '00000000-0000-4000-8000-000000000306')
 on conflict (provider_id, service_id) do nothing;
 
--- Clinic-wide recurring Mon-Fri operating hours (08:00 - 17:00 America/Los_Angeles)
+-- Clinic-wide recurring Mon-Fri operating hours (36h/week America/Los_Angeles)
 insert into public.availability_rules (
   clinic_id, location_id, provider_id, day_of_week, start_local_time, end_local_time, is_active
 )
@@ -137,16 +140,22 @@ select
   '00000000-0000-4000-8000-000000000001',
   '00000000-0000-4000-8000-000000000010',
   null,
-  dow,
-  '08:00:00'::time,
-  '17:00:00'::time,
+  v.dow,
+  v.start_t::time,
+  v.end_t::time,
   true
-from generate_series(1, 5) as dow
+from (values
+  (1, '09:00:00', '18:00:00'),
+  (2, '08:00:00', '17:00:00'),
+  (3, '08:00:00', '17:00:00'),
+  (4, '08:00:00', '17:00:00'),
+  (5, '08:00:00', '13:00:00')
+) as v(dow, start_t, end_t)
 where not exists (
   select 1 from public.availability_rules ar
   where ar.clinic_id = '00000000-0000-4000-8000-000000000001'
     and ar.provider_id is null
-    and ar.day_of_week = dow
+    and ar.day_of_week = v.dow
 );
 
 -- Synthetic sample patient (no real PHI)

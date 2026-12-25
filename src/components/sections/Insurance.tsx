@@ -31,13 +31,14 @@ export default function Insurance() {
             </h2>
 
             <p className="text-base sm:text-lg text-blue-100/95 font-light mb-8 max-w-lg leading-relaxed">
-              We file PPO claims on your behalf and accept CareCredit financing
-              with clear upfront treatment estimates.
+              We file PPO claims on your behalf and offer flexible monthly
+              financing through CareCredit and Cherry with clear, upfront
+              treatment estimates.
             </p>
 
             <ul className="space-y-3.5 mb-9">
               {[
-                "0% interest financing for up to 12 months via CareCredit",
+                "Flexible monthly payment plans through CareCredit and Cherry",
                 "In-network with major PPO dental insurance plans",
                 "Instant online confirmation for cleanings and exams",
                 "Clear cost breakdown before any procedure",
@@ -94,6 +95,7 @@ export default function Insurance() {
                         src={provider.logo}
                         alt={provider.name}
                         fill
+                        sizes="(max-width: 640px) 45vw, 180px"
                         className="object-contain"
                       />
                     </div>

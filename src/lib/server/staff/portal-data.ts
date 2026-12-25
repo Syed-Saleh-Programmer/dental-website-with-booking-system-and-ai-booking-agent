@@ -1,5 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { createServiceRoleClient } from "@/lib/server/supabase/server";
 import type { StaffContext } from "./auth";
 
 export interface StaffAppointmentRow {
@@ -622,7 +623,7 @@ export async function getStaffPatients(
 }
 
 export async function getStaffInboxData(db: SupabaseClient, clinicId: string) {
-  const [casesRes, waitlistRes, notifFailuresRes] = await Promise.all([
+  const [casesRes, waitlistRes, notifFailuresRes, convsRes] = await Promise.all([
     db
       .from("support_cases")
       .select("*")
@@ -637,17 +638,46 @@ export async function getStaffInboxData(db: SupabaseClient, clinicId: string) {
       .limit(50),
     db
       .from("notification_jobs")
-      .select("id, template_key, recipient_email, status, last_error, attempts, created_at")
+      .select("id, template_key, recipient_email, recipient_phone, channel, status, last_error, attempts, created_at")
       .eq("clinic_id", clinicId)
       .eq("status", "failed")
       .order("created_at", { ascending: false })
       .limit(20),
+    db
+      .from("conversations")
+      .select("id, locale, operating_mode, status, taken_over_by_user_id, taken_over_at, updated_at")
+      .eq("clinic_id", clinicId)
+      .order("updated_at", { ascending: false })
+      .limit(25),
   ]);
+
+  const convIds = (convsRes.data ?? []).map((c) => c.id);
+  const { data: msgRows } =
+    convIds.length > 0
+      ? await db
+          .from("conversation_messages")
+          .select("id, conversation_id, sender_role, content, created_at")
+          .eq("clinic_id", clinicId)
+          .in("conversation_id", convIds)
+          .order("created_at", { ascending: true })
+          .limit(200)
+      : { data: [] };
+
+  const msgsByConv = new Map<string, Array<{ id: string; sender_role: string; content: string; created_at: string }>>();
+  for (const m of msgRows ?? []) {
+    const arr = msgsByConv.get(m.conversation_id) ?? [];
+    arr.push(m);
+    msgsByConv.set(m.conversation_id, arr);
+  }
 
   return {
     cases: casesRes.data ?? [],
     waitlist: waitlistRes.data ?? [],
     failedNotifications: notifFailuresRes.data ?? [],
+    conversations: (convsRes.data ?? []).map((c) => ({
+      ...c,
+      messages: msgsByConv.get(c.id) ?? [],
+    })),
   };
 }
 
@@ -689,6 +719,7 @@ export async function getStaffSettingsData(
     membersRes,
     invitesRes,
     auditRes,
+    integrationsRes,
   ] = await Promise.all([
     db.from("clinics").select("*").eq("id", ctx.clinicId).maybeSingle(),
     getStaffCatalog(db, ctx.clinicId),
@@ -726,6 +757,15 @@ export async function getStaffSettingsData(
           .order("created_at", { ascending: false })
           .limit(30)
       : Promise.resolve({ data: [] }),
+    ctx.role === "admin" || ctx.role === "manager"
+      ? createServiceRoleClient()
+          .from("integration_connections")
+          .select(
+            "id, category, vendor, account_email, external_resource_name, sync_direction, last_synced_at, last_error, is_active"
+          )
+          .eq("clinic_id", ctx.clinicId)
+          .order("created_at", { ascending: false })
+      : Promise.resolve({ data: [] }),
   ]);
 
   return {
@@ -736,5 +776,6 @@ export async function getStaffSettingsData(
     memberships: membersRes.data ?? [],
     invitations: invitesRes.data ?? [],
     auditEvents: auditRes.data ?? [],
+    integrations: integrationsRes.data ?? [],
   };
 }

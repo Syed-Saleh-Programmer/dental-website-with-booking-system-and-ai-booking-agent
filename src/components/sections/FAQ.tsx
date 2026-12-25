@@ -25,7 +25,12 @@ const defaultFaqs: FAQEntry[] = [
   {
     question: "Do you offer financing?",
     answer:
-      "Yes. We accept CareCredit financing with flexible monthly payment options for both general and cosmetic dentistry.",
+      "Yes. We accept both CareCredit and Cherry financing with flexible monthly payment options for general, implant, and cosmetic dentistry.",
+  },
+  {
+    question: "What are your Culver City office hours?",
+    answer:
+      "We are open Monday 9:00 AM – 6:00 PM, Tuesday through Thursday 8:00 AM – 5:00 PM, and Friday 8:00 AM – 1:00 PM (closed Saturday and Sunday).",
   },
   {
     question: "Do you treat dental emergencies?",
@@ -106,6 +111,7 @@ export default function FAQ({ faqs }: { faqs?: FAQEntry[] }) {
                 src="/images/hero-bg.jpg"
                 alt="Culver City Family Dental Care Suite"
                 fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
               />
               <div className="absolute bottom-5 right-5 bg-cyan-500 text-white px-6 py-5 rounded-2xl shadow-lg max-w-[205px]">

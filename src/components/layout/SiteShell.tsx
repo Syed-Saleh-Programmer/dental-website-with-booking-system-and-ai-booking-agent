@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import ClinicChatWidget from "@/components/chat/ClinicChatWidget";
 
 export default function SiteShell({
   header,
@@ -26,6 +27,7 @@ export default function SiteShell({
       <main className="flex-1">{children}</main>
       {footer}
       {backToTop}
+      <ClinicChatWidget />
     </>
   );
 }

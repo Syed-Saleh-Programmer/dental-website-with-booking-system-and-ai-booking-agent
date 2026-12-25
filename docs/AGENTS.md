@@ -4,8 +4,10 @@ Follow the [root project instructions](../AGENTS.md) for repository conventions 
 
 ## Working documents
 
+- [Client context](client-context-dr-ferrari.md) captures Dr. Cristiana Ferrari's verified practice profile, 36-hour schedule, reputation, and compliance blueprint from the client outreach brief & pitch deck.
 - [Clinic plan](clinic-booking-plan.md) records the product scope, agreed behavior, and launch settings.
 - [Implementation design](clinic-implementation-design.md) defines the architecture, service contracts, milestones, and acceptance checks.
+- [Booking policies](booking-policies.md) defines the verified hours, service catalog, holds, and role matrix.
 - [Progress log](progress.md) records what changed, how it was verified, and what remains.
 
 ## Working on a milestone

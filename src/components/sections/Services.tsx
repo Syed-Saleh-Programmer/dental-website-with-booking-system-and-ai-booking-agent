@@ -48,6 +48,7 @@ export default function Services() {
                 src="/images/hero-bg.jpg"
                 alt="Culver City Dental Studio"
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>

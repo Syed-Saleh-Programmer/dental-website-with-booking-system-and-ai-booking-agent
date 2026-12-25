@@ -127,4 +127,76 @@ describe.skipIf(!hasLiveSupabase)("Supabase booking transaction integration", ()
       });
     }
   });
+
+  it("schedules 24h/2h reminders on confirmation and cancels them on cancellation", async () => {
+    const futureStart = new Date(Date.now() + 72 * 60 * 60 * 1000);
+    futureStart.setUTCMinutes(0, 0, 0);
+    const created = await service.createBookingOrRequest({
+      clinicId: CLINIC_ID,
+      locationId: LOCATION_ID,
+      serviceId: ROUTINE_SERVICE_ID,
+      startsAt: futureStart.toISOString(),
+      source: "website",
+      idempotencyKey: `rem-${randomUUID()}`,
+      bypassNotice: true,
+      patient: {
+        firstName: "Reminder",
+        lastName: "Tester",
+        email: `rem.${Date.now()}@example.invalid`,
+        preferredLanguage: "en",
+      },
+    });
+    expect(created.ok).toBe(true);
+    if (!created.ok) return;
+
+    const { data: remindersBefore } = await db
+      .from("notification_jobs")
+      .select("id, template_key, status")
+      .eq("clinic_id", CLINIC_ID)
+      .eq("appointment_id", created.data.appointmentId)
+      .eq("template_key", "booking_reminder");
+
+    expect(remindersBefore?.length).toBe(2);
+    expect(remindersBefore?.every((r) => r.status === "pending")).toBe(true);
+
+    await service.cancelAppointment({
+      clinicId: CLINIC_ID,
+      appointmentId: created.data.appointmentId,
+      expectedVersion: 1,
+      actorType: "system",
+      reason: "Reminder cleanup test",
+    });
+
+    const { data: remindersAfter } = await db
+      .from("notification_jobs")
+      .select("id, status")
+      .eq("clinic_id", CLINIC_ID)
+      .eq("appointment_id", created.data.appointmentId)
+      .eq("template_key", "booking_reminder");
+
+    expect(remindersAfter?.every((r) => r.status === "cancelled")).toBe(true);
+  });
+
+  it("stores knowledge files in Storage and queries pgvector match_clinic_knowledge", async () => {
+    const testPath = `${CLINIC_ID}/test-${randomUUID()}.txt`;
+    const uploadRes = await db.storage
+      .from("clinic-knowledge-files")
+      .upload(testPath, Buffer.from("Porcelain veneers financing via CareCredit and Cherry.", "utf8"), {
+        contentType: "text/plain",
+      });
+    expect(uploadRes.error).toBeNull();
+
+    const zeroVec = JSON.stringify(Array.from({ length: 1536 }, () => 0.01));
+    const rpcRes = await db.rpc("match_clinic_knowledge", {
+      p_clinic_id: CLINIC_ID,
+      p_locale: "en",
+      p_query_text: "veneers financing",
+      p_query_embedding: zeroVec,
+      p_match_count: 3,
+      p_min_similarity: 0.0,
+    });
+    expect(rpcRes.error).toBeNull();
+
+    await db.storage.from("clinic-knowledge-files").remove([testPath]);
+  });
 });

@@ -22,6 +22,7 @@ export default async function StaffSettingsPage() {
       memberships={data.memberships}
       invitations={data.invitations}
       auditEvents={data.auditEvents}
+      integrations={data.integrations}
     />
   );
 }

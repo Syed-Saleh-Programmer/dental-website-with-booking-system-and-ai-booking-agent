@@ -1,7 +1,7 @@
 # Clinic Booking Policies and Acceptance Scenarios
 
-Last updated: December 5, 2026  
-Status: Proposed launch defaults for clinic sign-off (configurable in database settings)
+Last updated: December 8, 2026  
+Status: Verified clinic hours & service catalog aligned with Dr. Ferrari Client Knowledge Brief
 
 This document defines the service catalog, scheduling rules, hold deadlines, role permissions, and verification scenarios for Culver City Family Dental Center (`culver-city`). All deadlines, buffers, notice windows, and service modes are stored in Supabase so clinic admins and managers can adjust them without a code deploy.
 
@@ -12,10 +12,10 @@ This document defines the service catalog, scheduling rules, hold deadlines, rol
 | Setting | Default Value | Notes |
 | --- | --- | --- |
 | Clinic slug | `culver-city` | Single clinic at launch; all operational tables scoped by `clinic_id` |
-| Practice name | Culver City Family Dental Center | |
+| Practice name | Culver City Family Dental Center | Dr. Cristiana Ferrari, DDS (Cosmetic & Family Dentistry) |
 | Location | 5859 Uplander Way, Culver City, CA 90230 | |
 | Time zone | `America/Los_Angeles` | Recurring rules evaluated in local time; instants stored in UTC |
-| Standard public hours | Mon–Fri `08:00`–`17:00`, Sat by appointment, Sun closed | Saturday and holiday blocks managed via `availability_rules` and `availability_exceptions` |
+| Standard public hours | Mon `09:00`–`18:00`, Tue–Thu `08:00`–`17:00`, Fri `08:00`–`13:00`, Sat–Sun Closed | 36 clinical hours/week; holiday blocks managed via `availability_exceptions` & Google Calendar sync |
 | Booking horizon | `60` days | Maximum days ahead patients can see online slots |
 | Slot step interval | `15` minutes | Candidate start times aligned to 15-minute increments |
 | Online booking flag | `true` | Staff emergency switch (`online_booking_enabled`) |
@@ -32,9 +32,12 @@ Each service defines whether online requests confirm immediately (`auto_confirm`
 | `routine-cleaning` | Routine Cleaning & Exam | `auto_confirm` | 60 min | 15 min | 120 min (2h) | 1 eligible provider + 1 chair |
 | `general-checkup` | Comprehensive Exam & Digital X-Rays | `auto_confirm` | 45 min | 15 min | 120 min (2h) | 1 eligible provider + 1 chair |
 | `emergency-eval` | Same-Day Emergency Evaluation | `auto_confirm` | 30 min | 10 min | 30 min | 1 eligible provider + 1 chair |
+| `cosmetic-consult` | 20-Min Cosmetic Smile Consultation | `staff_review` | 20 min | 10 min | 1440 min (24h) | 1 eligible provider + 1 chair |
 | `invisalign-consult` | Invisalign Clear Aligner Consultation | `staff_review` | 45 min | 15 min | 1440 min (24h) | 1 eligible provider + 1 chair |
-| `veneers-consult` | Porcelain Veneers Consultation | `staff_review` | 60 min | 15 min | 1440 min (24h) | 1 eligible provider + 1 chair |
-| `teeth-whitening` | Professional In-Office Whitening | `staff_review` | 75 min | 15 min | 1440 min (24h) | 1 eligible provider + 1 chair |
+| `veneers-consult` | Porcelain Veneers & Lumineers Consultation | `staff_review` | 60 min | 15 min | 1440 min (24h) | 1 eligible provider + 1 chair |
+| `teeth-whitening` | ZOOM In-Office Whitening | `staff_review` | 75 min | 15 min | 1440 min (24h) | 1 eligible provider + 1 chair |
+| `dental-implants-consult` | Dental Implants Consultation | `staff_review` | 60 min | 15 min | 1440 min (24h) | 1 eligible provider + 1 chair |
+| `crowns-bridges-consult` | Crowns & Bridges Consultation | `staff_review` | 45 min | 15 min | 1440 min (24h) | 1 eligible provider + 1 chair |
 | `tmj-botox-consult` | TMJ / Therapeutic BOTOX Consultation | `staff_review` | 45 min | 15 min | 1440 min (24h) | 1 eligible provider + 1 chair |
 | `periodontal-consult` | Periodontal Care Consultation | `staff_review` | 60 min | 15 min | 1440 min (24h) | 1 eligible provider + 1 chair |
 

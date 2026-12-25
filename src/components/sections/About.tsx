@@ -102,6 +102,7 @@ export default function About() {
                 src="/images/dr-ferrari-portrait.jpg"
                 alt="Dr. Cristiana Ferrari, DDS"
                 fill
+                sizes="(max-width: 1024px) 50vw, 25vw"
                 className="object-cover object-top"
               />
             </div>
@@ -112,6 +113,7 @@ export default function About() {
                   src="/images/invisalign.jpg"
                   alt="Cosmetic Aligners & Smile Care"
                   fill
+                  sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover"
                 />
               </div>

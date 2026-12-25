@@ -7,6 +7,8 @@ import {
   issueManagementToken,
 } from "@/lib/server/booking/management";
 import { BookingService } from "@/lib/server/booking/service";
+import { dispatchBookingSideEffects } from "@/lib/server/booking/side-effects";
+import { buildGoogleCalendarTemplateUrl } from "@/lib/server/calendar/ics";
 import { normalizeEmail, normalizePhoneE164 } from "@/lib/server/booking/validation";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store, private" };
@@ -103,6 +105,31 @@ export async function POST(request: NextRequest) {
       normalizeEmail(parsed.data.patient.email) ? "email" : "sms"
     );
 
+    await dispatchBookingSideEffects(db, {
+      clinicId: ctx.clinicId,
+      appointmentId: result.data.appointmentId,
+      referenceCode: result.data.referenceCode,
+      startsAt: result.data.startsAt,
+      timezone: result.data.timezone,
+      alertTitle:
+        result.data.status === "confirmed"
+          ? `New Online Booking: ${selectedService.name}`
+          : `New Consult Hold Request: ${selectedService.name}`,
+      alertSummary: `Booked via ${parsed.data.source} (${result.data.status}).`,
+      dedupeKey: `create:${result.data.appointmentId}`,
+    });
+
+    const icsDownloadUrl = `/api/booking/ics?token=${encodeURIComponent(
+      managementToken
+    )}`;
+    const googleCalendarUrl = buildGoogleCalendarTemplateUrl({
+      title: `Dental Visit: ${selectedService.name} (${result.data.referenceCode})`,
+      startsAt: result.data.startsAt,
+      endsAt: result.data.endsAt,
+      location: "5859 Uplander Way, Culver City, CA 90230",
+      details: `Reference: ${result.data.referenceCode}`,
+    });
+
     return NextResponse.json(
       {
         ok: true,
@@ -116,6 +143,8 @@ export async function POST(request: NextRequest) {
           timezone: result.data.timezone,
           holdExpiresAt: result.data.holdExpiresAt,
           managementToken,
+          icsDownloadUrl,
+          googleCalendarUrl,
         },
       },
       { status: 201, headers: NO_STORE_HEADERS }

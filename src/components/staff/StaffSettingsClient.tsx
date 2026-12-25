@@ -34,6 +34,7 @@ export default function StaffSettingsClient({
   memberships,
   invitations,
   auditEvents,
+  integrations = [],
 }: {
   role: StaffRole;
   aal: "aal1" | "aal2";
@@ -44,6 +45,12 @@ export default function StaffSettingsClient({
     ai_support_enabled: boolean;
     review_hold_hours: number;
     review_cutoff_minutes: number;
+    calendar_provider?: "google" | "none";
+    email_provider?: "gmail" | "resend";
+    front_desk_alert_email?: string | null;
+    front_desk_alert_phone?: string | null;
+    sms_alerts_enabled?: boolean;
+    sms_reminders_enabled?: boolean;
   } | null;
   services: ServiceItem[];
   providers: Array<{ id: string; display_name: string }>;
@@ -75,6 +82,17 @@ export default function StaffSettingsClient({
     entity_type: string;
     created_at: string;
   }>;
+  integrations?: Array<{
+    id: string;
+    category: string;
+    vendor: string;
+    account_email: string;
+    external_resource_name: string;
+    sync_direction: string;
+    last_synced_at: string | null;
+    last_error: string | null;
+    is_active: boolean;
+  }>;
 }) {
   const router = useRouter();
   const canEditSettings = role === "admin" || role === "manager";
@@ -97,6 +115,25 @@ export default function StaffSettingsClient({
   const [reviewCutoffMinutes, setReviewCutoffMinutes] = useState(
     clinic?.review_cutoff_minutes ?? 120
   );
+  const [calendarProvider, setCalendarProvider] = useState<"google" | "none">(
+    clinic?.calendar_provider ?? "google"
+  );
+  const [emailProvider, setEmailProvider] = useState<"gmail" | "resend">(
+    clinic?.email_provider ?? "resend"
+  );
+  const [frontDeskAlertEmail, setFrontDeskAlertEmail] = useState(
+    clinic?.front_desk_alert_email ?? ""
+  );
+  const [frontDeskAlertPhone, setFrontDeskAlertPhone] = useState(
+    clinic?.front_desk_alert_phone ?? ""
+  );
+  const [smsAlertsEnabled, setSmsAlertsEnabled] = useState(
+    clinic?.sms_alerts_enabled ?? false
+  );
+  const [smsRemindersEnabled, setSmsRemindersEnabled] = useState(
+    clinic?.sms_reminders_enabled ?? false
+  );
+  const [icsFeedUrl, setIcsFeedUrl] = useState<string | null>(null);
 
   const [excKind, setExcKind] = useState<"closure" | "block" | "extended_hours">(
     "closure"
@@ -132,6 +169,12 @@ export default function StaffSettingsClient({
           aiSupportEnabled,
           reviewHoldHours: Number(reviewHoldHours),
           reviewCutoffMinutes: Number(reviewCutoffMinutes),
+          calendarProvider,
+          emailProvider,
+          frontDeskAlertEmail,
+          frontDeskAlertPhone,
+          smsAlertsEnabled,
+          smsRemindersEnabled,
         }),
       });
       const data = await res.json();
@@ -343,6 +386,51 @@ export default function StaffSettingsClient({
     }
   }
 
+  async function rotateIcsFeed() {
+    setMsg(null);
+    setErr(null);
+    setBusy(true);
+    try {
+      const res = await fetch("/api/staff/integrations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "rotate_ics_feed" }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setErr(data.message ?? "Unable to generate .ics feed.");
+        return;
+      }
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      setIcsFeedUrl(`${origin}/api/calendar/feed.ics?token=${encodeURIComponent(data.feedToken)}`);
+      setMsg("Private .ics calendar feed URL generated (save it now; previous links are revoked).");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function disconnectIntegration(connectionId: string) {
+    setMsg(null);
+    setErr(null);
+    setBusy(true);
+    try {
+      const res = await fetch("/api/staff/integrations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "disconnect", connectionId }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setErr(data.message ?? "Unable to disconnect integration.");
+        return;
+      }
+      setMsg("Integration disconnected.");
+      router.refresh();
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -434,6 +522,78 @@ export default function StaffSettingsClient({
             />
           </div>
 
+          <div>
+            <label className={LABEL_CLS}>Calendar Adapter</label>
+            <select
+              disabled={!canEditSettings}
+              value={calendarProvider}
+              onChange={(e) => setCalendarProvider(e.target.value as "google" | "none")}
+              className={INPUT_CLS}
+            >
+              <option value="google">Google Calendar Adapter</option>
+              <option value="none">Native Clinic Calendar Only</option>
+            </select>
+          </div>
+
+          <div>
+            <label className={LABEL_CLS}>Email Adapter</label>
+            <select
+              disabled={!canEditSettings}
+              value={emailProvider}
+              onChange={(e) => setEmailProvider(e.target.value as "gmail" | "resend")}
+              className={INPUT_CLS}
+            >
+              <option value="resend">Resend Transactional Adapter</option>
+              <option value="gmail">Gmail API OAuth Adapter</option>
+            </select>
+          </div>
+
+          <div>
+            <label className={LABEL_CLS}>Front-Desk Alert Email</label>
+            <input
+              type="email"
+              disabled={!canEditSettings}
+              value={frontDeskAlertEmail}
+              onChange={(e) => setFrontDeskAlertEmail(e.target.value)}
+              placeholder="frontdesk@drcrisferrari.com"
+              className={INPUT_CLS}
+            />
+          </div>
+
+          <div>
+            <label className={LABEL_CLS}>Front-Desk Alert Phone (E.164)</label>
+            <input
+              type="tel"
+              disabled={!canEditSettings}
+              value={frontDeskAlertPhone}
+              onChange={(e) => setFrontDeskAlertPhone(e.target.value)}
+              placeholder="+13106425999"
+              className={INPUT_CLS}
+            />
+          </div>
+
+          <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 h-10 text-sm font-semibold text-slate-800 cursor-pointer">
+            <input
+              type="checkbox"
+              disabled={!canEditSettings}
+              checked={smsAlertsEnabled}
+              onChange={(e) => setSmsAlertsEnabled(e.target.checked)}
+              className="h-4 w-4 rounded border-slate-300 accent-[#0F4C3A]"
+            />
+            Twilio Front-Desk SMS Alerts
+          </label>
+
+          <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 h-10 text-sm font-semibold text-slate-800 cursor-pointer">
+            <input
+              type="checkbox"
+              disabled={!canEditSettings}
+              checked={smsRemindersEnabled}
+              onChange={(e) => setSmsRemindersEnabled(e.target.checked)}
+              className="h-4 w-4 rounded border-slate-300 accent-[#0F4C3A]"
+            />
+            Patient SMS Reminders (Opt-In)
+          </label>
+
           {canEditSettings && (
             <div className="sm:col-span-2 lg:col-span-4 flex justify-end pt-3 border-t border-slate-100">
               <button
@@ -447,6 +607,80 @@ export default function StaffSettingsClient({
           )}
         </form>
       </section>
+
+      {/* Google Calendar & Gmail OAuth Connections */}
+      {canEditSettings && (
+        <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="text-base font-bold text-slate-900">
+                Google Calendar &amp; Gmail Adapter Connections
+              </h2>
+              <p className="text-xs text-slate-600 mt-0.5">
+                Connect Google OAuth2 for two-way Google Calendar sync and Gmail API sending, or subscribe via a private .ics feed.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <a
+                href="/api/staff/integrations/google/connect?mode=both"
+                className="inline-flex h-10 items-center rounded-xl bg-[#0F4C3A] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#135D47]"
+              >
+                Connect Google Calendar &amp; Gmail
+              </a>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={rotateIcsFeed}
+                className="inline-flex h-10 items-center rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer"
+              >
+                Generate Private .ics Feed
+              </button>
+            </div>
+          </div>
+
+          {icsFeedUrl && (
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900">
+              <p className="font-bold">Private .ics Feed URL (Subscribe in Google/Apple Calendar):</p>
+              <code className="mt-1 block break-all font-mono text-[11px]">{icsFeedUrl}</code>
+            </div>
+          )}
+
+          {integrations.length === 0 ? (
+            <p className="text-xs text-slate-500">
+              No Google OAuth connections configured yet. Using native clinic calendar and configured fallback email adapter.
+            </p>
+          ) : (
+            <div className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+              {integrations.map((conn) => (
+                <div
+                  key={conn.id}
+                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs"
+                >
+                  <div>
+                    <p className="font-bold text-slate-900">
+                      {conn.vendor === "google_calendar" ? "Google Calendar" : "Gmail API"} &middot;{" "}
+                      {conn.account_email || conn.external_resource_name}
+                    </p>
+                    <p className="text-slate-600 mt-0.5">
+                      Direction: {conn.sync_direction}
+                      {conn.last_synced_at ? ` · Last synced ${formatClinicDateTime(conn.last_synced_at, timezone)}` : ""}
+                      {conn.last_error ? ` · Error: ${conn.last_error}` : ""}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => disconnectIntegration(conn.id)}
+                    className="h-8 rounded-lg border border-rose-200 bg-rose-50 px-3 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer"
+                  >
+                    Disconnect
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Services */}
       <section className="rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">

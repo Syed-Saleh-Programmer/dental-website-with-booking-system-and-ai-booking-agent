@@ -44,6 +44,8 @@ interface BookingResult {
   timezone: string;
   holdExpiresAt: string | null;
   managementToken: string;
+  icsDownloadUrl?: string;
+  googleCalendarUrl?: string;
 }
 
 const PREFILL_STORAGE_KEY = "ccfdc_booking_prefill";
@@ -1033,6 +1035,24 @@ export default function BookingWizard({
               >
                 Manage or Reschedule Visit
               </Link>
+              {bookingResult.icsDownloadUrl && (
+                <a
+                  href={bookingResult.icsDownloadUrl}
+                  className="inline-flex h-11 items-center rounded-full border border-cyan-600 bg-cyan-50 px-6 text-sm font-bold text-cyan-800 hover:bg-cyan-100 transition-colors"
+                >
+                  Download .ics Invite
+                </a>
+              )}
+              {bookingResult.googleCalendarUrl && (
+                <a
+                  href={bookingResult.googleCalendarUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center rounded-full border border-slate-300 bg-white px-6 text-sm font-bold text-blue-950 hover:bg-slate-50 transition-colors"
+                >
+                  Add to Google Calendar
+                </a>
+              )}
               <Link
                 href="/"
                 className="inline-flex h-11 items-center rounded-full border border-slate-300 bg-white px-7 text-sm font-bold text-blue-950 hover:bg-slate-50 transition-colors"

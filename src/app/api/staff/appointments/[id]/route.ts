@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { BookingService } from "@/lib/server/booking/service";
-import { drainNotificationJobs, isResendConfigured } from "@/lib/server/email/outbox";
+import { dispatchBookingSideEffects } from "@/lib/server/booking/side-effects";
 import { requireStaffApiContext, staffJson } from "@/lib/server/staff/auth";
 import { getStaffAppointmentDetail } from "@/lib/server/staff/portal-data";
 import { createServiceRoleClient } from "@/lib/server/supabase/server";
@@ -117,11 +117,13 @@ export async function PATCH(
         return staffJson(result, status);
       }
 
-      if (isResendConfigured()) {
-        void drainNotificationJobs(db, { clinicId: auth.ctx.clinicId }).catch((e) =>
-          console.error("[staff reschedule] outbox drain error:", e)
-        );
-      }
+      await dispatchBookingSideEffects(db, {
+        clinicId: auth.ctx.clinicId,
+        appointmentId: id,
+        referenceCode: result.data.referenceCode,
+        startsAt: result.data.startsAt,
+        dedupeKey: `staff-reschedule:${id}:v${result.data.version}`,
+      });
       return staffJson({ ok: true, appointment: result.data });
     }
 
@@ -140,11 +142,12 @@ export async function PATCH(
         return staffJson(result, status);
       }
 
-      if (isResendConfigured()) {
-        void drainNotificationJobs(db, { clinicId: auth.ctx.clinicId }).catch((e) =>
-          console.error("[staff cancel] outbox drain error:", e)
-        );
-      }
+      await dispatchBookingSideEffects(db, {
+        clinicId: auth.ctx.clinicId,
+        appointmentId: id,
+        referenceCode: result.data.referenceCode,
+        dedupeKey: `staff-cancel:${id}:v${result.data.version}`,
+      });
       return staffJson({ ok: true, appointment: result.data });
     }
 

@@ -5,7 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import {
   Bell,
+  BookOpen,
   Calendar,
+  CalendarDays,
   CheckCircle2,
   Home,
   Inbox,
@@ -42,6 +44,11 @@ const NAV_GROUPS: NavGroup[] = [
         icon: <Calendar className="h-[18px] w-[18px]" />,
       },
       {
+        href: "/staff/calendar",
+        label: "Calendar",
+        icon: <CalendarDays className="h-[18px] w-[18px]" />,
+      },
+      {
         href: "/staff/reviews",
         label: "Review Queue",
         icon: <CheckCircle2 className="h-[18px] w-[18px]" />,
@@ -67,6 +74,11 @@ const NAV_GROUPS: NavGroup[] = [
     label: "Administration",
     items: [
       {
+        href: "/staff/knowledge",
+        label: "AI Knowledge Base",
+        icon: <BookOpen className="h-[18px] w-[18px]" />,
+      },
+      {
         href: "/staff/settings",
         label: "Settings & Team",
         icon: <Settings className="h-[18px] w-[18px]" />,
@@ -79,9 +91,11 @@ function getPageTitle(pathname: string): string {
   if (pathname === "/staff") return "Overview";
   if (pathname.startsWith("/staff/appointments/")) return "Appointment Detail";
   if (pathname.startsWith("/staff/appointments")) return "Appointments";
+  if (pathname.startsWith("/staff/calendar")) return "Calendar";
   if (pathname.startsWith("/staff/reviews")) return "Review Queue";
   if (pathname.startsWith("/staff/patients")) return "Patients";
   if (pathname.startsWith("/staff/inbox")) return "Inbox & Waitlist";
+  if (pathname.startsWith("/staff/knowledge")) return "AI Knowledge Base";
   if (pathname.startsWith("/staff/settings")) return "Settings & Team";
   return "Portal";
 }

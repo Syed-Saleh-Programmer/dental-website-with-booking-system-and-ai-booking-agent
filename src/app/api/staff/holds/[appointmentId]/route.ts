@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { BookingService } from "@/lib/server/booking/service";
-import { drainNotificationJobs, isResendConfigured } from "@/lib/server/email/outbox";
+import { dispatchBookingSideEffects } from "@/lib/server/booking/side-effects";
 import { requireStaffApiContext, staffJson } from "@/lib/server/staff/auth";
 import { createServiceRoleClient } from "@/lib/server/supabase/server";
 
@@ -64,11 +64,12 @@ export async function POST(
       return staffJson(result, status);
     }
 
-    if (isResendConfigured()) {
-      void drainNotificationJobs(db, { clinicId: auth.ctx.clinicId }).catch((e) =>
-        console.error("[hold decision] outbox drain error:", e)
-      );
-    }
+    await dispatchBookingSideEffects(db, {
+      clinicId: auth.ctx.clinicId,
+      appointmentId,
+      referenceCode: result.data.referenceCode,
+      dedupeKey: `hold:${appointmentId}:${parsed.data.decision}:v${result.data.version}`,
+    });
 
     return staffJson({ ok: true, outcome: result.data });
   } catch (err) {

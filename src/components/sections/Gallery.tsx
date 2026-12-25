@@ -39,11 +39,14 @@ export default function Gallery() {
     <section className="py-20 lg:py-28 bg-white">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="text-center max-w-2xl mx-auto mb-14">
+          <p className="text-xs font-bold uppercase tracking-widest text-cyan-600 mb-2">
+            5.0 Rating Across 330+ Verified Reviews
+          </p>
           <h2 className="font-sans font-bold text-3xl sm:text-4xl lg:text-[44px] leading-[1.12] text-blue-950 mb-3">
             Patient Reviews
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-light">
-            Feedback from patients treated at our Culver City office.
+            Trusted by Culver City families since 2001 — 237 Google reviews, 90+ verified Demandforce reviews (98.6% recommend rate), and top Yelp ratings.
           </p>
         </div>
 
@@ -55,6 +58,7 @@ export default function Gallery() {
                   src={testimonial.image}
                   alt={testimonial.role}
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover object-top"
                 />
               </div>

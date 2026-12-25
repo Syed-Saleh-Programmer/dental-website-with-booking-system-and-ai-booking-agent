@@ -26,28 +26,28 @@ const services = [
     hasBeforeAfter: true,
   },
   {
-    title: "Porcelain Veneers",
+    title: "Porcelain Veneers & Lumineers",
     description:
-      "Thin, custom-made shells bonded to the front of your teeth to improve their appearance. Perfect for fixing chips, gaps, and discoloration.",
+      "Thin, custom-crafted porcelain veneers and ultra-thin Lumineers bonded to the front of your teeth to refine chips, gaps, and discoloration with conservative preparation.",
     features: [
-      "Natural-looking results",
-      "Stain-resistant porcelain",
+      "Natural-looking, custom-shaded results",
+      "Stain-resistant porcelain & Lumineers options",
       "Long-lasting durability",
-      "Minimal tooth preparation",
+      "Conservative, minimal tooth preparation",
     ],
-    image: "Porcelain Veneers",
+    image: "Porcelain Veneers & Lumineers",
   },
   {
-    title: "Professional Teeth Whitening",
+    title: "ZOOM In-Office Whitening",
     description:
-      "Brighten your smile with professional-grade whitening treatments that are safer and more effective than over-the-counter products.",
+      "Brighten your smile safely with supervised Philips ZOOM in-office whitening that delivers dramatic results without harsh sensitivity.",
     features: [
-      "Immediate results",
-      "Safe and supervised treatment",
-      "Up to 8 shades whiter",
-      "Custom take-home trays available",
+      "Immediate single-visit brightness",
+      "Clinician-supervised sensitivity protection",
+      "Up to 8 shades brighter",
+      "Custom take-home touch-up trays available",
     ],
-    image: "Teeth Whitening",
+    image: "ZOOM Whitening",
     note: "Note: Whitening does not work on existing restorative materials like old composites or porcelain.",
   },
 ];
@@ -123,7 +123,7 @@ export default function CosmeticPage() {
                     {service.hasBeforeAfter ? (
                       <BeforeAfterSlider beforeImage="/images/before-1.jpg" afterImage="/images/after-1.jpg" />
                     ) : service.imageUrl ? (
-                      <Image src={service.imageUrl} alt={service.title} fill className="object-cover" />
+                      <Image src={service.imageUrl} alt={service.title} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center bg-cyan-50">
                         <div className="text-center">

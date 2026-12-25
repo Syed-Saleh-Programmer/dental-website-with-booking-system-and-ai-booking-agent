@@ -1,3 +1,5 @@
+import { sanitizeAsciiSmsBody } from "../sms/adapter";
+
 export interface EmailTemplateContent {
   subject: string;
   text: string;
@@ -14,7 +16,8 @@ function escapeHtml(value: string): string {
 
 function formatVisitWhen(startsAt?: unknown, timezone?: unknown): string | null {
   if (typeof startsAt !== "string" || !startsAt) return null;
-  const tz = typeof timezone === "string" && timezone ? timezone : "America/Los_Angeles";
+  const tz =
+    typeof timezone === "string" && timezone ? timezone : "America/Los_Angeles";
   try {
     return new Intl.DateTimeFormat("en-US", {
       timeZone: tz,
@@ -41,16 +44,17 @@ export function renderClinicEmailTemplate(params: {
   const { templateKey, clinicName, clinicPhone, siteUrl, payload } = params;
   const ref = typeof payload.reference_code === "string" ? payload.reference_code : "";
   const when = formatVisitWhen(payload.starts_at, payload.timezone);
+  const baseUrl = siteUrl.replace(/\/$/, "");
   const manageUrl = ref
-    ? `${siteUrl.replace(/\/$/, "")}/booking/manage?ref=${encodeURIComponent(ref)}`
-    : `${siteUrl.replace(/\/$/, "")}/booking/manage`;
+    ? `${baseUrl}/booking/manage?ref=${encodeURIComponent(ref)}`
+    : `${baseUrl}/booking/manage`;
 
   if (templateKey === "staff_invitation") {
     const role = typeof payload.role === "string" ? payload.role : "staff";
     const inviteUrl =
       typeof payload.inviteUrl === "string"
         ? payload.inviteUrl
-        : `${siteUrl.replace(/\/$/, "")}/staff/invite`;
+        : `${baseUrl}/staff/invite`;
     const subject = `You are invited to ${clinicName} Staff Portal`;
     const text = [
       `You have been invited to join ${clinicName} as ${role}.`,
@@ -58,6 +62,36 @@ export function renderClinicEmailTemplate(params: {
       `If you did not expect this invitation, you can ignore this email.`,
     ].join("\n\n");
     const html = `<p>You have been invited to join <strong>${escapeHtml(clinicName)}</strong> as <strong>${escapeHtml(role)}</strong>.</p><p><a href="${escapeHtml(inviteUrl)}">Accept Staff Invitation</a></p><p>If you did not expect this invitation, you can ignore this email.</p>`;
+    return { subject, text, html };
+  }
+
+  if (templateKey === "front_desk_alert") {
+    const eventLabel =
+      typeof payload.alert_title === "string"
+        ? payload.alert_title
+        : "New Clinic Action Required";
+    const details =
+      typeof payload.alert_summary === "string" ? payload.alert_summary : "";
+    const staffUrl = `${baseUrl}/staff`;
+    const subject = `[Front Desk] ${eventLabel}${ref ? ` (${ref})` : ""}`;
+    const text = [
+      eventLabel,
+      ref ? `Reference: ${ref}` : null,
+      when ? `Requested time: ${when}` : null,
+      details || null,
+      `Open Staff Portal: ${staffUrl}`,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    const html = [
+      `<p><strong>${escapeHtml(eventLabel)}</strong></p>`,
+      ref ? `<p><strong>Reference:</strong> ${escapeHtml(ref)}</p>` : "",
+      when ? `<p><strong>Time:</strong> ${escapeHtml(when)}</p>` : "",
+      details ? `<p>${escapeHtml(details)}</p>` : "",
+      `<p><a href="${escapeHtml(staffUrl)}">Review in Staff Portal</a></p>`,
+    ]
+      .filter(Boolean)
+      .join("\n");
     return { subject, text, html };
   }
 
@@ -70,6 +104,7 @@ export function renderClinicEmailTemplate(params: {
       headline = "Your dental appointment is confirmed.";
       break;
     case "booking_requested":
+    case "request_received":
     case "hold_received":
       subject = `${clinicName}: Appointment Request Received (${ref || "Pending"})`;
       headline =
@@ -115,4 +150,44 @@ export function renderClinicEmailTemplate(params: {
     text: lines.join("\n\n"),
     html: htmlParts.join("\n"),
   };
+}
+
+/**
+ * Generates PHI-minimized plain ASCII SMS text (<= 160 chars) for patient
+ * reminders and front-desk operational alerts.
+ */
+export function renderClinicSmsTemplate(params: {
+  templateKey: string;
+  clinicShortName: string;
+  clinicPhone: string;
+  siteUrl: string;
+  payload: Record<string, unknown>;
+}): string {
+  const { templateKey, clinicShortName, clinicPhone, siteUrl, payload } = params;
+  const ref = typeof payload.reference_code === "string" ? payload.reference_code : "";
+  const when = formatVisitWhen(payload.starts_at, payload.timezone);
+  const manageUrl = ref
+    ? `${siteUrl.replace(/\/$/, "")}/booking/manage?ref=${encodeURIComponent(ref)}`
+    : `${siteUrl.replace(/\/$/, "")}/booking/manage`;
+
+  if (templateKey === "front_desk_alert") {
+    const title =
+      typeof payload.alert_title === "string" ? payload.alert_title : "New alert";
+    return sanitizeAsciiSmsBody(
+      `${clinicShortName}: ${title}${ref ? ` (${ref})` : ""}. Check Staff Portal.`,
+      160
+    );
+  }
+
+  if (templateKey === "booking_reminder") {
+    return sanitizeAsciiSmsBody(
+      `${clinicShortName}: Reminder for visit${when ? ` on ${when}` : ""}. Manage: ${manageUrl} or call ${clinicPhone}`,
+      160
+    );
+  }
+
+  return sanitizeAsciiSmsBody(
+    `${clinicShortName}: Booking update${ref ? ` (${ref})` : ""}. Details: ${manageUrl}`,
+    160
+  );
 }

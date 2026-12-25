@@ -53,6 +53,28 @@ const services = [
       "Conservative preparation",
     ],
   },
+  {
+    title: "Dental Implants & Restorations",
+    description:
+      "Permanent, natural-feeling tooth replacement coordinated with precise digital diagnostics for lasting comfort and bite stability.",
+    features: [
+      "Single and multi-tooth implant planning",
+      "Custom porcelain implant crowns",
+      "Digital 3D/X-ray evaluation",
+      "Conservative, anxiety-free care",
+    ],
+  },
+  {
+    title: "Crowns & Bridges",
+    description:
+      "Custom porcelain crowns and fixed bridges crafted to restore strength, function, and natural aesthetics to damaged or missing teeth.",
+    features: [
+      "Metal-free ceramic & porcelain options",
+      "Exact shade matching",
+      "Protects cracked or worn teeth",
+      "Durable bite alignment",
+    ],
+  },
 ];
 
 export default function GeneralPage() {

@@ -14,6 +14,7 @@ export default async function StaffInboxPage() {
       cases={data.cases}
       waitlist={data.waitlist}
       failedNotifications={data.failedNotifications}
+      conversations={data.conversations}
       timezone={session.ctx.timezone}
       canDrainOutbox={canManageClinicSettings(session.ctx.role)}
     />

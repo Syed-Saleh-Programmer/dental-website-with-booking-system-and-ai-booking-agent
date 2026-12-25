@@ -26,7 +26,9 @@ export default function Hero() {
                   src="/images/dr-ferrari-portrait.jpg"
                   alt="Dr. Cristiana Ferrari, DDS"
                   fill
+                  sizes="(max-width: 1024px) 90vw, 400px"
                   className="object-cover object-top"
+                  loading="eager"
                   priority
                 />
 
@@ -114,6 +116,8 @@ export default function Hero() {
                   src="/images/hero-bg.jpg"
                   alt="Dental Care Studio"
                   fill
+                  sizes="144px"
+                  loading="eager"
                   className="object-cover"
                 />
               </div>

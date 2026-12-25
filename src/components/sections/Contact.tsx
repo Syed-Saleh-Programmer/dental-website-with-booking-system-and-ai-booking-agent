@@ -20,9 +20,10 @@ export default function Contact({ phone, address, publicHours }: ContactProps) {
     publicHours && publicHours.length > 0
       ? publicHours
       : [
-          { label: "Mon – Fri", hours: "8:00 AM – 5:00 PM" },
-          { label: "Saturday", hours: "By Appointment" },
-          { label: "Sunday", hours: "Closed" },
+          { label: "Monday", hours: "9:00 AM – 6:00 PM" },
+          { label: "Tue – Thu", hours: "8:00 AM – 5:00 PM" },
+          { label: "Friday", hours: "8:00 AM – 1:00 PM" },
+          { label: "Sat – Sun", hours: "Closed" },
         ];
 
   return (
