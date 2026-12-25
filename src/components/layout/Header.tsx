@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
-import { ChevronDown, Clock, MapPin, Menu, Phone, X } from "lucide-react";
+import { useScroll, useMotionValueEvent } from "motion/react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -16,15 +17,13 @@ const navigation = [
       { name: "Advanced Technology", href: "/services/technology" },
     ],
   },
-  { name: "Our Practice", href: "/about" },
+  { name: "Practice", href: "/about" },
   { name: "Manage Visit", href: "/booking/manage" },
   { name: "Contact", href: "/contact" },
 ];
 
 export default function Header({
   phone,
-  address,
-  publicHours,
 }: {
   phone?: string;
   address?: string;
@@ -32,81 +31,51 @@ export default function Header({
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [isScrollingDown, setIsScrollingDown] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollY = useRef(0);
+
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const prev = lastScrollY.current;
+    const diff = latest - prev;
+
+    if (latest <= 64) {
+      if (isHidden) setIsHidden(false);
+    } else if (diff > 6 && !mobileMenuOpen) {
+      if (!isHidden) setIsHidden(true);
+    } else if (diff < -6) {
+      if (isHidden) setIsHidden(false);
+    }
+
+    lastScrollY.current = latest;
+  });
 
   const displayPhone = phone || "(310) 642-5999";
   const telHref = `tel:${displayPhone.replace(/[^+\d]/g, "")}`;
-  const displayAddress =
-    address || "5859 Uplander Way, Culver City, CA 90230";
-  const primaryHours =
-    publicHours && publicHours.length > 0
-      ? `${publicHours[0].label}: ${publicHours[0].hours}`
-      : "Mon – Fri: 8:00 AM – 5:00 PM";
-
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-    const updateScrollDirection = () => {
-      const scrollY = window.scrollY;
-      const direction = scrollY > lastScrollY;
-      if (
-        direction !== isScrollingDown &&
-        (scrollY - lastScrollY > 10 || scrollY - lastScrollY < -10)
-      ) {
-        setIsScrollingDown(direction);
-      }
-      if (scrollY < 50) {
-        setIsScrollingDown(false);
-      }
-      lastScrollY = scrollY > 0 ? scrollY : 0;
-    };
-
-    window.addEventListener("scroll", updateScrollDirection);
-    return () => window.removeEventListener("scroll", updateScrollDirection);
-  }, [isScrollingDown]);
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-white shadow-2xs transition-transform duration-300 ${
-        isScrollingDown ? "-translate-y-full" : "translate-y-0"
+      className={`sticky top-0 z-50 bg-white border-b border-slate-200 transition-transform duration-300 ease-out will-change-transform ${
+        isHidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      {/* Top Info Bar */}
-      <div className="bg-blue-950 text-blue-100 text-xs py-2 border-b border-blue-900">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 flex flex-wrap items-center justify-between gap-2">
-          <p className="inline-flex items-center gap-1.5 truncate">
-            <MapPin className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
-            <span className="truncate">{displayAddress}</span>
-          </p>
-
-          <div className="hidden sm:flex items-center gap-5">
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-cyan-400" />
-              {primaryHours}
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"
+      >
+        <div className="flex h-[72px] items-center justify-between gap-6">
+          {/* High-Contrast Editorial Wordmark */}
+          <Link href="/" className="flex flex-col shrink-0 group">
+            <span className="font-display font-extrabold uppercase text-xl tracking-tight text-[#041434] leading-none">
+              Ferrari Dental
             </span>
-            <span className="font-semibold text-cyan-300">
-              Se Habla Español
+            <span className="text-[11px] font-semibold tracking-wider uppercase text-[#0055D4] mt-1">
+              Culver City · DDS
             </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Navigation Bar */}
-      <nav className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="flex h-[74px] items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500 text-white shadow-xs transition-colors group-hover:bg-cyan-600">
-              <span className="text-sm font-bold tracking-tight">CF</span>
-            </div>
-            <div className="hidden sm:block">
-              <p className="text-[15px] font-bold text-blue-950 leading-tight tracking-tight">
-                Culver City
-              </p>
-              <p className="text-[12px] font-semibold text-cyan-600 tracking-wide">
-                Family Dental
-              </p>
-            </div>
           </Link>
 
+          {/* Desktop Navigation */}
           <div className="hidden lg:flex lg:items-center lg:gap-1">
             {navigation.map((item) => (
               <div
@@ -119,12 +88,12 @@ export default function Header({
               >
                 <Link
                   href={item.href}
-                  className="flex items-center gap-1 px-3.5 py-2 text-[14px] font-semibold text-blue-950 hover:text-cyan-600 transition-colors"
+                  className="flex items-center gap-1 px-3.5 py-2 text-[13px] font-semibold text-[#041434] hover:text-[#0055D4] transition-colors"
                 >
                   {item.name}
                   {item.children && (
                     <ChevronDown
-                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                      className={`h-3.5 w-3.5 text-[#0055D4] transition-transform duration-200 ${
                         activeDropdown === item.name ? "rotate-180" : ""
                       }`}
                     />
@@ -132,13 +101,13 @@ export default function Header({
                 </Link>
 
                 {item.children && activeDropdown === item.name && (
-                  <div className="absolute left-0 top-full z-50 pt-2">
-                    <div className="w-56 rounded-2xl bg-white p-2 shadow-lg ring-1 ring-slate-200/80">
+                  <div className="absolute left-0 top-full z-50 pt-1.5">
+                    <div className="w-56 rounded-xl bg-white p-1.5 border border-slate-200 shadow-md">
                       {item.children.map((child) => (
                         <Link
                           key={child.name}
                           href={child.href}
-                          className="block px-4 py-2.5 text-[14px] font-medium text-blue-950 hover:bg-cyan-50 hover:text-cyan-700 rounded-xl transition-colors"
+                          className="block px-3.5 py-2 text-[13px] font-semibold text-[#041434] hover:bg-[#EFF6FF] hover:text-[#0055D4] rounded-lg transition-colors"
                         >
                           {child.name}
                         </Link>
@@ -150,27 +119,26 @@ export default function Header({
             ))}
           </div>
 
-          <div className="flex items-center gap-4 shrink-0">
+          {/* Right Actions */}
+          <div className="flex items-center gap-5 shrink-0">
             <a
               href={telHref}
-              className="hidden xl:inline-flex items-center gap-2 text-sm font-bold text-blue-950 hover:text-cyan-600 transition-colors"
+              className="hidden xl:inline-flex items-center gap-2 text-[13px] font-semibold text-[#041434] hover:text-[#0055D4] transition-colors"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-cyan-50 text-cyan-600">
-                <Phone className="h-4 w-4" />
-              </span>
+              <Phone className="h-3.5 w-3.5 text-[#0055D4]" />
               <span>{displayPhone}</span>
             </a>
 
             <Link
               href="/book"
-              className="hidden sm:inline-flex h-10 items-center justify-center rounded-full bg-cyan-500 px-6 text-[13px] font-bold text-white shadow-xs hover:bg-cyan-600 transition-colors"
+              className="hidden sm:inline-flex h-10 items-center justify-center rounded-full bg-[#38BDF8] px-6 text-[13px] font-bold text-[#041434] hover:bg-[#7DD3FC] transition-colors"
             >
-              Book Appointment
+              Book Visit
             </Link>
 
             <button
               type="button"
-              className="lg:hidden rounded-xl p-2.5 text-blue-950 hover:bg-cyan-50 transition-colors"
+              className="lg:hidden rounded-lg p-2 text-[#041434] hover:bg-slate-100 transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               <span className="sr-only">Open main menu</span>
@@ -184,48 +152,46 @@ export default function Header({
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-100">
-            <div className="space-y-1 py-5">
-              {navigation.map((item) => (
-                <div key={item.name}>
-                  <Link
-                    href={item.href}
-                    className="block px-4 py-2.5 text-[15px] font-semibold text-blue-950 hover:bg-cyan-50 rounded-xl transition-colors"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                  {item.children && (
-                    <div className="pl-6 py-1">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.name}
-                          href={child.href}
-                          className="block px-4 py-2 text-[14px] text-cyan-700 hover:text-blue-950 transition-colors"
-                          onClick={() => setMobileMenuOpen(false)}
-                        >
-                          {child.name}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-              <div className="pt-4 px-4 space-y-2.5">
+          <div className="lg:hidden border-t border-slate-200 py-4 space-y-1">
+            {navigation.map((item) => (
+              <div key={item.name}>
                 <Link
-                  href="/book"
-                  className="block w-full text-center rounded-full bg-cyan-500 px-6 py-3 text-[15px] font-bold text-white hover:bg-cyan-600 transition-colors"
+                  href={item.href}
+                  className="block px-3 py-2 text-[15px] font-semibold text-[#041434] hover:bg-[#EFF6FF] rounded-lg transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Book Appointment
+                  {item.name}
                 </Link>
-                <a
-                  href={telHref}
-                  className="block w-full text-center rounded-full border border-slate-200 px-6 py-2.5 text-sm font-bold text-blue-950"
-                >
-                  Call {displayPhone}
-                </a>
+                {item.children && (
+                  <div className="pl-5 py-1 space-y-0.5">
+                    {item.children.map((child) => (
+                      <Link
+                        key={child.name}
+                        href={child.href}
+                        className="block px-3 py-1.5 text-[13px] font-medium text-[#334155] hover:text-[#0055D4] transition-colors"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        {child.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
+            ))}
+            <div className="pt-3 px-3 space-y-2">
+              <Link
+                href="/book"
+                className="block w-full text-center rounded-full bg-[#38BDF8] px-5 py-2.5 text-sm font-bold text-[#041434] hover:bg-[#7DD3FC] transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Book Visit
+              </Link>
+              <a
+                href={telHref}
+                className="block w-full text-center rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-[#041434] hover:bg-slate-50 transition-colors"
+              >
+                Call {displayPhone}
+              </a>
             </div>
           </div>
         )}

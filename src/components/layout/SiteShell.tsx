@@ -2,6 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import ClinicChatWidget from "@/components/chat/ClinicChatWidget";
+import SmoothScrollProvider from "@/components/motion/SmoothScrollProvider";
+import { MotionProvider } from "@/components/motion/MotionParallax";
 
 export default function SiteShell({
   header,
@@ -22,12 +24,14 @@ export default function SiteShell({
   }
 
   return (
-    <>
-      {header}
-      <main className="flex-1">{children}</main>
-      {footer}
-      {backToTop}
-      <ClinicChatWidget />
-    </>
+    <MotionProvider>
+      <SmoothScrollProvider>
+        {header}
+        <main className="flex-1">{children}</main>
+        {footer}
+        {backToTop}
+        <ClinicChatWidget />
+      </SmoothScrollProvider>
+    </MotionProvider>
   );
 }

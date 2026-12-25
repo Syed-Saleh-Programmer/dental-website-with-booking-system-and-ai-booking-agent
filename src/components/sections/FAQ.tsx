@@ -77,8 +77,8 @@ function FAQItem({
         <span
           className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ml-4 transition-colors ${
             isOpen
-              ? "bg-cyan-500 text-white"
-              : "bg-slate-100 text-blue-950 group-hover:bg-cyan-50"
+              ? "bg-[#38BDF8] text-[#041434]"
+              : "bg-slate-100 text-[#041434] group-hover:bg-slate-200"
           }`}
         >
           <ChevronDown
@@ -114,12 +114,14 @@ export default function FAQ({ faqs }: { faqs?: FAQEntry[] }) {
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
               />
-              <div className="absolute bottom-5 right-5 bg-cyan-500 text-white px-6 py-5 rounded-2xl shadow-lg max-w-[205px]">
-                <p className="text-3xl font-bold leading-none mb-1">20+</p>
-                <p className="font-bold text-sm leading-snug">
+              <div className="absolute bottom-5 right-5 bg-[#38BDF8] text-[#041434] px-6 py-5 rounded-2xl max-w-[205px]">
+                <p className="font-display text-3xl font-extrabold leading-none mb-1">
+                  20+
+                </p>
+                <p className="font-extrabold text-sm leading-snug">
                   Years in Culver City
                 </p>
-                <p className="text-xs text-cyan-50 mt-1">
+                <p className="text-xs font-semibold text-[#051A44] mt-1">
                   Cosmetic &amp; family dentistry
                 </p>
               </div>
@@ -127,14 +129,14 @@ export default function FAQ({ faqs }: { faqs?: FAQEntry[] }) {
           </div>
 
           <div className="lg:col-span-7">
-            <h2 className="font-sans font-bold text-3xl sm:text-4xl lg:text-[44px] leading-[1.12] text-blue-950 mb-4">
+            <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl lg:text-[44px] leading-[1.04] text-[#041434] mb-4">
               Frequently Asked Questions
             </h2>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-light mb-8 max-w-xl">
+            <p className="text-base sm:text-lg text-[#334155] leading-relaxed mb-8 max-w-xl">
               Common questions about appointments, insurance, and treatments.
             </p>
 
-            <div className="bg-slate-50/70 rounded-3xl p-6 sm:p-8 border border-slate-200/80 mb-7">
+            <div className="bg-[#F4F7FB] rounded-3xl p-6 sm:p-8 border border-slate-200 mb-7">
               {items.map((faq, index) => (
                 <FAQItem
                   key={faq._id ?? faq.question}
@@ -150,13 +152,13 @@ export default function FAQ({ faqs }: { faqs?: FAQEntry[] }) {
             <div className="flex flex-wrap gap-3.5">
               <Link
                 href="/book"
-                className="inline-flex h-11 items-center justify-center rounded-full bg-cyan-500 px-7 text-sm font-bold text-white shadow-xs hover:bg-cyan-600 transition-colors"
+                className="inline-flex h-11 items-center justify-center rounded-full bg-[#38BDF8] px-7 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors"
               >
                 Book an Appointment
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-6 text-sm font-bold text-blue-950 hover:border-cyan-500 hover:text-cyan-600 transition-colors"
+                className="inline-flex h-11 items-center justify-center rounded-full border-2 border-[#041434] bg-white px-6 text-sm font-bold text-[#041434] hover:bg-[#041434] hover:text-white transition-colors"
               >
                 Ask a Question
               </Link>

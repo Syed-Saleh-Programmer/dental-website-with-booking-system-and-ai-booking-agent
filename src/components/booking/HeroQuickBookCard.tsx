@@ -51,9 +51,9 @@ export default function HeroQuickBookCard({
   };
 
   return (
-    <div className="h-full bg-white rounded-2xl p-7 sm:p-8 text-blue-950 border border-slate-200/80 shadow-xl shadow-blue-950/8 flex flex-col justify-between">
+    <div className="h-full bg-white rounded-2xl p-7 sm:p-8 text-[#041434] border border-slate-200 shadow-sm flex flex-col justify-between">
       <div className="mb-5">
-        <h2 className="text-2xl font-bold text-blue-950">
+        <h2 className="text-2xl font-bold text-[#041434]">
           Book an appointment
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -131,7 +131,7 @@ export default function HeroQuickBookCard({
           </p>
           <button
             type="submit"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-cyan-500 px-8 text-sm font-bold text-white shadow-xs hover:bg-cyan-600 transition-colors cursor-pointer"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#38BDF8] px-8 text-sm font-extrabold text-[#041434] hover:bg-[#7DD3FC] transition-colors cursor-pointer"
           >
             <span>See Available Times</span>
             <ArrowRight className="w-4 h-4" />
