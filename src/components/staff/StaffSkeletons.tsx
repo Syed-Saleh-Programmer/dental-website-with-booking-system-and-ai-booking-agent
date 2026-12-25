@@ -30,7 +30,7 @@ export function OverviewSkeleton() {
       <PageHeaderSkeleton />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-8 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5">
+        <div className="lg:col-span-8 rounded-xl border border-slate-200 bg-white p-6  space-y-5">
           <div className="flex items-center justify-between">
             <div className="space-y-2">
               <SkeletonBlock className="h-5 w-40" />
@@ -49,7 +49,7 @@ export function OverviewSkeleton() {
           </div>
         </div>
 
-        <div className="lg:col-span-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5">
+        <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-6  space-y-5">
           <SkeletonBlock className="h-10 w-full rounded-full" />
           <div className="grid grid-cols-3 gap-3">
             <SkeletonBlock className="h-16 rounded-xl" />
@@ -61,7 +61,7 @@ export function OverviewSkeleton() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5">
+        <div className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-6  space-y-5">
           <SkeletonBlock className="h-5 w-44" />
           <div className="grid grid-cols-3 gap-4">
             <SkeletonBlock className="h-28 rounded-xl" />
@@ -69,7 +69,7 @@ export function OverviewSkeleton() {
             <SkeletonBlock className="h-28 rounded-xl" />
           </div>
         </div>
-        <div className="lg:col-span-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-4">
+        <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-white p-6  space-y-4">
           <SkeletonBlock className="h-5 w-40" />
           <SkeletonBlock className="h-8 w-full rounded-lg" />
           <SkeletonBlock className="h-8 w-full rounded-lg" />
@@ -88,7 +88,7 @@ export function KpiGridSkeleton({ count = 4 }: { count?: number }) {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs space-y-3"
+          className="rounded-xl border border-slate-200 bg-white p-5  space-y-3"
         >
           <SkeletonBlock className="h-3.5 w-28" />
           <SkeletonBlock className="h-8 w-16" />
@@ -106,7 +106,7 @@ export function TableSkeleton({
   cols?: number;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+    <div className="rounded-xl border border-slate-200 bg-white  overflow-hidden">
       <div className="border-b border-slate-200 bg-slate-50/90 px-5 py-3.5 flex gap-4">
         {Array.from({ length: cols }).map((_, i) => (
           <SkeletonBlock key={i} className="h-3.5 flex-1 max-w-[120px]" />
@@ -134,7 +134,7 @@ export function CardListSkeleton({ count = 4 }: { count?: number }) {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs flex items-center justify-between gap-6"
+          className="rounded-xl border border-slate-200 bg-white p-6  flex items-center justify-between gap-6"
         >
           <div className="space-y-2.5 flex-1">
             <div className="flex gap-2">
@@ -160,7 +160,7 @@ export function DetailLayoutSkeleton() {
       <PageHeaderSkeleton withAction={false} />
       <div className="grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs grid sm:grid-cols-2 gap-6">
+          <div className="rounded-xl border border-slate-200 bg-white p-6  grid sm:grid-cols-2 gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="space-y-2">
                 <SkeletonBlock className="h-3 w-20" />
@@ -168,7 +168,7 @@ export function DetailLayoutSkeleton() {
               </div>
             ))}
           </div>
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-4">
+          <div className="rounded-xl border border-slate-200 bg-white p-6  space-y-4">
             <SkeletonBlock className="h-5 w-36" />
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {Array.from({ length: 4 }).map((_, i) => (
@@ -177,7 +177,7 @@ export function DetailLayoutSkeleton() {
             </div>
           </div>
         </div>
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-4">
+        <div className="rounded-xl border border-slate-200 bg-white p-6  space-y-4">
           <SkeletonBlock className="h-5 w-32" />
           {Array.from({ length: 4 }).map((_, i) => (
             <SkeletonBlock key={i} className="h-12 w-full rounded-xl" />

@@ -28,7 +28,7 @@ interface NotificationRow {
 }
 
 const INPUT_CLS =
-  "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#135D47] focus:outline-none focus:ring-2 focus:ring-[#135D47]/15";
+  "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#0044AD] focus:outline-none focus:ring-2 focus:ring-[#0044AD]/15";
 
 export default function StaffAppointmentDetailClient({
   appointment,
@@ -104,7 +104,7 @@ export default function StaffAppointmentDetailClient({
         <div>
           <Link
             href="/staff/appointments"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#0F4C3A]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#0055D4]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Appointments</span>
@@ -134,7 +134,7 @@ export default function StaffAppointmentDetailClient({
 
       <div className="grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs grid sm:grid-cols-2 gap-6">
+          <div className="rounded-xl border border-slate-200 bg-white p-6  grid sm:grid-cols-2 gap-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
                 Patient
@@ -177,7 +177,7 @@ export default function StaffAppointmentDetailClient({
             )}
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5">
+          <div className="rounded-xl border border-slate-200 bg-white p-6  space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-slate-900">
                 Desk Actions &amp; Notes
@@ -198,7 +198,7 @@ export default function StaffAppointmentDetailClient({
                     type="button"
                     disabled={busy}
                     onClick={() => runHoldDecision("approve")}
-                    className="h-10 rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+                    className="h-10 rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
                   >
                     Approve &amp; Confirm
                   </button>
@@ -231,7 +231,7 @@ export default function StaffAppointmentDetailClient({
                         "Patient marked arrived."
                       )
                     }
-                    className="h-10 rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+                    className="h-10 rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
                   >
                     Mark Arrived
                   </button>
@@ -251,7 +251,7 @@ export default function StaffAppointmentDetailClient({
                         "Visit marked completed."
                       )
                     }
-                    className="h-10 rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+                    className="h-10 rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
                   >
                     Mark Completed
                   </button>
@@ -306,7 +306,7 @@ export default function StaffAppointmentDetailClient({
                         "Appointment rescheduled."
                       )
                     }
-                    className="h-10 flex-1 rounded-xl bg-[#0F4C3A] px-3 text-sm font-semibold text-white hover:bg-[#135D47] disabled:opacity-40 cursor-pointer"
+                    className="h-10 flex-1 rounded-xl bg-[#0055D4] px-3 text-sm font-semibold text-white hover:bg-[#0044AD] disabled:opacity-40 cursor-pointer"
                   >
                     Reschedule
                   </button>
@@ -340,7 +340,7 @@ export default function StaffAppointmentDetailClient({
                 value={staffNotes}
                 onChange={(e) => setStaffNotes(e.target.value)}
                 placeholder="Add clinical or front-desk context..."
-                className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#135D47] focus:outline-none focus:ring-2 focus:ring-[#135D47]/15"
+                className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#0044AD] focus:outline-none focus:ring-2 focus:ring-[#0044AD]/15"
               />
               <button
                 type="button"
@@ -357,7 +357,7 @@ export default function StaffAppointmentDetailClient({
         </div>
 
         <div className="space-y-6">
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 ">
             <h2 className="text-base font-bold text-slate-900 mb-3.5">
               Notification Outbox
             </h2>
@@ -392,7 +392,7 @@ export default function StaffAppointmentDetailClient({
             )}
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 ">
             <h2 className="text-base font-bold text-slate-900 mb-3.5">
               Audit Timeline
             </h2>

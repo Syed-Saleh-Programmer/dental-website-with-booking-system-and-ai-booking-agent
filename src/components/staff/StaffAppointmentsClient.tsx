@@ -21,7 +21,7 @@ interface CatalogItem {
 }
 
 const INPUT_CLS =
-  "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#135D47] focus:outline-none focus:ring-2 focus:ring-[#135D47]/15";
+  "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#0044AD] focus:outline-none focus:ring-2 focus:ring-[#0044AD]/15";
 
 const LABEL_CLS =
   "block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5";
@@ -165,7 +165,7 @@ export default function StaffAppointmentsClient({
           className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition cursor-pointer ${
             showCreate
               ? "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-              : "bg-[#0F4C3A] text-white shadow-xs hover:bg-[#135D47]"
+              : "bg-[#0055D4] text-white shadow-xs hover:bg-[#0044AD]"
           }`}
         >
           {showCreate ? (
@@ -182,7 +182,7 @@ export default function StaffAppointmentsClient({
       {showCreate && (
         <form
           onSubmit={handleCreateBooking}
-          className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5"
+          className="rounded-xl border border-slate-200 bg-white p-6  space-y-5"
         >
           <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
             <div>
@@ -354,7 +354,7 @@ export default function StaffAppointmentsClient({
             <button
               type="submit"
               disabled={creating}
-              className="inline-flex h-10 items-center rounded-xl bg-[#0F4C3A] px-5 text-sm font-semibold text-white shadow-xs hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-10 items-center rounded-xl bg-[#0055D4] px-5 text-sm font-semibold text-white shadow-xs hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
             >
               {creating ? "Creating..." : "Create Booking"}
             </button>
@@ -365,7 +365,7 @@ export default function StaffAppointmentsClient({
       {/* Enterprise Filter Toolbar */}
       <form
         onSubmit={handleSearch}
-        className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs grid sm:grid-cols-2 lg:grid-cols-12 gap-3"
+        className="rounded-xl border border-slate-200 bg-white p-4  grid sm:grid-cols-2 lg:grid-cols-12 gap-3"
       >
         <div className="relative lg:col-span-4">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -427,7 +427,7 @@ export default function StaffAppointmentsClient({
           <button
             type="submit"
             disabled={searching}
-            className="flex-1 h-10 rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white shadow-2xs transition hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+            className="flex-1 h-10 rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white shadow-2xs transition hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
           >
             Apply
           </button>
@@ -447,7 +447,7 @@ export default function StaffAppointmentsClient({
       {searching ? (
         <TableSkeleton rows={6} cols={7} />
       ) : (
-        <div className="rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+        <div className="rounded-xl border border-slate-200 bg-white  overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-full text-left divide-y divide-slate-200">
               <thead className="bg-slate-50/90 text-xs font-semibold uppercase tracking-wider text-slate-600">
@@ -484,14 +484,14 @@ export default function StaffAppointmentsClient({
                         <td className="px-5 py-4 whitespace-nowrap">
                           <Link
                             href={`/staff/appointments/${appt.id}`}
-                            className="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 font-[family-name:var(--font-portal-mono)] text-xs font-semibold text-[#0F4C3A] hover:bg-emerald-50 hover:underline"
+                            className="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 font-[family-name:var(--font-portal-mono)] text-xs font-semibold text-[#0055D4] hover:bg-slate-50 hover:underline"
                           >
                             {appt.reference_code}
                           </Link>
                         </td>
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-3 min-w-[200px]">
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-[#0F4C3A]">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-[#0055D4]">
                               {getPatientInitials(fullName)}
                             </span>
                             <div className="min-w-0">

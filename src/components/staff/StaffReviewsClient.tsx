@@ -101,14 +101,14 @@ export default function StaffReviewsClient({
             return (
               <div
                 key={item.id}
-                className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-4"
+                className="rounded-xl border border-slate-200 bg-white p-6  space-y-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
                       <Link
                         href={`/staff/appointments/${item.id}`}
-                        className="rounded-lg bg-slate-100 px-2.5 py-1 font-[family-name:var(--font-portal-mono)] text-xs font-semibold text-[#0F4C3A] hover:underline"
+                        className="rounded-lg bg-slate-100 px-2.5 py-1 font-[family-name:var(--font-portal-mono)] text-xs font-semibold text-[#0055D4] hover:underline"
                       >
                         {item.reference_code}
                       </Link>
@@ -156,13 +156,13 @@ export default function StaffReviewsClient({
                       setReasons({ ...reasons, [item.id]: e.target.value })
                     }
                     placeholder="Decision note (optional)"
-                    className="h-10 flex-1 min-w-[220px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs focus:border-[#135D47] focus:outline-none focus:ring-2 focus:ring-[#135D47]/15"
+                    className="h-10 flex-1 min-w-[220px] rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs focus:border-[#0044AD] focus:outline-none focus:ring-2 focus:ring-[#0044AD]/15"
                   />
                   <button
                     type="button"
                     disabled={busyId === item.id || Boolean(isExpired)}
                     onClick={() => decide(item.id, "approve")}
-                    className="h-10 rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white hover:bg-[#135D47] disabled:opacity-45 cursor-pointer"
+                    className="h-10 rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white hover:bg-[#0044AD] disabled:opacity-45 cursor-pointer"
                   >
                     Approve &amp; Confirm
                   </button>

@@ -290,7 +290,7 @@ export default function StaffOverviewClient({
           </Link>
           <Link
             href="/staff/appointments"
-            className="inline-flex h-10 items-center justify-center rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#135D47]"
+            className="inline-flex h-10 items-center justify-center rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0044AD]"
           >
             Manage Appointments
           </Link>
@@ -300,7 +300,7 @@ export default function StaffOverviewClient({
       {/* Row 1: Booking Volume Bar Chart + Momentum & Channels */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left 8-col Bar Chart */}
-        <section className="lg:col-span-8 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs flex flex-col justify-between">
+        <section className="lg:col-span-8 rounded-xl border border-slate-200 bg-white p-6  flex flex-col justify-between">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <div className="flex items-center gap-2.5">
@@ -322,7 +322,7 @@ export default function StaffOverviewClient({
                 onClick={() => setActivityWindow("14d")}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                   activityWindow === "14d"
-                    ? "bg-[#0F4C3A] text-white shadow-2xs"
+                    ? "bg-[#0055D4] text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -333,7 +333,7 @@ export default function StaffOverviewClient({
                 onClick={() => setActivityWindow("7d")}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                   activityWindow === "7d"
-                    ? "bg-[#0F4C3A] text-white shadow-2xs"
+                    ? "bg-[#0055D4] text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -393,7 +393,7 @@ export default function StaffOverviewClient({
                         </div>
                       )}
 
-                      <div className="w-full max-w-[34px] h-full rounded-t-xl bg-slate-100/90 flex flex-col justify-end overflow-hidden transition group-hover:ring-2 group-hover:ring-[#135D47]/30">
+                      <div className="w-full max-w-[34px] h-full rounded-t-xl bg-slate-100/90 flex flex-col justify-end overflow-hidden transition group-hover:ring-2 group-hover:ring-[#0044AD]/30">
                         {day.total > 0 && (
                           <div
                             style={{ height: `${barHeightPct}%` }}
@@ -402,7 +402,7 @@ export default function StaffOverviewClient({
                             {confirmedPct > 0 && (
                               <div
                                 style={{ height: `${confirmedPct}%` }}
-                                className="w-full bg-[#135D47]"
+                                className="w-full bg-[#0044AD]"
                               />
                             )}
                             {requestedPct > 0 && (
@@ -440,7 +440,7 @@ export default function StaffOverviewClient({
             <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div className="flex flex-wrap items-center gap-4">
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#135D47]" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#0044AD]" />
                   Confirmed ({metrics.confirmedCount})
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-medium">
@@ -460,7 +460,7 @@ export default function StaffOverviewClient({
         </section>
 
         {/* Right 4-col Momentum & Channel Card */}
-        <section className="lg:col-span-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs flex flex-col justify-between gap-5">
+        <section className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-6  flex flex-col justify-between gap-5">
           <div className="space-y-4">
             <div className="grid grid-cols-2 rounded-full bg-slate-100 p-1">
               <button
@@ -468,7 +468,7 @@ export default function StaffOverviewClient({
                 onClick={() => setMomentumTab("overview")}
                 className={`rounded-full py-2 text-xs font-semibold transition cursor-pointer ${
                   momentumTab === "overview"
-                    ? "bg-[#0F4C3A] text-white shadow-2xs"
+                    ? "bg-[#0055D4] text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -479,7 +479,7 @@ export default function StaffOverviewClient({
                 onClick={() => setMomentumTab("channels")}
                 className={`rounded-full py-2 text-xs font-semibold transition cursor-pointer ${
                   momentumTab === "channels"
-                    ? "bg-[#0F4C3A] text-white shadow-2xs"
+                    ? "bg-[#0055D4] text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -491,7 +491,7 @@ export default function StaffOverviewClient({
               <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-4">
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-xl bg-white p-2.5 border border-slate-200/70">
-                    <p className="text-xl font-bold tabular-nums text-[#0F4C3A]">
+                    <p className="text-xl font-bold tabular-nums text-[#0055D4]">
                       {metrics.totalAppointments}
                     </p>
                     <p className="text-[11px] font-semibold text-slate-600 mt-0.5">
@@ -530,8 +530,8 @@ export default function StaffOverviewClient({
                         x2="0"
                         y2="1"
                       >
-                        <stop offset="0%" stopColor="#135D47" stopOpacity="0.24" />
-                        <stop offset="100%" stopColor="#135D47" stopOpacity="0.01" />
+                        <stop offset="0%" stopColor="#0044AD" stopOpacity="0.24" />
+                        <stop offset="100%" stopColor="#0044AD" stopOpacity="0.01" />
                       </linearGradient>
                     </defs>
                     {trendChart.areaPath && (
@@ -544,7 +544,7 @@ export default function StaffOverviewClient({
                       <path
                         d={trendChart.linePath}
                         fill="none"
-                        stroke="#135D47"
+                        stroke="#0044AD"
                         strokeWidth="2.5"
                         strokeLinecap="round"
                       />
@@ -557,7 +557,7 @@ export default function StaffOverviewClient({
                           cy={pt.y}
                           r="3.5"
                           fill="#ffffff"
-                          stroke="#135D47"
+                          stroke="#0044AD"
                           strokeWidth="2"
                         />
                       ) : null
@@ -595,7 +595,7 @@ export default function StaffOverviewClient({
                             style={{
                               width: item.count > 0 ? `${Math.max(pct, 6)}%` : "0%",
                             }}
-                            className="h-full rounded-full bg-[#135D47]"
+                            className="h-full rounded-full bg-[#0044AD]"
                           />
                         </div>
                       </div>
@@ -610,7 +610,7 @@ export default function StaffOverviewClient({
             <span>Schedule exceptions active</span>
             <Link
               href="/staff/settings"
-              className="inline-flex items-center gap-1 font-semibold text-[#0F4C3A] hover:underline"
+              className="inline-flex items-center gap-1 font-semibold text-[#0055D4] hover:underline"
             >
               <span>{exceptions.length} configured</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -621,7 +621,7 @@ export default function StaffOverviewClient({
 
       {/* Row 2: Operational Health Gauges + Top Services / Providers */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <section className="lg:col-span-7 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5">
+        <section className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-6  space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold text-slate-900">
@@ -633,7 +633,7 @@ export default function StaffOverviewClient({
             </div>
             <Link
               href="/staff/inbox"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F4C3A] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0055D4] hover:underline"
             >
               <span>Inspect Delivery Log</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -650,7 +650,7 @@ export default function StaffOverviewClient({
             />
             <CircularGauge
               percentage={onlineShare}
-              color="#135D47"
+              color="#0044AD"
               trackColor="#D1FAE5"
               label="Online & AI Intake"
               sublabel={`${metrics.onlineCount} digital bookings`}
@@ -678,7 +678,7 @@ export default function StaffOverviewClient({
           </div>
         </section>
 
-        <section className="lg:col-span-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs flex flex-col justify-between gap-4">
+        <section className="lg:col-span-5 rounded-xl border border-slate-200 bg-white p-6  flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-slate-900">
@@ -695,7 +695,7 @@ export default function StaffOverviewClient({
                 onClick={() => setRankTab("services")}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition cursor-pointer ${
                   rankTab === "services"
-                    ? "bg-[#0F4C3A] text-white shadow-2xs"
+                    ? "bg-[#0055D4] text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -706,7 +706,7 @@ export default function StaffOverviewClient({
                 onClick={() => setRankTab("providers")}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition cursor-pointer ${
                   rankTab === "providers"
-                    ? "bg-[#0F4C3A] text-white shadow-2xs"
+                    ? "bg-[#0055D4] text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -742,7 +742,7 @@ export default function StaffOverviewClient({
                             ? `${Math.max(item.percentage, 6)}%`
                             : "0%",
                       }}
-                      className="h-full rounded-full bg-[#135D47]"
+                      className="h-full rounded-full bg-[#0044AD]"
                     />
                   </div>
                 </div>
@@ -753,7 +753,7 @@ export default function StaffOverviewClient({
       </div>
 
       {/* Row 3: Enterprise Appointments Table */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+      <section className="rounded-xl border border-slate-200 bg-white  overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 px-6 py-4">
           <div className="flex items-center gap-3">
             <h2 className="text-base font-bold text-slate-900">
@@ -765,7 +765,7 @@ export default function StaffOverviewClient({
                 onClick={() => setTableTab("upcoming")}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition cursor-pointer ${
                   tableTab === "upcoming"
-                    ? "bg-[#0F4C3A] text-white shadow-2xs"
+                    ? "bg-[#0055D4] text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -776,7 +776,7 @@ export default function StaffOverviewClient({
                 onClick={() => setTableTab("recent")}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition cursor-pointer ${
                   tableTab === "recent"
-                    ? "bg-[#0F4C3A] text-white shadow-2xs"
+                    ? "bg-[#0055D4] text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -787,7 +787,7 @@ export default function StaffOverviewClient({
 
           <Link
             href="/staff/appointments"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#0F4C3A] hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[#0055D4] hover:underline"
           >
             <span>View All Appointments</span>
             <ArrowRight className="h-4 w-4" />
@@ -830,14 +830,14 @@ export default function StaffOverviewClient({
                     <td className="px-4 py-3.5 whitespace-nowrap">
                       <Link
                         href={`/staff/appointments/${appt.id}`}
-                        className="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 font-[family-name:var(--font-portal-mono)] text-xs font-semibold text-[#0F4C3A] hover:bg-emerald-50 hover:underline"
+                        className="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 font-[family-name:var(--font-portal-mono)] text-xs font-semibold text-[#0055D4] hover:bg-slate-50 hover:underline"
                       >
                         {appt.reference_code}
                       </Link>
                     </td>
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-2.5 min-w-[175px]">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-[#0F4C3A]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-[#0055D4]">
                           {getPatientInitials(
                             appt.patient
                               ? `${appt.patient.first_name} ${appt.patient.last_name}`

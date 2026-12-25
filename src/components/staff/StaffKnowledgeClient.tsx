@@ -34,7 +34,7 @@ interface RetrievalMatch {
 }
 
 const INPUT_CLS =
-  "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#135D47] focus:outline-none focus:ring-2 focus:ring-[#135D47]/15";
+  "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#0044AD] focus:outline-none focus:ring-2 focus:ring-[#0044AD]/15";
 
 const LABEL_CLS =
   "block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5";
@@ -230,9 +230,9 @@ export default function StaffKnowledgeClient({
 
       {/* Upload Form */}
       {canEdit && (
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5">
+        <section className="rounded-xl border border-slate-200 bg-white p-6  space-y-5">
           <div className="flex items-center gap-2.5">
-            <Upload className="h-5 w-5 text-[#0F4C3A]" />
+            <Upload className="h-5 w-5 text-[#0055D4]" />
             <div>
               <h2 className="text-base font-bold text-slate-900">
                 Upload Document, Image, or Text Content
@@ -307,7 +307,7 @@ export default function StaffKnowledgeClient({
                   type="file"
                   accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md"
                   onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-                  className="block w-full rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-3 text-xs text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-[#0F4C3A] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#135D47]"
+                  className="block w-full rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-3 text-xs text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-[#0055D4] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#0044AD]"
                 />
               </div>
 
@@ -318,7 +318,7 @@ export default function StaffKnowledgeClient({
                   value={rawText}
                   onChange={(e) => setRawText(e.target.value)}
                   placeholder="Paste approved FAQs, pre-visit instructions, or pricing policies..."
-                  className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#135D47] focus:outline-none focus:ring-2 focus:ring-[#135D47]/15"
+                  className="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0044AD] focus:outline-none focus:ring-2 focus:ring-[#0044AD]/15"
                 />
               </div>
             </div>
@@ -327,7 +327,7 @@ export default function StaffKnowledgeClient({
               <button
                 type="submit"
                 disabled={uploading}
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#0F4C3A] px-5 text-sm font-semibold text-white shadow-xs hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#0055D4] px-5 text-sm font-semibold text-white shadow-xs hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
               >
                 <Upload className="h-4 w-4" />
                 <span>{uploading ? "Extracting & Embedding..." : "Store & Index Knowledge"}</span>
@@ -338,9 +338,9 @@ export default function StaffKnowledgeClient({
       )}
 
       {/* RAG Retrieval Tester */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-4">
+      <section className="rounded-xl border border-slate-200 bg-white p-6  space-y-4">
         <div className="flex items-center gap-2">
-          <Search className="h-4 w-4 text-[#0F4C3A]" />
+          <Search className="h-4 w-4 text-[#0055D4]" />
           <h2 className="text-base font-bold text-slate-900">Test RAG Retrieval</h2>
         </div>
 
@@ -384,10 +384,10 @@ export default function StaffKnowledgeClient({
       </section>
 
       {/* Indexed Sources List */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+      <section className="rounded-xl border border-slate-200 bg-white  overflow-hidden">
         <div className="border-b border-slate-200 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-[#0F4C3A]" />
+            <BookOpen className="h-4 w-4 text-[#0055D4]" />
             <h2 className="text-base font-bold text-slate-900">
               Active Knowledge Sources ({sources.length})
             </h2>

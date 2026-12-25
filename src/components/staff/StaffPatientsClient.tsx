@@ -63,13 +63,13 @@ export default function StaffPatientsClient({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search patient name..."
-              className="h-10 w-64 rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#135D47] focus:outline-none focus:ring-2 focus:ring-[#135D47]/15"
+              className="h-10 w-64 rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#0044AD] focus:outline-none focus:ring-2 focus:ring-[#0044AD]/15"
             />
           </div>
           <button
             type="submit"
             disabled={isPending}
-            className="h-10 rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+            className="h-10 rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
           >
             Search
           </button>
@@ -79,7 +79,7 @@ export default function StaffPatientsClient({
       {isPending ? (
         <TableSkeleton rows={5} cols={6} />
       ) : (
-        <div className="rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+        <div className="rounded-xl border border-slate-200 bg-white  overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-full text-left divide-y divide-slate-200">
               <thead className="bg-slate-50/90 text-xs font-semibold uppercase tracking-wider text-slate-600">
@@ -115,10 +115,10 @@ export default function StaffPatientsClient({
                             href={`/staff/appointments?q=${encodeURIComponent(fullName)}`}
                             className="flex items-center gap-3 group"
                           >
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-[#0F4C3A]">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-[#0055D4]">
                               {getPatientInitials(fullName)}
                             </span>
-                            <span className="font-semibold text-slate-900 group-hover:text-[#0F4C3A] group-hover:underline">
+                            <span className="font-semibold text-slate-900 group-hover:text-[#0055D4] group-hover:underline">
                               {fullName}
                             </span>
                           </Link>

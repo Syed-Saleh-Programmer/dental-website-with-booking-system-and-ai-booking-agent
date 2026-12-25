@@ -56,7 +56,7 @@ interface FailedNotifRow {
 }
 
 const INPUT_CLS =
-  "h-10 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#135D47] focus:outline-none focus:ring-2 focus:ring-[#135D47]/15";
+  "h-10 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#0044AD] focus:outline-none focus:ring-2 focus:ring-[#0044AD]/15";
 
 export default function StaffInboxClient({
   cases,
@@ -187,7 +187,7 @@ export default function StaffInboxClient({
             type="button"
             disabled={draining}
             onClick={drainOutbox}
-            className="inline-flex h-10 items-center rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+            className="inline-flex h-10 items-center rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
           >
             {draining ? "Running Outbox..." : "Drain Email Outbox"}
           </button>
@@ -222,7 +222,7 @@ export default function StaffInboxClient({
             {cases.map((c) => (
               <div
                 key={c.id}
-                className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                className="rounded-xl border border-slate-200 bg-white p-5  flex flex-col lg:flex-row lg:items-center justify-between gap-4"
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -243,7 +243,7 @@ export default function StaffInboxClient({
                     >
                       {c.urgency}
                     </span>
-                    <span className="font-bold uppercase text-[#0F4C3A]">
+                    <span className="font-bold uppercase text-[#0055D4]">
                       {c.status}
                     </span>
                     <span className="text-slate-500 tabular-nums font-medium">
@@ -282,7 +282,7 @@ export default function StaffInboxClient({
                       type="button"
                       disabled={busyId === c.id}
                       onClick={() => updateCase(c.id, "resolved", true)}
-                      className="h-10 rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+                      className="h-10 rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
                     >
                       Resolve
                     </button>
@@ -309,7 +309,7 @@ export default function StaffInboxClient({
             </p>
           </div>
         ) : (
-          <div className="rounded-2xl border border-slate-200/80 bg-white shadow-2xs divide-y divide-slate-100">
+          <div className="rounded-xl border border-slate-200 bg-white  divide-y divide-slate-100">
             {waitlist.map((w) => (
               <div
                 key={w.id}
@@ -324,7 +324,7 @@ export default function StaffInboxClient({
                   </p>
                   <p className="text-xs font-medium text-slate-600 mt-1">
                     Window: {w.preferred_time_window} ·{" "}
-                    <span className="uppercase font-bold text-[#0F4C3A]">
+                    <span className="uppercase font-bold text-[#0055D4]">
                       {w.status}
                     </span>
                   </p>
@@ -343,7 +343,7 @@ export default function StaffInboxClient({
                       type="button"
                       disabled={busyId === w.id}
                       onClick={() => updateWaitlist(w.id, "booked")}
-                      className="h-10 rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white hover:bg-[#135D47] cursor-pointer"
+                      className="h-10 rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white hover:bg-[#0044AD] cursor-pointer"
                     >
                       Mark Booked
                     </button>
@@ -373,7 +373,7 @@ export default function StaffInboxClient({
               return (
                 <div
                   key={conv.id}
-                  className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs space-y-3"
+                  className="rounded-xl border border-slate-200 bg-white p-5  space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -441,7 +441,7 @@ export default function StaffInboxClient({
                       type="button"
                       disabled={busyId === conv.id || !(replyText[conv.id] ?? "").trim()}
                       onClick={() => updateConversation(conv.id, "reply")}
-                      className="h-10 rounded-xl bg-[#0F4C3A] px-4 text-xs font-semibold text-white hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+                      className="h-10 rounded-xl bg-[#0055D4] px-4 text-xs font-semibold text-white hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
                     >
                       Save Staff Note
                     </button>

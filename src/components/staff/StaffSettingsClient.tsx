@@ -17,7 +17,7 @@ interface ServiceItem {
 }
 
 const INPUT_CLS =
-  "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#135D47] focus:outline-none focus:ring-2 focus:ring-[#135D47]/15 disabled:bg-slate-100 disabled:text-slate-500";
+  "h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#0044AD] focus:outline-none focus:ring-2 focus:ring-[#0044AD]/15 disabled:bg-slate-100 disabled:text-slate-500";
 
 const LABEL_CLS =
   "block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5";
@@ -442,7 +442,7 @@ export default function StaffSettingsClient({
             Active Role:{" "}
             <span className="uppercase font-bold text-slate-900">{role}</span> ·
             Assurance Level:{" "}
-            <span className="uppercase font-bold text-[#0F4C3A]">{aal}</span>
+            <span className="uppercase font-bold text-[#0055D4]">{aal}</span>
           </p>
         </div>
         {busy && <SkeletonBlock className="h-6 w-28" />}
@@ -460,7 +460,7 @@ export default function StaffSettingsClient({
       )}
 
       {/* Automation Switches & Deadlines */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5">
+      <section className="rounded-xl border border-slate-200 bg-white p-6  space-y-5">
         <div>
           <h2 className="text-base font-bold text-slate-900">
             Automation &amp; Hold Deadlines
@@ -480,7 +480,7 @@ export default function StaffSettingsClient({
               disabled={!canEditSettings}
               checked={onlineBookingEnabled}
               onChange={(e) => setOnlineBookingEnabled(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 accent-[#0F4C3A]"
+              className="h-4 w-4 rounded border-slate-300 accent-[#0055D4]"
             />
             Online Booking Enabled
           </label>
@@ -491,7 +491,7 @@ export default function StaffSettingsClient({
               disabled={!canEditSettings}
               checked={aiSupportEnabled}
               onChange={(e) => setAiSupportEnabled(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 accent-[#0F4C3A]"
+              className="h-4 w-4 rounded border-slate-300 accent-[#0055D4]"
             />
             AI Support Enabled
           </label>
@@ -578,7 +578,7 @@ export default function StaffSettingsClient({
               disabled={!canEditSettings}
               checked={smsAlertsEnabled}
               onChange={(e) => setSmsAlertsEnabled(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 accent-[#0F4C3A]"
+              className="h-4 w-4 rounded border-slate-300 accent-[#0055D4]"
             />
             Twilio Front-Desk SMS Alerts
           </label>
@@ -589,7 +589,7 @@ export default function StaffSettingsClient({
               disabled={!canEditSettings}
               checked={smsRemindersEnabled}
               onChange={(e) => setSmsRemindersEnabled(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 accent-[#0F4C3A]"
+              className="h-4 w-4 rounded border-slate-300 accent-[#0055D4]"
             />
             Patient SMS Reminders (Opt-In)
           </label>
@@ -599,7 +599,7 @@ export default function StaffSettingsClient({
               <button
                 type="submit"
                 disabled={busy}
-                className="h-10 rounded-xl bg-[#0F4C3A] px-5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+                className="h-10 rounded-xl bg-[#0055D4] px-5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
               >
                 Save Settings
               </button>
@@ -610,7 +610,7 @@ export default function StaffSettingsClient({
 
       {/* Google Calendar & Gmail OAuth Connections */}
       {canEditSettings && (
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5">
+        <section className="rounded-xl border border-slate-200 bg-white p-6  space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="text-base font-bold text-slate-900">
@@ -623,7 +623,7 @@ export default function StaffSettingsClient({
             <div className="flex flex-wrap gap-2.5">
               <a
                 href="/api/staff/integrations/google/connect?mode=both"
-                className="inline-flex h-10 items-center rounded-xl bg-[#0F4C3A] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#135D47]"
+                className="inline-flex h-10 items-center rounded-xl bg-[#0055D4] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#0044AD]"
               >
                 Connect Google Calendar &amp; Gmail
               </a>
@@ -683,7 +683,7 @@ export default function StaffSettingsClient({
       )}
 
       {/* Services */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+      <section className="rounded-xl border border-slate-200 bg-white  overflow-hidden">
         <div className="border-b border-slate-200 px-6 py-4 flex items-center justify-between">
           <div>
             <h2 className="text-base font-bold text-slate-900">
@@ -747,7 +747,7 @@ export default function StaffSettingsClient({
       </section>
 
       {/* Closures / Exceptions */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5">
+      <section className="rounded-xl border border-slate-200 bg-white p-6  space-y-5">
         <div>
           <h2 className="text-base font-bold text-slate-900">
             Schedule Exceptions &amp; Closures
@@ -806,7 +806,7 @@ export default function StaffSettingsClient({
               <button
                 type="submit"
                 disabled={busy}
-                className="h-10 rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white hover:bg-[#135D47] shrink-0 disabled:opacity-50 cursor-pointer"
+                className="h-10 rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white hover:bg-[#0044AD] shrink-0 disabled:opacity-50 cursor-pointer"
               >
                 Add
               </button>
@@ -821,7 +821,7 @@ export default function StaffSettingsClient({
             {exceptions.map((ex) => (
               <div key={ex.id} className="py-3 flex flex-wrap justify-between gap-4">
                 <span className="tabular-nums text-slate-800 font-medium">
-                  <strong className="uppercase text-[#0F4C3A]">{ex.kind}</strong> ·{" "}
+                  <strong className="uppercase text-[#0055D4]">{ex.kind}</strong> ·{" "}
                   {formatClinicDateTime(ex.starts_at, timezone)} –{" "}
                   {formatClinicDateTime(ex.ends_at, timezone)}
                 </span>
@@ -834,7 +834,7 @@ export default function StaffSettingsClient({
 
       {/* Admin Team, Invitations & MFA */}
       {isAdmin && (
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5">
+        <section className="rounded-xl border border-slate-200 bg-white p-6  space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div>
               <h2 className="text-base font-bold text-slate-900">
@@ -885,7 +885,7 @@ export default function StaffSettingsClient({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="h-10 rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white shrink-0 cursor-pointer"
+                  className="h-10 rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white shrink-0 cursor-pointer"
                 >
                   Verify
                 </button>
@@ -917,7 +917,7 @@ export default function StaffSettingsClient({
             <button
               type="submit"
               disabled={!hasMfa || busy}
-              className="h-10 rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white hover:bg-[#135D47] disabled:opacity-40 cursor-pointer"
+              className="h-10 rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white hover:bg-[#0044AD] disabled:opacity-40 cursor-pointer"
             >
               Send Invitation
             </button>
@@ -962,7 +962,7 @@ export default function StaffSettingsClient({
                           <button
                             type="button"
                             onClick={() => manageInvite("resend", inv.id)}
-                            className="text-[#0F4C3A] hover:underline cursor-pointer"
+                            className="text-[#0055D4] hover:underline cursor-pointer"
                           >
                             Resend
                           </button>

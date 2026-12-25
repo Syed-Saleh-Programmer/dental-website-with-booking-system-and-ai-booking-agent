@@ -175,7 +175,7 @@ export default function StaffCalendarClient({
           )}
           <Link
             href="/staff/appointments?new=1"
-            className="inline-flex h-10 items-center rounded-xl bg-[#0F4C3A] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#135D47]"
+            className="inline-flex h-10 items-center rounded-xl bg-[#0055D4] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0044AD]"
           >
             + Add Phone/Walk-In Visit
           </Link>
@@ -189,7 +189,7 @@ export default function StaffCalendarClient({
       )}
 
       {/* Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 ">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -215,7 +215,7 @@ export default function StaffCalendarClient({
             <ChevronRight className="h-4 w-4" />
           </button>
           <span className="ml-2 text-sm font-bold text-slate-900 flex items-center gap-1.5">
-            <CalendarIcon className="h-4 w-4 text-[#0F4C3A]" />
+            <CalendarIcon className="h-4 w-4 text-[#0055D4]" />
             {formatDayLabel(visibleDays[0])}
             {visibleDays.length > 1 && ` – ${formatDayLabel(visibleDays[visibleDays.length - 1])}`}
           </span>
@@ -244,7 +244,7 @@ export default function StaffCalendarClient({
                 onClick={() => setViewMode(mode)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize cursor-pointer ${
                   viewMode === mode
-                    ? "bg-white text-[#0F4C3A] shadow-2xs"
+                    ? "bg-white text-[#0055D4] shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -280,7 +280,7 @@ export default function StaffCalendarClient({
           return (
             <div
               key={dayKey}
-              className="rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col min-h-[260px]"
+              className="rounded-xl border border-slate-200 bg-white  flex flex-col min-h-[260px]"
             >
               <div className="border-b border-slate-100 px-4 py-3 flex items-center justify-between bg-slate-50/70 rounded-t-2xl">
                 <p className="text-sm font-bold text-slate-900">
@@ -328,10 +328,10 @@ export default function StaffCalendarClient({
                   <Link
                     key={appt.id}
                     href={`/staff/appointments/${appt.id}`}
-                    className="block rounded-xl border border-slate-200/90 bg-white p-3 hover:border-[#135D47] hover:shadow-xs transition"
+                    className="block rounded-xl border border-slate-200/90 bg-white p-3 hover:border-[#0044AD] hover:shadow-xs transition"
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="text-xs font-bold text-[#0F4C3A] tabular-nums">
+                      <span className="text-xs font-bold text-[#0055D4] tabular-nums">
                         {formatTimeRange(appt.starts_at, appt.ends_at, timezone)}
                       </span>
                       <StatusBadge status={appt.status} />

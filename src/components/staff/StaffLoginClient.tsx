@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const INPUT_CLS =
-  "h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#135D47] focus:outline-none focus:ring-2 focus:ring-[#135D47]/15";
+  "h-10 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#0055D4] focus:outline-none focus:ring-2 focus:ring-[#0055D4]/15";
 
 export default function StaffLoginClient() {
   const router = useRouter();
@@ -83,18 +83,18 @@ export default function StaffLoginClient() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F4F7F6] px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm">
+    <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] px-4 py-12">
+      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8">
         <div className="mb-7">
           <div className="flex items-center gap-3 mb-5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F4C3A] text-sm font-bold text-white shadow-xs">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0055D4] text-xs font-bold text-white">
               CF
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0F4C3A]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0055D4]">
                 Booking Admin Portal
               </p>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-slate-500">
                 Culver City Family Dental Center
               </p>
             </div>
@@ -137,7 +137,7 @@ export default function StaffLoginClient() {
             <button
               type="submit"
               disabled={loading}
-              className="h-11 w-full rounded-xl bg-[#0F4C3A] text-sm font-semibold text-white shadow-xs transition hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+              className="h-10 w-full rounded-lg bg-[#0055D4] text-sm font-semibold text-white transition hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
             >
               {loading ? "Verifying..." : "Verify Code"}
             </button>
@@ -174,7 +174,7 @@ export default function StaffLoginClient() {
             <button
               type="submit"
               disabled={loading}
-              className="h-11 w-full rounded-xl bg-[#0F4C3A] text-sm font-semibold text-white shadow-xs transition hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+              className="h-10 w-full rounded-lg bg-[#0055D4] text-sm font-semibold text-white transition hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
             >
               {loading ? "Signing in..." : "Sign In"}
             </button>

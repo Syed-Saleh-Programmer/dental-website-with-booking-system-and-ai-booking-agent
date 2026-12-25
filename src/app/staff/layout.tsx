@@ -34,7 +34,7 @@ export default async function StaffLayout({
 
   if (!session) {
     return (
-      <div className={`${fontWrapperClass} min-h-screen bg-[#F4F7F6]`}>
+      <div className={`${fontWrapperClass} min-h-screen bg-[#F8FAFC]`}>
         {children}
       </div>
     );

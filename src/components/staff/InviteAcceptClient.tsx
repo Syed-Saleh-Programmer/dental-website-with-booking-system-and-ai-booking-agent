@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const INPUT_CLS =
-  "h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#135D47] focus:outline-none focus:ring-2 focus:ring-[#135D47]/15";
+  "h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-[#0044AD] focus:outline-none focus:ring-2 focus:ring-[#0044AD]/15";
 
 export default function InviteAcceptClient({
   token,
@@ -52,13 +52,13 @@ export default function InviteAcceptClient({
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F4F7F6] px-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm">
         <div className="flex items-center gap-3 mb-5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F4C3A] text-sm font-bold text-white shadow-xs">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0055D4] text-sm font-bold text-white shadow-xs">
             CF
           </div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#0F4C3A]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0055D4]">
             Staff Invitation
           </span>
         </div>
@@ -124,7 +124,7 @@ export default function InviteAcceptClient({
             <button
               type="submit"
               disabled={loading}
-              className="h-11 w-full rounded-xl bg-[#0F4C3A] text-sm font-semibold text-white shadow-xs transition hover:bg-[#135D47] disabled:opacity-50 cursor-pointer"
+              className="h-11 w-full rounded-xl bg-[#0055D4] text-sm font-semibold text-white shadow-xs transition hover:bg-[#0044AD] disabled:opacity-50 cursor-pointer"
             >
               {loading ? "Activating Access..." : "Activate Access"}
             </button>
